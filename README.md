@@ -22,10 +22,10 @@ PWA는 https 주소에서만 설치됩니다. GitHub Pages를 켜면 됩니다.
 `index.html`을 더블클릭해도 게임은 돌아가지만, 설치·오프라인 기능은 https(또는 localhost)에서만 켜집니다.
 
 ## 프로토 → PWA 빌드
-프로토타입 원본(`프로토타입/전투씬_프로토.html`)이 바뀌면 아래로 `index.html`을 다시 만들고 `sw.js`의 캐시 버전을 올린 뒤 main에 푸시합니다.
+프로토타입 원본(`프로토타입/전투씬_프로토.html`)이 바뀌면 아래로 `index.html`을 다시 만든 뒤 main에 푸시합니다.
 
 ```
 python3 tools/build_pwa.py <전투씬_프로토.html> index.html
 ```
-PWA 전용 처리: 매니페스트·아이콘 메타, iOS 상태바(black), 화면 전체 고정(#app fixed), 하단 safe-area 절반, 전투 영역 높이 42% 상한, 서비스워커 등록(새 버전 자동 새로고침).
+PWA 전용 처리: 매니페스트·아이콘 메타, iOS 상태바(black), 화면 전체 고정(#app fixed), 하단 safe-area 절반, 전투 영역 높이 42% 상한, 서비스워커 등록(새 버전이 올라오면 화면 위에 '업데이트됐어요 [새로고침]' 안내, 열려 있는 동안 5분마다·앱 복귀 시 확인). 스크립트가 `sw.js` 캐시 이름을 빌드 해시로 자동 갱신합니다.
 GitHub Pages: https://recoba00-avatye.github.io/exorcist-log/

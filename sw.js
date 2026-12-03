@@ -1,9 +1,13 @@
-// 요괴실록 PWA 서비스워커: 앱 파일은 네트워크 우선(업데이트 바로 반영), 오프라인이면 캐시 사용
-const CACHE = 'yogoe-v8';
+// 요괴실록 PWA 서비스워커: 앱 파일은 네트워크 우선, 오프라인이면 캐시 사용
+// 새 버전은 대기하다가 화면의 [새로고침]을 누르면 교체됨 (CACHE 이름은 tools/build_pwa.py가 빌드마다 갱신)
+const CACHE = 'yogoe-9654b12d';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
+});
+self.addEventListener('message', e => {
+  if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
