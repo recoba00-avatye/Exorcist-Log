@@ -1,5 +1,5 @@
 // 요괴실록 PWA 서비스워커: 앱 파일은 네트워크 우선(업데이트 바로 반영), 오프라인이면 캐시 사용
-const CACHE = 'yogoe-v3';
+const CACHE = 'yogoe-v4';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     // 같은 출처: 네트워크 우선, 실패 시 캐시
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(fetch(req, { cache: 'no-store' }).then(res => {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
     }).catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
