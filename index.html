@@ -103,7 +103,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 @keyframes up{to{transform:translateY(-34px);opacity:0}}
 #warn{position:absolute;left:0;right:0;bottom:0;height:24px;z-index:8;background:repeating-linear-gradient(45deg,#d23a2a 0 10px,#8d1c14 10px 20px);color:#fff;font-weight:700;font-size:12px;display:none;align-items:center;justify-content:center}
 #warn.on{display:flex}
-#toast{position:absolute;left:50%;top:42%;transform:translateX(-50%);z-index:20;background:#000c;border:1px solid var(--gold);padding:6px 12px;border-radius:16px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+#app.so #warn{top:calc(var(--sheetTop,169px) - 24px);bottom:auto}
+#toast{position:absolute;left:50%;top:var(--toastY,90px);transform:translateX(-50%);z-index:20;background:#000c;border:1px solid var(--gold);padding:6px 12px;border-radius:16px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
 /* ② 술법 줄 */
 #ctl{flex:none;display:flex;gap:4px;padding:6px;background:#0c0e16;border-top:1px solid #fff1;align-items:center}
@@ -117,14 +118,34 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 .tg2{height:44px;min-width:38px;padding:0 3px;border-radius:9px;background:#161a28;border:1px solid #ffffff1c;font-size:10px;line-height:1.15;display:grid;place-items:center;flex:none;color:#aab}
 .tg2.on{color:var(--gold);border-color:#e2b54a88}
 .tg2 b{font-size:13px}
-.todo{display:flex;align-items:center;gap:8px;border:1.5px solid #c9a04a;background:#fff8e6;border-radius:10px;padding:7px 10px;margin-bottom:10px;font-size:13px}
+.todo{color:var(--txt);display:flex;align-items:center;gap:8px;border:1.5px solid #c9a04a;background:#fff8e6;border-radius:10px;padding:7px 10px;margin-bottom:10px;font-size:13px}
 .todo i{font:700 18px "Gowun Batang";font-style:normal;color:var(--cin)}
 .todo small{display:block;color:#9a6b12;font-size:11px}
 /* ③ 시트 */
-#sheet{position:relative;flex:1;background:var(--paper);color:var(--txt);display:flex;flex-direction:column;border-radius:14px 14px 0 0;margin-top:-1px;overflow:hidden}
-#sbody{flex:1;overflow-y:auto;padding:12px 12px 8px;overscroll-behavior:contain}
-#subt{flex:none;display:flex;gap:4px;padding:6px 10px;justify-content:center}
-#subt button{padding:6px 14px;border-radius:16px;background:var(--paper2);font-size:12px;color:#6b5f48}
+/* ③ 기본 영역: 전투 로그 */
+#log{flex:1;display:flex;flex-direction:column;background:var(--ink2);border-top:1px solid #fff1;overflow:hidden}
+#todoBox{flex:none;padding:8px 8px 4px}#todoBox .todo{margin:0}
+#logl{flex:1;overflow-y:auto;padding:2px 8px 8px;display:flex;flex-direction:column;gap:3px;overscroll-behavior:contain}
+.lg{display:flex;gap:7px;align-items:baseline;font-size:12px;color:#cfd3e6;padding:5px 8px;border-radius:7px;background:#ffffff08;text-align:left;width:100%;animation:lgIn .3s}
+.lg time{flex:none;font-size:10px;color:var(--mut);font-variant-numeric:tabular-nums;width:30px}
+.lg i{font-style:normal;flex:none;width:16px;text-align:center;font:700 12px "Gowun Batang";color:var(--gold)}
+.lg span{flex:1}.lg.it{border:1px solid #ffffff22}.lg.it::after{content:"보기 ›";flex:none;font-size:10px;color:var(--gold)}
+.lg.cl{color:#bff0d8}.lg.bad{color:#ffb0a4}.lg.lvup{color:var(--gold);font-weight:700}.lg.sys{color:#9aa3c6}
+@keyframes lgIn{from{opacity:0;transform:translateY(-4px)}}
+/* ④ 시트: 하단 메뉴로 올라오는 고정 높이(화면 위 20% 지점까지) */
+#sheet{position:absolute;left:0;right:0;top:20%;bottom:0;z-index:25;background:var(--paper);color:var(--txt);display:flex;flex-direction:column;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 -8px 24px #000a;transform:translateY(105%);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s}
+#sheet.open{transform:none;visibility:visible;transition:transform .22s ease-out}
+#shd{flex:none;padding:5px 10px 6px;border-bottom:1px solid #d6c8a8;background:var(--paper2)}
+.grab{width:40px;height:4px;border-radius:2px;background:#b9a67f;margin:0 auto 5px}
+.shr{display:flex;align-items:center;gap:8px}.shr b{font:700 16px "Gowun Batang";flex:none}
+#shX{flex:none;width:32px;height:32px;border-radius:8px;background:#d6c8a8;font-size:15px;color:var(--txt)}
+#sbody{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#sbody .fix{flex:none;padding:10px 12px 0;border-bottom:1px solid #d6c8a8;background:#f3ead8}
+#sbody .scr{flex:1;overflow-y:auto;padding:10px 12px 12px;overscroll-behavior:contain}
+.doll{grid-template-columns:repeat(6,1fr)!important;gap:4px!important}.doll .slt em{top:0;right:2px;font-size:9px}.doll .slt{min-height:40px;padding:4px 1px;font-size:11px;white-space:nowrap}
+.scard{height:174px;padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column}.scard .ft{margin-top:auto}.scard .pbtn{padding:8px;font-size:14px;margin-top:4px}.scard .kv{font-size:12px}
+#subt{flex:1;display:flex;gap:4px;justify-content:flex-start;overflow-x:auto}
+#subt button{flex:none;padding:6px 12px;border-radius:16px;background:var(--paper2);font-size:12px;color:#6b5f48}
 #subt button.on{background:var(--txt);color:var(--paper);font-weight:700}
 h3{font:700 16px "Gowun Batang";margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
 h3 small{font:400 11px "Noto Sans KR";color:#7a6d52}
@@ -147,9 +168,9 @@ h3 small{font:400 11px "Noto Sans KR";color:#7a6d52}
 .pbtn{width:100%;padding:12px;border-radius:10px;background:var(--gold);color:#2a2418;font-weight:700;font-size:15px;margin-top:6px}
 .pbtn.alt{background:#d6c8a8}
 /* 시트 위 팝업 */
-#pop{position:absolute;inset:0;background:#2a2418cc;display:none;align-items:center;justify-content:center;z-index:30;padding:10px}
+#pop{position:absolute;inset:0;z-index:40;background:#2a2418cc;display:none;align-items:center;justify-content:center;z-index:30;padding:10px}
 #pop.on{display:flex}
-#pop .pc{width:100%;max-height:100%;overflow:auto;background:var(--paper);border-radius:12px;border:2px solid var(--gold);padding:0 12px 12px}
+#pop .pc{color:var(--txt);width:100%;max-height:100%;overflow:auto;background:var(--paper);border-radius:12px;border:2px solid var(--gold);padding:0 12px 12px}
 .rib{margin:0 -12px 10px;padding:9px;text-align:center;font:700 17px "Gowun Batang";color:#fff;background:var(--cin);border-radius:10px 10px 0 0}
 .rib.win{background:#1f7a55}
 .sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -157,7 +178,7 @@ h3 small{font:400 11px "Noto Sans KR";color:#7a6d52}
 .sg button.cl{background:#e7f1e8;border-color:#7fb79a}.sg button.cur{border:2px solid var(--cin)}
 .sg button:disabled{opacity:.4}
 /* ④ 내비 */
-#nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#0c0e16;border-top:1px solid #fff1;padding-bottom:env(safe-area-inset-bottom)}
+#nav{flex:none;position:relative;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#0c0e16;border-top:1px solid #fff1;padding-bottom:env(safe-area-inset-bottom)}
 #nav button{padding:7px 0 8px;display:grid;place-items:center;font-size:11px;color:var(--mut);gap:1px}
 #nav button i{font:700 18px/1 "Gowun Batang";font-style:normal}
 #nav button.on{color:var(--gold)}
@@ -222,7 +243,6 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
     <div class="sp me" id="meS"><div class="tag">퇴마사</div><div class="hpb"><i id="hpi"></i><b id="shi"></b></div><div class="bd" id="me">退</div><div class="sh"></div></div>
     <div id="foes"></div>
     <div id="warn">⚠ 破 예고! 붉은 칸에서 벗어나세요</div>
-    <div id="toast"></div>
   </section>
   <div id="ctl">
     <div class="skp" id="skp"></div>
@@ -232,13 +252,15 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
     <button class="tg2 on" id="autoD">자동<br>회피</button>
     <button class="tg2" id="spd"><b>1×</b></button>
   </div>
+  <section id="log"><div id="todoBox"></div><div id="logl"></div></section>
   <section id="sheet">
+    <div id="shd"><div class="grab"></div><div class="shr"><b id="shT"></b><div id="subt"></div><button id="shX" aria-label="닫기">✕</button></div></div>
     <div id="sbody"></div>
-    <div id="subt"></div>
-    <div id="pop"><div class="pc" id="popc"></div></div>
   </section>
+  <div id="toast"></div>
+  <div id="pop"><div class="pc" id="popc"></div></div>
   <nav id="nav">
-    <button data-t="char" class="on"><i>人</i>캐릭터</button>
+    <button data-t="char"><i>人</i>캐릭터</button>
     <button data-t="bag"><i>褓</i>봇짐</button>
     <button data-t="book"><i>書</i>술법서</button>
     <button data-t="dun"><i>門</i>던전</button>
@@ -337,7 +359,7 @@ const rnd=Math.random;
 const pick=(arr,w)=>{let r=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<0)return arr[i]}return arr[arr.length-1]};
 // ===== 상태 =====
 let UID=1;
-const S={stage:1,cleared:0,lv:1,xp:0,tr:{},trD:null,trTab:'G',presets:[null,null],pi:0,potTh:40,autoNext:true,mvRedT:0,potDefT:0,killAtkT:0,coin:1000,shard:0,page:0,jusa:0,jade:0,mode:'n',kills:0,wv:0,clears:0,auto:true,dodge:true,spd:1,pre:'bal',preNext:null,
+const S={stage:1,cleared:0,lv:1,xp:0,tr:{},trD:null,trTab:'G',presets:[null,null],pi:0,potTh:40,autoNext:true,mvRedT:0,potDefT:0,killAtkT:0,coin:1000,shard:0,page:0,jusa:0,jade:0,mode:'n',kills:0,wv:0,clears:0,gt:0,open:false,scrK:null,auto:true,dodge:true,spd:1,pre:'bal',preNext:null,
  cell:4,home:4,moveCd:0,atkT:.5,cds:[0,0,0,0],potCd:0,pots:3,hp:600,shield:0,shT:0,counter:false,enemies:[],tg:[],t:0,wave:0,waveT:0,vulT:0,over:false,meter:null,lastBoss:null,
  eq:{},enh:{},bag:[],mail:[],books:{},act:[null,null,null,null],pas:[null,null],dun:{gold:1,xp:1,jusa:1},
  tab:'char',sub:{char:'info',bag:'eq',book:'set',dun:'day'},filter:null,selSlot:null};
@@ -412,7 +434,7 @@ function kill(e){
  S.kills++;S.tg=S.tg.filter(t=>t.src!==e.id);if(tv('A10'))S.killAtkT=4;
  if(S.enemies.every(x=>x.hp<=0)){
   if(S.wv<WAVES){S.waveT=.8;return}
-  const st=ST[S.stage];gain(st.c,st.x);rollDrops(S.stage,1,false);S.clears=(S.clears||0)+1;
+  const st=ST[S.stage];gain(st.c,st.x);S.clears=(S.clears||0)+1;if(S.stage<=S.cleared)addLog(`1-${S.stage} 클리어 · 엽전 +${fmt(st.c)} · 경험치 +${fmt(st.x)}`,{g:'錢'});rollDrops(S.stage,1,false);
   if(S.stage>S.cleared){stageClear();return}
   S.waveT=1.2;
  }
@@ -445,7 +467,7 @@ function rollDrops(n,times,idle){
    if(k)res.books.push([k,pick([0,1,2,3,4],GP_BK)])}
  }
  if(idle)return res;
- res.items.forEach(it=>{addItem(it);toast(`장비 획득: ${GR[it.g].nm} ${it.nm} Lv${it.L}`)});
+ res.items.forEach(it=>{addItem(it);const d=dCP(it);addLog(`장비 획득 <b style="color:${GR[it.g].c==='#8a8a8a'?'#cfd3e6':GR[it.g].c}">${GR[it.g].nm} ${it.nm}</b> Lv${it.L}${d>0.5?` <b style="color:#7fe0b4">↑${fmt(d)}</b>`:''}`,{it:it.id,g:'褓'});toast(`장비 획득: ${GR[it.g].nm} ${it.nm} Lv${it.L}`,1)});
  res.books.forEach(([k,g])=>{addBook(k,g);toast(`술법서 획득: ${BK[k].nm}`)});
  if(res.items.length||res.books.length)refreshSheet();
  return res;
@@ -501,7 +523,7 @@ function cast(i){
 }
 // ===== 메인 루프 =====
 function step(dt){
- if(S.over)return;
+ S.gt+=dt;if(S.over)return;
  const s=stats(),m=S.meter;S.t+=dt;m.t+=dt;
  S.moveCd=Math.max(0,S.moveCd-dt);S.mvRedT=Math.max(0,S.mvRedT-dt);S.potDefT=Math.max(0,S.potDefT-dt);S.killAtkT=Math.max(0,S.killAtkT-dt);S.potCd=Math.max(0,S.potCd-dt);S.vulT=Math.max(0,S.vulT-dt);
  if(S.shT>0){S.shT-=dt;if(S.shT<=0)S.shield=0}
@@ -533,7 +555,7 @@ function endBoss(win,why){
  if(S.over)return;S.over=true;S.tg=[];
  const m=S.meter,b=S.enemies[0],st=ST[10];
  const rec={win,t:m.t,dps:m.dmg/Math.max(1,m.t),bossLeft:b.hp/b.max,acc:m.atk?m.hit/m.atk:0,taken:m.taken,smHit:m.smHit,smDodge:m.smDodge,pots:m.potUsed,pre:PRE[S.pre].nm,cp:stats().cp};
- S.lastBoss=rec;let html;
+ S.lastBoss=rec;let html;addLog(win?`두억시니 퇴치 · ${rec.t.toFixed(1)}초`:`두억시니 토벌 실패 · ${rec.t.toFixed(1)}초`,{c:win?'cl':'bad',g:win?'得':'敗'});
  if(win){
   const first=S.cleared<10;
   if(first){S.cleared=10;gain(st.fc,st.fx);firstReward(10)}else{gain(st.c,st.x);rollDrops(10,1,false)}
@@ -560,7 +582,7 @@ function cause(r,why,m){
 }
 function stageFail(){
  S.enemies.forEach(x=>x.hp=0);S.tg=[];
- if(S.stage>S.cleared&&S.cleared>0){const n=S.stage;S.over=true;
+ if(S.stage>S.cleared&&S.cleared>0){const n=S.stage;S.over=true;addLog(`1-${n} 실패 · 1-${S.cleared} 반복으로 복귀`,{c:'bad',g:'敗'});
   showPop(`<div class="rib">1-${n} 실패</div><p style="font-size:13px">새 스테이지에서 쓰러졌어요. 최고 클리어 스테이지 1-${S.cleared} 반복으로 돌아가요.</p><p class="note">장비 비교·칸 강화·환약 기준을 확인한 뒤 [다음 도전]으로 다시 들어가요.</p><div class="two"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="next">바로 재도전</button></div>`);
   startStage(S.cleared);}
  else{toast('전투 불능 · 스테이지 처음부터 다시');S.wv=0;S.kills=0;S.waveT=2}
@@ -602,12 +624,20 @@ function fx(id,txt,cl){
  d.style.left=(r.left-b.left+r.width/2-20+(rnd()*20-10))+'px';d.style.top=(r.top-b.top-14)+'px';$('bat').appendChild(d);setTimeout(()=>d.remove(),800);
 }
 let toastQ=[],toastT=0;
-function toast(t){toastQ.push(t);if(toastQ.length>3)toastQ.shift();if(!toastT)nextToast()}
+const NOLOG=/부족|남음|한 번 더|프로토는|사용 가능|도전 중이에요|열려요|이동 대기|뺄 수 없어요|회복돼요|없어요/;
+let logN=0;
+function addLog(t,o={}){const l=$('logl');if(!l)return;const m=Math.floor(S.gt/60),sec=Math.floor(S.gt%60);
+ const e=document.createElement(o.it?'button':'div');e.className='lg '+(o.c||'')+(o.it?' it':'');if(o.it)e.dataset.it=o.it;
+ e.innerHTML=`<time>${m}:${String(sec).padStart(2,'0')}</time><i>${o.g||'·'}</i><span>${t}</span>`;l.prepend(e);if(++logN>80){l.lastChild.remove();logN--}}
+function logCls(t){return /레벨 업/.test(t)?['lvup','升']:/첫 클리어|성공|퇴치|획득|수령/.test(t)?['cl','得']:/실패|불능|포기/.test(t)?['bad','敗']:/^1-\d+ /.test(t)?['sys','進']:['','·']}
+function toast(t,nolog){if(!nolog&&!NOLOG.test(t)){const [c,g]=logCls(t);addLog(t,{c,g})}toastQ.push(t);if(toastQ.length>3)toastQ.shift();if(!toastT)nextToast()}
 function nextToast(){const e=$('toast');if(!toastQ.length){e.classList.remove('on');toastT=0;return}e.textContent=toastQ.shift();e.classList.add('on');toastT=setTimeout(nextToast,1500)}
 function renderSkills(){
  $('skp').innerHTML=S.act.map((k,i)=>k?`<button class="sk" data-i="${i}">${BK[k].g}<div class="cdm"></div><div class="cdt"></div></button>`:`<button class="sk lock" data-i="${i}">빈 칸</button>`).join('');
 }
+let todoH='';
 function ui(full){
+ const td=todo();if(td!==todoH){todoH=td;$('todoBox').innerHTML=td}
  const s=stats(),boss=S.mode==='b';
  $('lv').textContent='Lv '+S.lv;const xp=S.xp/XPN(S.lv)*100;$('xpi').style.width=xp+'%';$('xpp').textContent=Math.floor(xp)+'%';$('coin').textContent=fmt(S.coin);$('jade').textContent=fmt(S.jade);if($('more').style.display!=='none')renderMore();$('cpS').textContent='전투력 '+fmt(s.cp);
  $('pbar').classList.toggle('boss',boss);$('tbar').style.display=boss?'block':'none';
@@ -630,9 +660,12 @@ function ui(full){
 }
 // ===== 시트 =====
 const SUBS={char:[['info','정보'],['trait','특성'],['pre','프리셋']],bag:[['eq','장비'],['mail','파발함']],book:[['set','편성'],['up','강화']],dun:[['day','일일 던전'],['raid','대요괴 토벌']]};
-function setTab(t,sub){S.tab=t;if(sub)S.sub[t]=sub;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
- $('subt').innerHTML=SUBS[t].map(([k,n])=>`<button data-s="${k}" class="${S.sub[t]===k?'on':''}">${n}</button>`).join('');renderSheet();$('sbody').scrollTop=0}
-function refreshSheet(){if(S.tab!=='char')renderSheet()}
+const TABN={char:'캐릭터',bag:'봇짐',book:'술법서',dun:'던전'};
+function setTab(t,sub){const same=S.tab===t&&(!sub||S.sub[t]===sub);S.tab=t;if(sub)S.sub[t]=sub;S.open=true;$('sheet').classList.add('open');$('app').classList.add('so');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('shT').textContent=TABN[t];
+ $('subt').innerHTML=SUBS[t].map(([k,n])=>`<button data-s="${k}" class="${S.sub[t]===k?'on':''}">${n}</button>`).join('');S.scrK=same?S.scrK:null;renderSheet()}
+function closeSheet(){S.open=false;$('sheet').classList.remove('open');$('app').classList.remove('so');document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('on'));hidePop()}
+function refreshSheet(){if(S.open&&S.tab!=='char')renderSheet()}
 function todo(){
  const lb=S.lastBoss;let t,d;
  if(S.mode==='b'){t='두억시니의 破 예고를 피하세요';d='붉은 칸에서 벗어나고, 강타 뒤 취약 4초에 술법을 맞춰요'}
@@ -659,7 +692,8 @@ function tryEnh(sl){
  const [,inc]=EP[t];e.fb+=inc;e.cnt++;toast(`${SLOT[sl].nm} 칸 +${t} 실패 · 다음 확률 소폭 상승`);return false;
 }
 function renderSheet(){
- const t=S.tab,sub=S.sub[t],s=stats(),b=BUF[Math.floor(S.cell/3)][S.cell%3];let h='';
+ if(!S.open)return;
+ const t=S.tab,sub=S.sub[t],s=stats(),b=BUF[Math.floor(S.cell/3)][S.cell%3];let h='',fix='';
  if(t==='char'&&sub==='info'){
   const m=S.meter||newMeter(),up=k=>b.k===k?'up':'';
   h=`<h3>퇴마사 <small>Lv${S.lv} · 프리셋 ${S.pi+1} · 미사용 특성 ${S.lv-trSpent(S.tr)}P${S.pre!=='bal'?' · 시험 빌드 '+PRE[S.pre].nm:''}</small></h3>
@@ -672,11 +706,12 @@ function renderSheet(){
  }else if(t==='char'&&sub==='trait'){h=traitSheet()
  }else if(t==='char'&&sub==='pre'){h=presetSheet()
  }else if(t==='bag'&&sub==='eq'){
-  h=`<div class="sum"><span>봇짐 <b>${S.bag.length}</b>/100</span><span>엽전 <b>${fmt(S.coin)}</b></span><span>신철 조각 <b>${fmt(S.shard)}</b></span></div>
+  if(!S.selSlot||SLOT[S.selSlot].ch)S.selSlot=SK.find(k=>!SLOT[k].ch);
+  fix=`<div class="sum"><span>봇짐 <b>${S.bag.length}</b>/100</span><span>엽전 <b>${fmt(S.coin)}</b></span><span>신철 조각 <b>${fmt(S.shard)}</b></span></div>
   <div class="doll">${SK.map(sl=>{const it=S.eq[sl],e=S.enh[sl],lk=SLOT[sl].ch;return `<button class="slt${S.selSlot===sl?' sel':''}${lk?' lk':''}" data-sl="${sl}" style="${it?'border-color:'+GR[it.g].c:''}">${SLOT[sl].nm}${it?`<small>Lv${it.L}</small>`:lk?'<small>2장</small>':'<small>비어 있음</small>'}${e.n?`<em>+${e.n}</em>`:''}${!lk&&bestUp(sl)?'<i class="dot"></i>':''}</button>`}).join('')}</div>`;
-  if(S.selSlot)h+=slotCard(S.selSlot);
+  fix+=slotCard(S.selSlot);
   const list=S.bag.filter(it=>!S.filter||it.sl===S.filter).map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d);
-  h+=`<div class="fl"><b>${S.filter?SLOT[S.filter].nm+' 후보':'봇짐 장비'} ${list.length}</b>${S.filter?'<button data-act="nofilter">전체 보기</button>':''}</div>`;
+  h=`<div class="fl" style="margin-top:0"><b>${S.filter?SLOT[S.filter].nm+' 후보':'봇짐 장비'} ${list.length}</b>${S.filter?'<button data-act="nofilter">전체 보기</button>':''}</div>`;
   h+=list.length?`<div class="list">${list.map(({it,d})=>`<button class="row" data-it="${it.id}"><span class="gd" style="background:${GR[it.g].c}">${GR[it.g].nm}</span><span class="rn">${it.nm} <small>Lv${it.L}${it.lock?' · 잠금':''}${it.isNew?' · 새':''}</small><small class="ln">${itemLine(it)}</small></span><span class="dc ${d>0.5?'p':d<-0.5?'m':''}">${d>0.5?'↑':d<-0.5?'↓':'↔'} ${fmt(Math.abs(d))}</span></button>`).join('')}</div>`:`<div class="card empty">아직 봇짐이 비어 있어요. 사냥 중 장비가 10% 확률로 떨어져요.</div>`;
   h+=`<button class="pbtn alt" data-act="bulk">일반 등급 일괄 분해…</button>`;
  }else if(t==='bag'&&sub==='mail'){
@@ -696,7 +731,9 @@ function renderSheet(){
   <p class="note">입장권은 매일 KST 05:00에 초기화돼요. 소탕은 최고 클리어 스테이지 기준 1시간분을 전투 없이 바로 줘요.</p>
   <div class="card"><b>방치 보상</b><div style="font-size:12px;margin:2px 0 6px">앱을 꺼 둔 동안 최고 클리어 스테이지 기준으로 쌓여요(최대 12시간, 표준의 10%). 프로토에서는 부재 시간을 골라 시험해요.</div><button class="pbtn alt" data-act="idle">방치 보상 시험하기</button></div>`;
  }else h=`<div class="card">대요괴 토벌은 다음 단계에서 붙여요. 시트를 바꿔도 위 전투는 계속 진행돼요.</div>`;
- $('sbody').innerHTML=todo()+h;
+ const key=t+'/'+sub,old=$('sbody').querySelector('.scr'),top=old&&S.scrK===key?old.scrollTop:0;
+ $('sbody').innerHTML=(fix?`<div class="fix">${fix}</div>`:'')+`<div class="scr">${h}</div>`;
+ $('sbody').querySelector('.scr').scrollTop=top;S.scrK=key;
  dots();
 }
 function traitSheet(){
@@ -728,13 +765,13 @@ function loadPreset(i){savePreset();const p=S.presets[i]||snap();S.pi=i;S.tr={..
 function bestUp(sl){return S.bag.some(it=>it.sl===sl&&dCP(it)>0.5)}
 function slotCard(sl){
  const it=S.eq[sl],e=S.enh[sl],t=e.n+1,st=SLOT[sl].st;
- if(SLOT[sl].ch)return `<div class="card">${SLOT[sl].nm}은 챕터 2부터 드랍돼요.</div>`;
+ if(SLOT[sl].ch)return `<div class="card scard">${SLOT[sl].nm}은 챕터 2부터 드랍돼요.</div>`;
  const c=enhCost(t),{p,left}=t<=10?enhP(sl):{p:0,left:0},L=it?it.L:1,inc=it?SLOT[sl].D*(SLOT[sl].r?1:Q(L))*(enhMul(t)-enhMul(e.n)):0;
- return `<div class="card scard"><div class="sh2"><b>${SLOT[sl].nm} 칸 +${e.n}</b><button data-act="filter" data-sl="${sl}">후보 보기</button></div>
- ${it?`<div class="eqi">${gTag(it.g)} ${it.nm} <small>Lv${it.L}</small><div class="ln">${itemLine(it)} · 강화 ${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</div></div>`:'<div class="eqi">비어 있어요. 빈 칸도 강화할 수 있지만 장착 전까지 스탯은 0이에요.</div>'}
+ return `<div class="card scard"><div class="sh2"><b>${SLOT[sl].nm} 칸 +${e.n} <small style="font-weight:400;font-size:10px;color:#7a6d52">강화는 칸에 남아요</small></b><button data-act="filter" data-sl="${sl}">후보 보기</button></div>
+ ${it?`<div class="eqi">${gTag(it.g)} ${it.nm} <small>Lv${it.L}</small><div class="ln" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${itemLine(it)} · 강화 ${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</div></div>`:'<div class="eqi">비어 있어요. 빈 칸도 강화할 수 있지만 장착 전까지 스탯은 0이에요.</div>'}
  ${t<=10?`<div class="kv" style="margin-top:6px"><span>+${t} 성공 시</span><span>${SN[st]} +${sv(st,inc)}</span><span>성공 확률</span><span>${Math.round(p*1000)/10}%${t>5?` · 확정까지 ${left}회`:''}</span><span>비용</span><span class="${S.coin<c.c||S.shard<c.s?'lack':''}">엽전 ${fmt(c.c)} · 신철 조각 ${c.s}</span></div>
- <div class="two"><button class="pbtn" data-act="enh" data-sl="${sl}">강화</button>${e.n<5?`<button class="pbtn alt" data-act="enh5" data-sl="${sl}">+5까지 한 번에</button>`:`<button class="pbtn alt" data-act="enh10" data-sl="${sl}">10회 시도</button>`}</div>`:'<p class="note">프로토는 +10까지예요.</p>'}
- <p class="note">강화 단계는 장비가 아니라 칸에 남아요. 장비를 바꿔도 +${e.n}은 그대로예요.</p></div>`;
+ <div class="two ft"><button class="pbtn" data-act="enh" data-sl="${sl}">강화</button>${e.n<5?`<button class="pbtn alt" data-act="enh5" data-sl="${sl}">+5까지 한 번에</button>`:`<button class="pbtn alt" data-act="enh10" data-sl="${sl}">10회 시도</button>`}</div>`:'<p class="note">프로토는 +10까지예요.</p>'}
+ </div>`;
 }
 function itemPop(id){
  const it=S.bag.find(x=>x.id===id);if(!it)return;it.isNew=false;
@@ -808,7 +845,10 @@ function stageMap(){
  $('mGo').onclick=()=>{if(sel){if(sel===10){bossPrep();return}hidePop();startStage(sel)}};
 }
 // ===== 입력 =====
-$('nav').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(S.open&&S.tab===b.dataset.t)closeSheet();else setTab(b.dataset.t)};
+$('shX').onclick=closeSheet;
+$('logl').onclick=e=>{const b=e.target.closest('[data-it]');if(!b)return;const id=+b.dataset.it;if(!S.bag.some(x=>x.id===id)){toast('이미 장착했거나 분해한 장비예요',1);return}setTab('bag','eq');itemPop(id)};
+{let y0=null;$('shd').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});$('shd').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>50)closeSheet();y0=null})}
 $('subt').onclick=e=>{const b=e.target.closest('button');if(b)setTab(S.tab,b.dataset.s)};
 $('sbody').onclick=e=>{
  const tt=e.target.closest('[data-tt]');if(tt){S.trTab=tt.dataset.tt;renderSheet();return}
@@ -817,7 +857,7 @@ $('sbody').onclick=e=>{
  const pz=e.target.closest('[data-pz]');if(pz&&!pz.disabled){const i=+pz.dataset.pz;if(i!==S.pi)loadPreset(i);renderSheet();return}
  const th=e.target.closest('[data-th]');if(th){S.potTh=+th.dataset.th;savePreset();renderSheet();return}
  const pb=e.target.closest('[data-act=buypot]');if(pb){const c=potPrice();if(S.coin<c){toast('엽전이 부족해요');return}S.coin-=c;S.pots++;toast(`환약 +1 (보유 ${S.pots})`);renderSheet();return}
- const sl=e.target.closest('.slt');if(sl){S.selSlot=S.selSlot===sl.dataset.sl?null:sl.dataset.sl;renderSheet();return}
+ const sl=e.target.closest('.slt');if(sl){S.selSlot=sl.dataset.sl;if(S.filter)S.filter=sl.dataset.sl;renderSheet();return}
  const it=e.target.closest('[data-it]');if(it){itemPop(+it.dataset.it);return}
  const bk=e.target.closest('[data-bk]');if(bk){bookPop(bk.dataset.bk);return}
  const lv=e.target.closest('[data-lv]');if(lv){levelUp(lv.dataset.lv);renderSheet();return}
@@ -873,7 +913,7 @@ $('autoA').onclick=()=>{S.auto=!S.auto;$('autoA').classList.toggle('on',S.auto);
 $('autoD').onclick=()=>{S.dodge=!S.dodge;$('autoD').classList.toggle('on',S.dodge);toast(S.dodge?'자동 회피: 큰 피해 예고만 피해요':'수동 회피: 칸을 직접 눌러 피하세요')};
 $('spd').onclick=()=>{S.spd=S.spd===1?2:1;$('spd').innerHTML=`<b>${S.spd}×</b>`;$('spd').classList.toggle('on',S.spd===2)};
 $('skp').onclick=e=>{const b=e.target.closest('.sk');if(!b)return;const i=+b.dataset.i,k=S.act[i];if(!k){toast(i===0?'1-3 첫 클리어로 파사 부적을 얻어요':'술법서 탭에서 장착해요');return}if(S.cds[i]>0)toast(`${BK[k].nm} ${S.cds[i].toFixed(1)}초 남음`);else cast(i)};
-$('potBtn').onclick=()=>{if(S.mode!=='b')toast('일반 사냥은 웨이브마다 HP가 회복돼요');else if(S.potCd>0)toast(`환약 ${S.potCd.toFixed(0)}초 후 사용 가능`);else usePot()};
+$('potBtn').onclick=()=>{if(S.mode!=='b')toast('일반 사냥은 클리어마다 HP가 회복돼요');else if(S.potCd>0)toast(`환약 ${S.potCd.toFixed(0)}초 후 사용 가능`);else usePot()};
 $('mapBtn').onclick=stageMap;
 $('moreBtn').onclick=()=>{const m=$('more');m.style.display=m.style.display==='none'?'flex':'none';renderMore()};
 function renderMore(){$('more').innerHTML=`<span>신철 조각 ${fmt(S.shard)}</span><span>낙장 ${fmt(S.page)}</span><span>경면주사 ${fmt(S.jusa)}</span>`}
@@ -893,13 +933,13 @@ function bossPrep(cell){
 // 크기: ①은 가로 4 : 세로 3, 최대 화면 높이 50%. 3×3 타일은 바닥(아래 절반) 위에 원근으로 눕힌다
 function fit(){const a=$('app'),w=a.clientWidth,h=a.clientHeight,bh=Math.max(200,Math.min(Math.round(w*.75),Math.round(h*.42)));$('bat').style.height=bh+'px';
  const gh=Math.max(30,Math.floor((bh*.44/.81-6)/3));document.documentElement.style.setProperty('--gh',gh+'px');document.documentElement.style.setProperty('--gw',Math.round(Math.min(w*.52,gh*4.2))+'px');
- requestAnimationFrame(()=>{posFoes();placeMe()})}
+ requestAnimationFrame(()=>{posFoes();placeMe();const ar=a.getBoundingClientRect(),hr=$('hud').getBoundingClientRect();$('sheet').style.bottom=(a.clientHeight-$('nav').offsetTop)+'px';a.style.setProperty('--sheetTop',$('sheet').offsetTop+'px');a.style.setProperty('--toastY',Math.round(hr.bottom-ar.top+6)+'px')})}
 addEventListener('resize',fit);
 let last=performance.now(),acc=0,uiT=0,dT=0;
 function loop(now){let dt=Math.min(.25,(now-last)/1000);last=now;acc+=dt*S.spd;
  while(acc>=.05){acc-=.05;step(.05);if(S.quitArm>0)S.quitArm-=.05}
  uiT+=dt;if(uiT>.08){uiT=0;ui(false)}dT+=dt;if(dT>1){dT=0;dots()}requestAnimationFrame(loop)}
-renderSkills();setTab('char');renderGrid();startStage(1);fit();requestAnimationFrame(loop);
+renderSkills();S.tab='char';renderGrid();startStage(1);fit();requestAnimationFrame(loop);
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
 window.__proto={S,stats,startBoss,firstSession,clearTo9,startStage,BOSS,step};
 }
