@@ -59,7 +59,7 @@ git branch -q -u origin/%BRANCH% >nul 2>&1
 
 rem 3) 로컬에서 고친 파일이 있으면 안내
 set "DIRTY="
-for /f "delims=" %%A in ('git status --porcelain --untracked-files=no') do set "DIRTY=1"
+for /f "delims=" %%A in ('git status --porcelain --untracked-files^=no') do set "DIRTY=1"
 if defined DIRTY (
   echo.
   echo [주의] 이 폴더에서 직접 고친 파일이 있습니다:
