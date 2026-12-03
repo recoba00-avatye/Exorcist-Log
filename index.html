@@ -142,21 +142,26 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 #sbody .fix{flex:none;padding:10px 12px 0;border-bottom:1px solid #d6c8a8;background:#f3ead8}
 #sbody .scr{flex:1;overflow-y:auto;padding:10px 12px 12px;overscroll-behavior:contain}
 .doll{grid-template-columns:repeat(6,1fr)!important;gap:4px!important}.doll .slt em{top:0;right:2px;font-size:9px}.doll .slt{min-height:40px;padding:4px 1px;font-size:11px;white-space:nowrap}
-.pd{display:grid;grid-template-columns:1fr 104px 1fr;gap:6px;margin-bottom:8px}
-.pcol{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:48px;gap:4px}
-.pd .slt{min-height:0;height:48px;padding:4px 1px;font-size:11px;white-space:nowrap;justify-content:center}
+.pd{display:grid;grid-template-columns:1fr 100px 1fr;gap:6px;margin-bottom:6px}
+.pcol{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:40px;gap:4px}
+.pd .slt{min-height:0;height:40px;padding:2px 1px;line-height:1.15;font-size:11px;white-space:nowrap;justify-content:center}
 .pd .slt em{top:0;right:2px;font-size:9px}.pd .stb{background:#2a2418;color:var(--paper);border-color:#2a2418}.pd .stb small{color:var(--gold)}
 .fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:radial-gradient(circle at 50% 35%,#fff8e6,#e2d6bb);border:1px solid #d6c8a8;border-radius:10px;font-size:11px;text-align:center;padding:4px 2px}
 .fig b{font:700 13px "Gowun Batang"}.fig span b{font:700 13px "Noto Sans KR";color:var(--cin)}.fig .mini{font-size:9px;color:#7a6d52}
-.figb{position:relative;margin:14px 0 4px}.figb .body{width:46px;height:58px;border-radius:12px 12px 18px 18px;background:linear-gradient(#f6eedb,#cdbf9b);border:2px solid var(--gold);display:grid;place-items:center;font:700 24px "Gowun Batang";color:var(--cin)}
+.figb{position:relative;margin:10px 0 2px}.figb .body{width:36px;height:42px;border-radius:12px 12px 18px 18px;background:linear-gradient(#f6eedb,#cdbf9b);border:2px solid var(--gold);display:grid;place-items:center;font:700 19px "Gowun Batang";color:var(--cin)}
 .figb .hat{position:absolute;left:-12px;right:-12px;top:-8px;height:8px;border-radius:50%;background:#15131a}.figb .hat::after{content:"";position:absolute;left:50%;margin-left:-10px;top:-12px;width:20px;height:14px;background:#15131a;border-radius:6px 6px 1px 1px}
-.skr{display:flex;gap:5px;align-items:stretch;margin-bottom:10px}.skd{width:1px;background:#b9a67f;margin:4px 1px}
-.skb{position:relative;flex:1;height:58px;border-radius:29px;background:#fbf6ea;border:2px solid #b9a67f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:var(--txt);line-height:1.15;padding:0 2px;overflow:hidden}
-.skb .bg{font-size:17px}.skb small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.skb em{font-style:normal;font-size:9px;color:#7a6d52}
-.skb.pas{border-radius:10px;border-style:double;border-width:4px}.skb.sel,.slt.sel{box-shadow:0 0 0 2px var(--cin)!important}
+.skr{display:flex;gap:5px;align-items:stretch;margin-bottom:8px}.skd{width:1px;background:#b9a67f;margin:4px 1px}
+.skb{position:relative;flex:1;height:46px;border-radius:23px;background:#fbf6ea;border:2px solid #b9a67f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:var(--txt);line-height:1.15;padding:0 2px;overflow:hidden}
+.skb .bg{font-size:15px;line-height:1}.skb small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.skb em{font-style:normal;font-size:9px;color:#7a6d52}
+.skb.pas{border-radius:10px;border-width:3px;border-color:#9a8a66;background:#f3ead8}.skb.sel,.slt.sel{box-shadow:0 0 0 2px var(--cin)!important}
 .capb{align-items:center;justify-content:space-between;margin-bottom:8px}.capb .pbtn{width:auto;margin:0;padding:6px 12px;font-size:12px}
 .fl small{font-size:11px;color:#7a6d52}
 .row .bg{flex:none;width:22px;text-align:center}
+.lh{position:sticky;top:-10px;z-index:2;background:var(--paper);margin:-10px -12px 4px;padding:6px 12px 4px}.chips{display:flex;gap:4px}.chips button{white-space:nowrap;padding:5px 10px;border-radius:14px;background:var(--paper2);font-size:12px;color:#6b5f48}.chips button.on{background:var(--txt);color:var(--paper);font-weight:700}
+.pbtn.qb{width:auto;margin:0;padding:6px 10px;font-size:12px;flex:none}
+.qe{flex:none;padding:7px 11px;border-radius:8px;background:var(--gold);color:#2a2418;font-weight:700;font-size:12px}.qe.alt{background:#d6c8a8}.qe:disabled{opacity:.4}
+.ptab{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}.ptab button{padding:8px 0;border-radius:8px;background:var(--paper2);font-weight:700;font-size:13px;color:#6b5f48}.ptab button.on{background:var(--txt);color:var(--paper)}
+.pbody{height:190px;overflow:auto;margin-bottom:6px}.pbody .scard{margin:0;border:0;background:none;padding:0}
 .scard{height:174px;padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column}.scard .ft{margin-top:auto}.scard .pbtn{padding:8px;font-size:14px;margin-top:4px}.scard .kv{font-size:12px}
 #subt{flex:1;display:flex;gap:4px;justify-content:flex-start;overflow-x:auto}
 #subt button{flex:none;padding:6px 12px;border-radius:16px;background:var(--paper2);font-size:12px;color:#6b5f48}
@@ -205,6 +210,7 @@ h3 small{font:400 11px "Noto Sans KR";color:#7a6d52}
 .dot{position:absolute;top:3px;left:4px;width:7px;height:7px;border-radius:50%;background:#e03b2b}
 #nav button{position:relative}#nav button.dt::after{content:"";position:absolute;top:6px;left:58%;width:7px;height:7px;border-radius:50%;background:#e03b2b}
 .fl{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:4px 0 6px}.fl button{font-size:12px;color:#7a5a18;text-decoration:underline}
+.fl.lh button{text-decoration:none}.fl.lh .chips button{color:#6b5f48}.fl.lh .chips button.on{color:var(--paper)}.fl.lh .qb{color:#2a2418}
 .list{display:grid;gap:5px;margin-bottom:8px}
 .row{display:flex;align-items:center;gap:8px;text-align:left;background:#fbf6ea;border:1px solid #d6c8a8;border-radius:9px;padding:7px 8px;color:var(--txt);font-size:13px;width:100%}
 .gd{flex:none;font-size:10px;color:#fff;padding:1px 5px;border-radius:6px;font-weight:700}
@@ -375,7 +381,7 @@ let UID=1;
 const S={stage:1,cleared:0,lv:1,xp:0,tr:{},trD:null,trTab:'G',presets:[null,null],pi:0,potTh:40,autoNext:true,mvRedT:0,potDefT:0,killAtkT:0,coin:1000,shard:0,page:0,jusa:0,jade:0,mode:'n',kills:0,wv:0,clears:0,gt:0,open:false,scrK:null,auto:true,dodge:true,spd:1,pre:'bal',preNext:null,
  cell:4,home:4,moveCd:0,atkT:.5,cds:[0,0,0,0],potCd:0,pots:3,hp:600,shield:0,shT:0,counter:false,enemies:[],tg:[],t:0,wave:0,waveT:0,vulT:0,over:false,meter:null,lastBoss:null,
  eq:{},enh:{},bag:[],cap:100,capBuy:0,books:{},act:[null,null,null,null],pas:[null],dun:{gold:1,xp:1,jusa:1},
- tab:'char',sub:{char:'info',inv:'eq',dun:'day'},sel:{t:'eq',k:'bu'}};
+ tab:'char',sub:{char:'info',inv:'eq',dun:'day'},sel:{t:'eq',k:null},eqTab:'info'};
 SK.forEach(k=>{S.eq[k]=null;S.enh[k]={n:0,fb:0,cnt:0}});
 const N0=()=>Math.max(1,S.cleared);
 // ===== 장비 생성·스탯 =====
@@ -710,7 +716,7 @@ function tryEnh(sl){
 function slotBtn(sl){const it=S.eq[sl],e=S.enh[sl],lk=SLOT[sl].ch,on=S.sel.t==='eq'&&S.sel.k===sl;
  return `<button class="slt${on?' sel':''}${lk?' lk':''}" data-sl="${sl}" style="${it?'border-color:'+GR[it.g].c:''}">${SLOT[sl].nm}<small>${it?'Lv'+it.L:lk?'2장':'비어 있음'}</small>${e.n?`<em>+${e.n}</em>`:''}${!lk&&bestUp(sl)?'<i class="dot"></i>':''}</button>`}
 function skBtn(i){const pas=i===4,k=pas?S.pas[0]:S.act[i],on=S.sel.t==='sk'&&S.sel.k===i;
- return `<button class="skb${pas?' pas':''}${on?' sel':''}" data-ski="${i}">${k?`<b class="bg">${BK[k].g}</b><small>${BK[k].nm}</small><em>Lv${S.books[k].lv}</em>`:`<small>${pas?'패시브':'액티브 '+(i+1)}</small><small style="opacity:.6">비어 있음</small>`}${k&&canLv(k)?'<i class="dot"></i>':''}</button>`}
+ return `<button class="skb${pas?' pas':''}${on?' sel':''}" data-ski="${i}">${k?`<b class="bg">${BK[k].g}</b><small>${BK[k].nm} ${S.books[k].lv}</small>`:`<small>${pas?'패시브':'액티브 '+(i+1)}</small><small style="opacity:.6">비어 있음</small>`}${k&&canLv(k)?'<i class="dot"></i>':''}</button>`}
 const LS=['gat','do','to','se','mi','bu'],RS=['yeom','ga','no','bang','yeong'];
 function charInfo(){
  const s=stats(),lock=S.mode==='b'&&!S.over;
@@ -719,19 +725,16 @@ function charInfo(){
   <div class="pcol">${RS.map(slotBtn).join('')}<button class="slt stb" data-act="stats">능력치<small>상세 ›</small></button></div></div>
   <div class="skr">${[0,1,2,3].map(skBtn).join('')}<span class="skd"></span>${skBtn(4)}</div>`;
  let h='';
- if(S.sel.t==='eq'){const sl=S.sel.k;h=slotCard(sl);
-  if(!SLOT[sl].ch){const list=S.bag.filter(it=>it.sl===sl).map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d);
-   h+=`<div class="fl"><b>${SLOT[sl].nm} 교체 후보 ${list.length}</b><small>눌러서 비교·장착·분해</small></div>`+(list.length?`<div class="list">${list.map(({it,d})=>itemRow(it,d)).join('')}</div>`:`<div class="card empty">인벤토리에 ${SLOT[sl].nm}이 없어요.</div>`)}
+ if(S.sel.t==='eq'){const sl=S.sel.k,list=S.bag.filter(it=>!sl||it.sl===sl).map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d),ups=SK.filter(x=>bestUp(x)).length;
+  h=`<div class="fl lh"><span class="chips"><button data-fl="" class="${sl?'':'on'}">전체 ${S.bag.length}</button>${sl?`<button class="on">${SLOT[sl].nm} ${list.length}</button>`:''}</span>${ups&&!sl?`<button class="pbtn qb" data-act="autoeq" ${lock?'disabled':''}>추천 장착 ${ups}</button>`:''}</div>`
+   +(list.length?`<div class="list">${list.map(({it,d})=>itemRow(it,d,true)).join('')}</div>`:`<div class="card empty">${sl?SLOT[sl].nm+' 후보가 없어요.':'인벤토리에 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.'}</div>`);
  }else{const i=S.sel.k,pas=i===4,k=pas?S.pas[0]:S.act[i];
-  if(k){const c=lvCost(k),o=S.books[k];h=`<div class="card"><div class="sh2"><b><b class="bg">${BK[k].g}</b> ${BK[k].nm} Lv${o.lv}</b><button data-act="skoff" ${lock?'disabled':''}>해제</button></div><div style="font-size:12px">${bkDesc(k)}</div>
-   <div class="two" style="margin-top:6px"><button class="pbtn" data-lv="${k}" ${canLv(k)?'':'disabled'}>Lv${o.lv+1} · 스킬 조각 ${c.p} · 골드 ${fmt(c.c)}</button>${o.dup.length?`<button class="pbtn alt" data-act="skdup" data-k="${k}">중복 ${o.dup.length}권 분해</button>`:`<button class="pbtn alt" disabled>중복 없음</button>`}</div></div>`}
-  else h=`<div class="card empty">${pas?'패시브':'액티브 '+(i+1)} 칸이 비어 있어요. 아래에서 골라 장착해요.</div>`;
   const cand=Object.keys(S.books).filter(x=>BK[x].t===(pas?'p':'a')&&x!==k);
-  h+=`<div class="fl"><b>장착할 수 있는 ${pas?'패시브':'액티브'} 스킬 ${cand.length}</b>${lock?'<small>보스전 뒤 변경 가능</small>':''}</div>`+(cand.length?`<div class="list">${cand.map(x=>{const at=S.act.indexOf(x);return `<div class="row"><b class="bg">${BK[x].g}</b><span class="rn">${BK[x].nm} <small>Lv${S.books[x].lv}${at>=0?' · 액티브 '+(at+1)+' 칸에 장착 중':''}</small><small class="ln">${bkDesc(x)}</small></span><button class="pbtn" style="width:auto;margin:0;padding:7px 12px;font-size:13px" data-act="skput" data-k="${x}" ${lock?'disabled':''}>${at>=0?'바꾸기':'장착'}</button></div>`}).join('')}</div>`:`<div class="card empty">${pas?'1-7 첫 클리어로 첫 패시브 스킬을 얻어요.':'더 많은 액티브 스킬은 사냥 중 3% 확률로 떨어져요.'}</div>`);
+  h=`<div class="fl lh"><span class="chips"><button data-fl="">장비 보기</button><button class="on">${pas?'패시브':'액티브 '+(i+1)} 후보 ${cand.length}</button></span></div>`+(cand.length?`<div class="list">${cand.map(x=>{const at=S.act.indexOf(x);return `<div class="row" data-bk="${x}"><b class="bg">${BK[x].g}</b><span class="rn">${BK[x].nm} <small>Lv${S.books[x].lv}${at>=0?' · 액티브 '+(at+1)+' 칸':''}</small><small class="ln">${bkDesc(x)}</small></span><button class="qe" data-act="skput" data-k="${x}" ${lock?'disabled':''}>${at>=0?'바꾸기':'장착'}</button></div>`}).join('')}</div>`:`<div class="card empty">${pas?'1-7 첫 클리어로 첫 패시브 스킬을 얻어요.':'더 많은 액티브 스킬은 사냥 중 3% 확률로 떨어져요.'}</div>`);
  }
  return [fix,h];
 }
-function itemRow(it,d){return `<button class="row" data-it="${it.id}"><span class="gd" style="background:${GR[it.g].c}">${GR[it.g].nm}</span><span class="rn">${it.nm} <small>${SLOT[it.sl].nm} Lv${it.L}${it.lock?' · 잠금':''}${it.isNew?' · 새':''}</small><small class="ln">${itemLine(it)}</small></span><span class="dc ${d>0.5?'p':d<-0.5?'m':''}">${d>0.5?'↑':d<-0.5?'↓':'↔'} ${fmt(Math.abs(d))}</span></button>`}
+function itemRow(it,d,q){return `<div class="row" data-it="${it.id}"><span class="gd" style="background:${GR[it.g].c}">${GR[it.g].nm}</span><span class="rn">${it.nm} <small>${SLOT[it.sl].nm} Lv${it.L}${it.lock?' · 잠금':''}${it.isNew?' · 새':''}</small><small class="ln">${itemLine(it)}</small></span><span class="dc ${d>0.5?'p':d<-0.5?'m':''}">${d>0.5?'↑':d<-0.5?'↓':'↔'} ${fmt(Math.abs(d))}</span>${q?`<button class="qe${d>0.5?'':' alt'}" data-eqq="${it.id}" ${S.mode==='b'&&!S.over?'disabled':''}>장착</button>`:''}</div>`}
 function capBar(){const over=S.bag.length>S.cap;return `<div class="sum capb"><span>장비 칸 <b class="${over?'lack':''}">${S.bag.length}/${S.cap}</b></span><button class="pbtn alt" data-act="capup" ${S.cap>=200?'disabled':''}>${S.cap>=200?'최대 200칸':`+5칸 · 골드 ${fmt(capCost())}`}</button></div>`}
 function renderSheet(){
  if(!S.open)return;
@@ -801,9 +804,21 @@ function slotCard(sl){
  return `<div class="card scard"><div class="sh2"><b>${SLOT[sl].nm} 칸 +${e.n} <small style="font-weight:400;font-size:10px;color:#7a6d52">강화는 칸에 남아요</small></b></div>
  ${it?`<div class="eqi">${gTag(it.g)} ${it.nm} <small>Lv${it.L}</small><div class="ln" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${itemLine(it)} · 강화 ${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</div></div>`:'<div class="eqi">비어 있어요. 빈 칸도 강화할 수 있지만 장착 전까지 스탯은 0이에요.</div>'}
  ${t<=10?`<div class="kv" style="margin-top:6px"><span>+${t} 성공 시</span><span>${SN[st]} +${sv(st,inc)}</span><span>성공 확률</span><span>${Math.round(p*1000)/10}%${t>5?` · 확정까지 ${left}회`:''}</span><span>비용</span><span class="${S.coin<c.c||S.shard<c.s?'lack':''}">골드 ${fmt(c.c)} · 강화석 ${c.s}</span></div>
- <div class="two ft"><button class="pbtn" data-act="enh" data-sl="${sl}">강화</button>${e.n<5?`<button class="pbtn alt" data-act="enh5" data-sl="${sl}">+5까지 한 번에</button>`:`<button class="pbtn alt" data-act="enh10" data-sl="${sl}">10회 시도</button>`}</div>`:'<p class="note">프로토는 +10까지예요.</p>'}
+ <div class="two ft"><button class="pbtn" data-pa="enh" data-sl="${sl}">강화</button>${e.n<5?`<button class="pbtn alt" data-pa="enh5" data-sl="${sl}">+5까지 한 번에</button>`:`<button class="pbtn alt" data-pa="enh10" data-sl="${sl}">10회 시도</button>`}</div>`:'<p class="note">프로토는 +10까지예요.</p>'}
  </div>`;
 }
+function equipItem(id){const it=S.bag.find(x=>x.id===id);if(!it)return;const old=S.eq[it.sl];S.eq[it.sl]=it;it.isNew=false;S.bag=S.bag.filter(x=>x!==it);if(old)S.bag.push(old);toast(`${it.nm} 장착`)}
+function eqPop(sl,tab){tab=tab||S.eqTab;S.eqTab=tab;S.popSl=sl;const it=S.eq[sl],e=S.enh[sl],st=SLOT[sl].st;
+ if(SLOT[sl].ch){showPop(`<div class="rib">${SLOT[sl].nm}</div><p>${SLOT[sl].nm} 부위는 챕터 2부터 열려요.</p><button class="pbtn alt" data-pa="close">닫기</button>`);return}
+ let body='';
+ if(tab==='info'){body=it?`<div class="kv"><span>기본</span><span>${SN[st]} ${sv(st,baseVal(sl,it.L))}</span>${it.opts.map((o,i)=>`<span>옵션 ${i+1}</span><span>${SN[o.k]} +${sv(o.k,o.v)}</span>`).join('')}<span>칸 강화 +${e.n}</span><span>${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</span><span>장비 레벨</span><span>Lv${it.L}</span></div><p class="note">강화 단계는 장비가 아니라 칸에 남아요. 장비를 바꿔도 +${e.n}은 그대로예요.</p>`:`<p class="empty">비어 있어요. 아래 목록에서 ${SLOT[sl].nm}을 골라 장착해요. 빈 칸도 강화할 수 있어요.</p>`}
+ else if(tab==='enh'){body=slotCard(sl)}
+ else body=`<div class="card empty" style="margin:0">각인은 각인석으로 장비 옵션 줄을 다시 뽑는 기능이에요. 다음 단계에서 붙여요.<br>보유 각인석 <b>${S.jusa}</b></div>`;
+ const n=S.bag.filter(x=>x.sl===sl).length;
+ showPop(`<div class="rib" style="background:${it?GR[it.g].c:'#6b5f48'}">${SLOT[sl].nm} +${e.n}${it?' · '+it.nm+' Lv'+it.L:' · 비어 있음'}</div>
+ <div class="ptab">${[['info','정보'],['enh','강화'],['carve','각인']].map(([k,nm])=>`<button data-pa="eqtab" data-k="${k}" class="${tab===k?'on':''}">${nm}</button>`).join('')}</div>
+ <div class="pbody">${body}</div>
+ <button class="pbtn alt" data-pa="close">닫기 · 교체 후보 ${n}개 보기</button>`)}
 function itemPop(id){
  const it=S.bag.find(x=>x.id===id);if(!it)return;it.isNew=false;
  const cur=S.eq[it.sl],d=dCP(it),g0=gearStats(S.eq),g1=gearStats({...S.eq,[it.sl]:it});
@@ -888,10 +903,12 @@ $('sbody').onclick=e=>{
  const pz=e.target.closest('[data-pz]');if(pz&&!pz.disabled){const i=+pz.dataset.pz;if(i!==S.pi)loadPreset(i);renderSheet();return}
  const th=e.target.closest('[data-th]');if(th){S.potTh=+th.dataset.th;savePreset();renderSheet();return}
  const pb=e.target.closest('[data-act=buypot]');if(pb){const c=potPrice();if(S.coin<c){toast('골드가 부족해요');return}S.coin-=c;S.pots++;toast(`회복약 +1 (보유 ${S.pots})`);renderSheet();return}
- const sl=e.target.closest('.slt[data-sl]');if(sl){S.sel={t:'eq',k:sl.dataset.sl};renderSheet();return}
- const ski=e.target.closest('[data-ski]');if(ski){S.sel={t:'sk',k:+ski.dataset.ski};renderSheet();return}
+ const qq=e.target.closest('[data-eqq]');if(qq){if(!qq.disabled){equipItem(+qq.dataset.eqq);ui(true)}return}
+ const fl=e.target.closest('[data-fl]');if(fl){S.sel={t:'eq',k:null};renderSheet();return}
+ const sl=e.target.closest('.slt[data-sl]');if(sl){S.sel={t:'eq',k:sl.dataset.sl};renderSheet();eqPop(sl.dataset.sl);return}
+ const ski=e.target.closest('[data-ski]');if(ski){const i=+ski.dataset.ski;S.sel={t:'sk',k:i};renderSheet();const k=i===4?S.pas[0]:S.act[i];if(k)bookPop(k);return}
  const it=e.target.closest('[data-it]');if(it){itemPop(+it.dataset.it);return}
- const bk=e.target.closest('[data-bk]');if(bk){bookPop(bk.dataset.bk);return}
+ const sp=e.target.closest('[data-act=skput]');if(sp){if(sp.disabled)return}else{const bk=e.target.closest('[data-bk]');if(bk){bookPop(bk.dataset.bk);return}}
  const lv=e.target.closest('[data-lv]');if(lv){levelUp(lv.dataset.lv);renderSheet();return}
  const dn=e.target.closest('[data-dun]');if(dn){sweepPop(dn.dataset.dun);return}
  const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act,s2=a.dataset.sl;
@@ -899,6 +916,7 @@ $('sbody').onclick=e=>{
  else if(act==='enh5'){while(S.enh[s2].n<5&&tryEnh(s2));}
  else if(act==='enh10'){for(let i=0;i<10;i++){if(tryEnh(s2)||S.coin<enhCost(S.enh[s2].n+1).c||S.shard<enhCost(S.enh[s2].n+1).s)break}}
  else if(act==='stats'){statPop();return}
+ else if(act==='autoeq'){SK.forEach(sl=>{const b=S.bag.filter(x=>x.sl===sl).map(x=>[x,dCP(x)]).sort((a,b)=>b[1]-a[1])[0];if(b&&b[1]>0.5)equipItem(b[0].id)});toast('추천 장비 장착')}
  else if(act==='capup'){const c=capCost();if(S.cap>=200)return;if(S.coin<c){toast('골드가 부족해요');return}S.coin-=c;S.cap+=5;S.capBuy++;toast(`장비 칸 +5 (${S.cap}칸)`)}
  else if(act==='skoff'||act==='skput'){const i=S.sel.k,pas=i===4,arr=pas?S.pas:S.act,j=pas?0:i;
   if(act==='skoff')arr[j]=null;else{const k=a.dataset.k,at=arr.indexOf(k);if(at>=0)arr[at]=arr[j];arr[j]=k;if(!pas)S.cds[j]=0;toast(`${BK[k].nm} 장착`)}renderSkills()}
@@ -921,7 +939,9 @@ function sweepPop(k){
 $('popc').onclick=e=>{
  const b=e.target.closest('[data-pa]');if(!b||b.disabled)return;const pa=b.dataset.pa,id=+b.dataset.id,k=b.dataset.k;
  if(pa==='close'){hidePop();return}
- if(pa==='equip'){const it=S.bag.find(x=>x.id===id);const old=S.eq[it.sl];S.eq[it.sl]=it;S.bag=S.bag.filter(x=>x!==it);if(old)S.bag.push(old);toast(`${it.nm} 장착`);hidePop()}
+ if(pa==='equip'){equipItem(id);hidePop()}
+ else if(pa==='eqtab'){eqPop(S.popSl,k);return}
+ else if(pa==='enh'||pa==='enh5'||pa==='enh10'){const s2=b.dataset.sl;if(pa==='enh')tryEnh(s2);else if(pa==='enh5'){while(S.enh[s2].n<5&&tryEnh(s2));}else{for(let i=0;i<10;i++){if(tryEnh(s2)||S.coin<enhCost(S.enh[s2].n+1).c||S.shard<enhCost(S.enh[s2].n+1).s)break}}eqPop(s2,'enh');ui(true);return}
  else if(pa==='lock'){const it=S.bag.find(x=>x.id===id);it.lock=!it.lock;itemPop(id);renderSheet();return}
  else if(pa==='dis'){if(b.dataset.ok){const it=S.bag.find(x=>x.id===id);const sh=Math.ceil(5*Math.pow(1.08,it.L-1))*GR[it.g].m;S.shard+=sh;S.bag=S.bag.filter(x=>x!==it);toast(`분해 · 강화석 +${sh}`);hidePop()}else{b.dataset.ok=1;b.textContent='한 번 더 눌러 분해';b.classList.add('warn');return}}
  else if(pa==='bulkok'){const tg=S.bag.filter(x=>x.g===0&&!x.lock);let sh=0;tg.forEach(x=>sh+=Math.ceil(5*Math.pow(1.08,x.L-1)));S.shard+=sh;S.bag=S.bag.filter(x=>!tg.includes(x));toast(`${tg.length}개 분해 · 강화석 +${sh}`);hidePop()}
