@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>요괴실록 전투 프로토</title>
-<meta name="theme-color" content="#121521">
+<meta name="theme-color" content="#10132a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,7 +23,7 @@
 :root{color-scheme:dark;--ink:#121521;--ink2:#1b2031;--ink3:#262c42;--paper:#efe6d2;--paper2:#e2d6bb;--txt:#2a2418;--cin:#d23a2a;--gold:#e2b54a;--jade:#4fae8c;--mut:#8a8fa6;--cell:72px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#07080d;color:#eee;font:14px/1.4 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;user-select:none}
-#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--ink);padding-top:env(safe-area-inset-top)}
+#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--ink) linear-gradient(#10132a,#10132a) top/100% env(safe-area-inset-top) no-repeat;padding-top:max(0px,calc(env(safe-area-inset-top) - 10px))}
 html,body{overscroll-behavior:none;touch-action:manipulation}
 @media (display-mode:standalone),(display-mode:fullscreen){#app{height:100vh;height:100dvh}}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
@@ -178,7 +178,7 @@ h3 small{font:400 11px "Noto Sans KR";color:#7a6d52}
 .sg button.cl{background:#e7f1e8;border-color:#7fb79a}.sg button.cur{border:2px solid var(--cin)}
 .sg button:disabled{opacity:.4}
 /* ④ 내비 */
-#nav{flex:none;position:relative;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#0c0e16;border-top:1px solid #fff1;padding-bottom:env(safe-area-inset-bottom)}
+#nav{flex:none;position:relative;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#0c0e16;border-top:1px solid #fff1;padding-bottom:max(4px,calc(env(safe-area-inset-bottom) * .5))}
 #nav button{padding:7px 0 8px;display:grid;place-items:center;font-size:11px;color:var(--mut);gap:1px}
 #nav button i{font:700 18px/1 "Gowun Batang";font-style:normal}
 #nav button.on{color:var(--gold)}
