@@ -1,5 +1,5 @@
 // 요괴실록 PWA 서비스워커: 앱 파일은 네트워크 우선(업데이트 바로 반영), 오프라인이면 캐시 사용
-const CACHE = 'yogoe-v4';
+const CACHE = 'yogoe-v5';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

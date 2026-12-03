@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#10132a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="요괴실록">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -23,9 +23,8 @@
 :root{color-scheme:dark;--ink:#121521;--ink2:#1b2031;--ink3:#262c42;--paper:#efe6d2;--paper2:#e2d6bb;--txt:#2a2418;--cin:#d23a2a;--gold:#e2b54a;--jade:#4fae8c;--mut:#8a8fa6;--cell:72px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#07080d;color:#eee;font:14px/1.4 "Noto Sans KR",system-ui,sans-serif;overflow:hidden;user-select:none}
-#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--ink) linear-gradient(#10132a,#10132a) top/100% env(safe-area-inset-top) no-repeat;padding-top:max(0px,calc(env(safe-area-inset-top) - 10px))}
+#app{position:fixed;top:0;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--ink) linear-gradient(#10132a,#10132a) top/100% env(safe-area-inset-top) no-repeat;padding-top:env(safe-area-inset-top)}
 html,body{overscroll-behavior:none;touch-action:manipulation}
-@media (display-mode:standalone),(display-mode:fullscreen){#app{height:100vh;height:100dvh}}
 button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 /* ① 전투 영역: 측면 시점 광장 */
 #bat{position:relative;flex:none;overflow:hidden;background:linear-gradient(#10132a 0,#262a52 30%,#4b4670 50%,#2b2d42 50.5%)}
