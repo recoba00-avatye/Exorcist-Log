@@ -252,7 +252,7 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
       <div class="brow"><div class="pill"><div class="nm" id="stNm"></div><div class="bar" id="pbar"><i id="pbi"></i></div><small id="pinfo"></small><div class="bar time" id="tbar" style="display:none"><i id="tbi"></i></div></div><button id="bossBtn">보스 도전</button></div>
     </div>
     <div class="tr"><div class="ic"><button id="chestBtn" title="방치 보상">箱</button><button id="mapBtn" title="지도">圖</button><button id="menuBtn" title="설정">⚙</button></div>
-      <div class="cur"><i>錢</i><span id="coin">1,000</span></div><div class="cur"><i style="color:#8fe0c8">玉</i><span id="jade">0</span></div><button class="cur" id="moreBtn" style="font-size:10px">▼</button><div id="more" class="cur" style="display:none;flex-direction:column;align-items:flex-end;gap:1px"></div></div>
+      <div class="cur"><i>金</i><span id="coin">1,000</span></div><div class="cur"><i style="color:#8fe0c8">寶</i><span id="jade">0</span></div><button class="cur" id="moreBtn" style="font-size:10px">▼</button><div id="more" class="cur" style="display:none;flex-direction:column;align-items:flex-end;gap:1px"></div></div>
     <div id="gp"><div id="grid"></div></div>
     <div class="sp me" id="meS"><div class="tag">퇴마사</div><div class="hpb"><i id="hpi"></i><b id="shi"></b></div><div class="bd" id="me">退</div><div class="sh"></div></div>
     <div id="foes"></div>
@@ -261,7 +261,7 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
   <div id="ctl">
     <div class="skp" id="skp"></div>
     <div class="sep"></div>
-    <button class="tg2" id="potBtn">환약<b id="potN">3</b></button>
+    <button class="tg2" id="potBtn">회복약<b id="potN">3</b></button>
     <button class="tg2 on" id="autoA">자동<br>전투</button>
     <button class="tg2 on" id="autoD">자동<br>회피</button>
     <button class="tg2" id="spd"><b>1×</b></button>
@@ -340,8 +340,8 @@ const PRE={
 // ===== 데이터: 특성 트리 (특성트리_노드_및_포인트경로_초안, D-22 상향 반영) =====
 const TR={
  G:{nm:'수호',n:[
-  {id:'G1',t:1,nm:'단단한 숨',d:'최대 HP +1.5%',v:1.5},{id:'G2',t:1,nm:'단련된 몸',d:'방어력 +1.25%',v:1.25},{id:'G3',t:1,nm:'흔들림 없는 시선',d:'치명타 저항 +0.75%p',v:.75},{id:'G4',t:1,nm:'약초 지식',d:'환약 회복량 +2.5%',v:2.5},
-  {id:'G5',t:2,nm:'충격 분산',d:'보스 강한 공격 피해 -2%'},{id:'G6',t:2,nm:'보호막 숙련',d:'보호막 흡수량 +4%'},{id:'G7',t:2,nm:'빈틈 막기',d:'그리드 이동으로 예고 공격을 피한 뒤 3초간 받는 피해 -3%'},{id:'G8',t:2,nm:'버티는 호흡',d:'환약 회복 후 4초간 방어력 +4%'},
+  {id:'G1',t:1,nm:'단단한 숨',d:'최대 HP +1.5%',v:1.5},{id:'G2',t:1,nm:'단련된 몸',d:'방어력 +1.25%',v:1.25},{id:'G3',t:1,nm:'흔들림 없는 시선',d:'치명타 저항 +0.75%p',v:.75},{id:'G4',t:1,nm:'약초 지식',d:'회복약 회복량 +2.5%',v:2.5},
+  {id:'G5',t:2,nm:'충격 분산',d:'보스 강한 공격 피해 -2%'},{id:'G6',t:2,nm:'보호막 숙련',d:'보호막 흡수량 +4%'},{id:'G7',t:2,nm:'빈틈 막기',d:'그리드 이동으로 예고 공격을 피한 뒤 3초간 받는 피해 -3%'},{id:'G8',t:2,nm:'버티는 호흡',d:'회복약 회복 후 4초간 방어력 +4%'},
   {id:'G9',t:3,nm:'타일 방호',d:'타일 지정 강공 피해 -8%'},{id:'G10',t:3,nm:'행 방호',d:'행 전체 공격 피해 -8% (챕터 2부터)'},{id:'G11',t:3,nm:'최후의 버팀',d:'전투당 1회 치명 피해 시 HP 1로 생존 (프로토 미구현)'},
   {id:'G12',t:4,nm:'핵심: 수호의 철벽·반격의 틈·회복의 맹세 중 1',d:'Lv20, 수호 15P 이후 (프로토 미구현)'}]},
  A:{nm:'퇴마',n:[
@@ -352,7 +352,7 @@ const TR={
  S:{nm:'치유',n:[
   {id:'S1',t:1,nm:'짧은 호흡',d:'스킬 쿨타임 감소 +0.75%p',v:.75},{id:'S2',t:1,nm:'회복의 손길',d:'회복량 +1.75%',v:1.75},{id:'S3',t:1,nm:'정화 의지',d:'상태 이상 지속 -2.5% (챕터 1 해당 없음)',v:2.5},{id:'S4',t:1,nm:'약화의 기초',d:'약화 지속 +2.5% (챕터 1 해당 없음)',v:2.5},
   {id:'S5',t:2,nm:'효율적인 순환',d:'액티브 사용 후 다른 액티브 쿨타임 2% 회복'},{id:'S6',t:2,nm:'맑은 정신',d:'침묵 지속 -8% (챕터 4)'},{id:'S7',t:2,nm:'오염 저항',d:'오염 지형 피해 -10% (챕터 3)'},{id:'S8',t:2,nm:'보조 장막',d:'보호막 부여량 +4%'},
-  {id:'S9',t:3,nm:'침묵 해제',d:'챕터 4 대응 (프로토 미구현)'},{id:'S10',t:3,nm:'잿불 정화',d:'챕터 3 대응 (프로토 미구현)'},{id:'S11',t:3,nm:'응급 지원',d:'HP 30% 이하에서 환약 회복 +8%'},
+  {id:'S9',t:3,nm:'침묵 해제',d:'챕터 4 대응 (프로토 미구현)'},{id:'S10',t:3,nm:'잿불 정화',d:'챕터 3 대응 (프로토 미구현)'},{id:'S11',t:3,nm:'응급 지원',d:'HP 30% 이하에서 회복약 회복 +8%'},
   {id:'S12',t:4,nm:'핵심: 순환의 서약·정화의 결의·약화 공명 중 1',d:'Lv20, 치유 15P 이후 (프로토 미구현)'}]}
 };
 const TN={};Object.entries(TR).forEach(([tk,t])=>t.n.forEach(n=>{n.tree=tk;n.cost=[0,1,2,3,5][n.t];n.max=n.t===1?5:1;TN[n.id]=n}));
@@ -447,14 +447,14 @@ function kill(e){
  S.kills++;S.tg=S.tg.filter(t=>t.src!==e.id);if(tv('A10'))S.killAtkT=4;
  if(S.enemies.every(x=>x.hp<=0)){
   if(S.wv<WAVES){S.waveT=.8;return}
-  const st=ST[S.stage];gain(st.c,st.x);S.clears=(S.clears||0)+1;if(S.stage<=S.cleared)addLog(`1-${S.stage} 클리어 · 엽전 +${fmt(st.c)} · 경험치 +${fmt(st.x)}`,{g:'錢'});rollDrops(S.stage,1,false);
+  const st=ST[S.stage];gain(st.c,st.x);S.clears=(S.clears||0)+1;if(S.stage<=S.cleared)addLog(`1-${S.stage} 클리어 · 골드 +${fmt(st.c)} · 경험치 +${fmt(st.x)}`,{g:'金'});rollDrops(S.stage,1,false);
   if(S.stage>S.cleared){stageClear();return}
   S.waveT=1.2;
  }
 }
 function stageClear(){
  const st=ST[S.stage];S.cleared=S.stage;gain(st.fc,st.fx);firstReward(S.stage);
- toast(`1-${S.stage} 첫 클리어! 엽전 +${fmt(st.fc)} · 경험치 +${fmt(st.fx)}`);
+ toast(`1-${S.stage} 첫 클리어! 골드 +${fmt(st.fc)} · 경험치 +${fmt(st.fx)}`);
  if(S.stage<9&&S.autoNext)setTimeout(()=>startStage(S.stage+1),900);else{S.waveT=1.2}
 }
 function firstReward(n){
@@ -487,7 +487,7 @@ function rollDrops(n,times,idle){
 }
 function disVal(it){return Math.ceil(5*Math.pow(1.08,it.L-1))*GR[it.g].m}
 function addItem(it){if(S.bag.length<S.cap||it.g>=2){S.bag.push(it);if(S.bag.length>S.cap)addLog(`인벤토리 초과 ${S.bag.length}/${S.cap} · ${GR[it.g].nm} 이상은 칸을 넘어 보관해요`,{c:'bad',g:'滿'});return true}
- const sh=disVal(it);S.shard+=sh;addLog(`인벤토리 가득 · ${GR[it.g].nm} ${it.nm} 자동 분해 → 신철 조각 +${sh}`,{c:'bad',g:'滿'});return false}
+ const sh=disVal(it);S.shard+=sh;addLog(`인벤토리 가득 · ${GR[it.g].nm} ${it.nm} 자동 분해 → 강화석 +${sh}`,{c:'bad',g:'滿'});return false}
 function capCost(){return Math.ceil(2000*Math.pow(1.2,S.capBuy)/10)*10}
 function addBook(k,g,auto){
  if(!S.books[k]){S.books[k]={lv:1,dup:[]};
@@ -575,8 +575,8 @@ function endBoss(win,why){
  if(win){
   const first=S.cleared<10;
   if(first){S.cleared=10;gain(st.fc,st.fx);firstReward(10)}else{gain(st.c,st.x);rollDrops(10,1,false)}
-  html=`<div class="rib win">두억시니 퇴치</div><div class="kv"><span>처치 시간</span><span>${rec.t.toFixed(1)}초</span><span>DPS</span><span>${fmt(rec.dps)}</span><span>파쇄 강타 회피 / 피격</span><span>${m.smDodge} / ${m.smHit}</span><span>환약 사용</span><span>${m.potUsed}개</span>
-  ${first?`<span>첫 클리어</span><span>엽전 +${fmt(st.fc)} · 경험치 +${fmt(st.fx)}</span><span>획득</span><span>수비대의 미투리, 귀문 반격</span>`:`<span>보상</span><span>엽전 +${st.c} · 경험치 +${st.x}</span>`}</div>`;
+  html=`<div class="rib win">두억시니 퇴치</div><div class="kv"><span>처치 시간</span><span>${rec.t.toFixed(1)}초</span><span>DPS</span><span>${fmt(rec.dps)}</span><span>파쇄 강타 회피 / 피격</span><span>${m.smDodge} / ${m.smHit}</span><span>회복약 사용</span><span>${m.potUsed}개</span>
+  ${first?`<span>첫 클리어</span><span>골드 +${fmt(st.fc)} · 경험치 +${fmt(st.fx)}</span><span>획득</span><span>수비대의 미투리, 귀문 반격</span>`:`<span>보상</span><span>골드 +${st.c} · 경험치 +${st.x}</span>`}</div>`;
  }else{const r=cause(rec,why,m);
   html=`<div class="rib">${why==='time'?'시간 초과':why==='quit'?'도전 포기':'전투 불능'}</div><h3>${r.t}</h3><p style="font-size:13px;margin:0 0 8px">${r.d}</p><div class="kv">${r.ev.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div>`}
  html+=`<button class="pbtn" id="retry">바로 재도전</button><div class="two"><button class="pbtn alt" id="toBuild">빌드 확인</button><button class="pbtn alt" id="closeP">닫기</button></div>`;
@@ -591,15 +591,15 @@ function cause(r,why,m){
  if(why==='quit')return{t:'도전을 포기했어요',d:'준비가 되면 보스 도전 버튼으로 다시 들어올 수 있어요.',ev:[['보스 남은 HP',pct(r.bossLeft)]]};
  if(m.atk<10)return{t:'원인을 정하기 어려워요',d:'이번 전투만으로 원인을 정하기 어려워요. 장비와 패턴 대응을 확인하고 다시 도전해 보세요.',ev:[['공격 횟수',m.atk+'회']]};
  if(why!=='time'&&(m.lastSrc==='sm'||m.smTaken>=m.taken*.35))return{t:'파쇄 강타 대응 실패',d:'파쇄 강타가 큰 피해를 줬어요. 붉은 예고 칸에서 이동하거나 도포·미투리 강화, 달빛 결계를 준비해 보세요.',ev:[['강타 피해 비중',pct(m.smTaken/Math.max(1,m.taken))],['강타 피격 / 회피',m.smHit+' / '+m.smDodge]]};
- if(why!=='time'&&S.pots>0&&m.potUsed===0)return{t:'환약이 사용되지 않았어요',d:'자동 사용 기준과 보유량을 확인해 보세요.',ev:[['남은 환약',S.pots+'개']]};
+ if(why!=='time'&&S.pots>0&&m.potUsed===0)return{t:'회복약이 사용되지 않았어요',d:'자동 사용 기준과 보유량을 확인해 보세요.',ev:[['남은 회복약',S.pots+'개']]};
  if(1-r.acc>.15)return{t:'공격이 자주 빗나갔어요',d:'갓(명중)을 장착·강화하거나 중열 좌측(명중 +5%) 칸을 시험해 보세요.',ev:[['명중률',pct(r.acc)],['공격 횟수',m.atk+'회']]};
  if(why==='time')return{t:'공격력이 부족해요',d:'부적 강화, 공격 옵션 장비, 파사 부적 레벨업을 시험해 보세요. 강타 뒤 취약 4초에 스킬을 맞추면 좋아요.',ev:[['보스 남은 HP',pct(r.bossLeft)],['DPS',fmt(r.dps)]]};
- return{t:'생존력이 부족해요',d:'기본 공격 누적 피해가 컸어요. 도포·미투리 강화나 수호 특성(단단한 숨·단련된 몸)을 시험해 보세요.',ev:[['받은 피해',fmt(m.taken)],['환약 사용',m.potUsed+'개']]};
+ return{t:'생존력이 부족해요',d:'기본 공격 누적 피해가 컸어요. 도포·미투리 강화나 수호 특성(단단한 숨·단련된 몸)을 시험해 보세요.',ev:[['받은 피해',fmt(m.taken)],['회복약 사용',m.potUsed+'개']]};
 }
 function stageFail(){
  S.enemies.forEach(x=>x.hp=0);S.tg=[];
  if(S.stage>S.cleared&&S.cleared>0){const n=S.stage;S.over=true;addLog(`1-${n} 실패 · 1-${S.cleared} 반복으로 복귀`,{c:'bad',g:'敗'});
-  showPop(`<div class="rib">1-${n} 실패</div><p style="font-size:13px">새 스테이지에서 쓰러졌어요. 최고 클리어 스테이지 1-${S.cleared} 반복으로 돌아가요.</p><p class="note">장비 비교·칸 강화·환약 기준을 확인한 뒤 [다음 도전]으로 다시 들어가요.</p><div class="two"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="next">바로 재도전</button></div>`);
+  showPop(`<div class="rib">1-${n} 실패</div><p style="font-size:13px">새 스테이지에서 쓰러졌어요. 최고 클리어 스테이지 1-${S.cleared} 반복으로 돌아가요.</p><p class="note">장비 비교·칸 강화·회복약 기준을 확인한 뒤 [다음 도전]으로 다시 들어가요.</p><div class="two"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="next">바로 재도전</button></div>`);
   startStage(S.cleared);}
  else{toast('전투 불능 · 스테이지 처음부터 다시');S.wv=0;S.kills=0;S.waveT=2}
 }
@@ -701,7 +701,7 @@ function enhCost(t){return t<=5?{c:Math.ceil([.1,.15,.25,.35,.5][t-1]*G6()),s:Ma
 function enhP(sl){const e=S.enh[sl],t=e.n+1;if(t<=5)return{p:1,left:1};const [b,,cap,pity]=EP[t];return{p:Math.min(1,b+Math.min(cap,e.fb)),left:pity-e.cnt}}
 function tryEnh(sl){
  const e=S.enh[sl],t=e.n+1;if(t>10){toast('프로토는 +10까지예요');return false}
- const c=enhCost(t);if(S.coin<c.c||S.shard<c.s){toast(S.shard<c.s?'신철 조각이 부족해요 · 장비를 분해해 모아요':'엽전이 부족해요');return false}
+ const c=enhCost(t);if(S.coin<c.c||S.shard<c.s){toast(S.shard<c.s?'강화석이 부족해요 · 장비를 분해해 모아요':'골드가 부족해요');return false}
  S.coin-=c.c;S.shard-=c.s;
  const {p,left}=enhP(sl);
  if(left<=1||rnd()<p){e.n=t;e.fb=0;e.cnt=0;toast(`${SLOT[sl].nm} 칸 +${t} 성공!`);return true}
@@ -724,7 +724,7 @@ function charInfo(){
    h+=`<div class="fl"><b>${SLOT[sl].nm} 교체 후보 ${list.length}</b><small>눌러서 비교·장착·분해</small></div>`+(list.length?`<div class="list">${list.map(({it,d})=>itemRow(it,d)).join('')}</div>`:`<div class="card empty">인벤토리에 ${SLOT[sl].nm}이 없어요.</div>`)}
  }else{const i=S.sel.k,pas=i===4,k=pas?S.pas[0]:S.act[i];
   if(k){const c=lvCost(k),o=S.books[k];h=`<div class="card"><div class="sh2"><b><b class="bg">${BK[k].g}</b> ${BK[k].nm} Lv${o.lv}</b><button data-act="skoff" ${lock?'disabled':''}>해제</button></div><div style="font-size:12px">${bkDesc(k)}</div>
-   <div class="two" style="margin-top:6px"><button class="pbtn" data-lv="${k}" ${canLv(k)?'':'disabled'}>Lv${o.lv+1} · 낙장 ${c.p} · 엽전 ${fmt(c.c)}</button>${o.dup.length?`<button class="pbtn alt" data-act="skdup" data-k="${k}">중복 ${o.dup.length}권 분해</button>`:`<button class="pbtn alt" disabled>중복 없음</button>`}</div></div>`}
+   <div class="two" style="margin-top:6px"><button class="pbtn" data-lv="${k}" ${canLv(k)?'':'disabled'}>Lv${o.lv+1} · 스킬 조각 ${c.p} · 골드 ${fmt(c.c)}</button>${o.dup.length?`<button class="pbtn alt" data-act="skdup" data-k="${k}">중복 ${o.dup.length}권 분해</button>`:`<button class="pbtn alt" disabled>중복 없음</button>`}</div></div>`}
   else h=`<div class="card empty">${pas?'패시브':'액티브 '+(i+1)} 칸이 비어 있어요. 아래에서 골라 장착해요.</div>`;
   const cand=Object.keys(S.books).filter(x=>BK[x].t===(pas?'p':'a')&&x!==k);
   h+=`<div class="fl"><b>장착할 수 있는 ${pas?'패시브':'액티브'} 스킬 ${cand.length}</b>${lock?'<small>보스전 뒤 변경 가능</small>':''}</div>`+(cand.length?`<div class="list">${cand.map(x=>{const at=S.act.indexOf(x);return `<div class="row"><b class="bg">${BK[x].g}</b><span class="rn">${BK[x].nm} <small>Lv${S.books[x].lv}${at>=0?' · 액티브 '+(at+1)+' 칸에 장착 중':''}</small><small class="ln">${bkDesc(x)}</small></span><button class="pbtn" style="width:auto;margin:0;padding:7px 12px;font-size:13px" data-act="skput" data-k="${x}" ${lock?'disabled':''}>${at>=0?'바꾸기':'장착'}</button></div>`}).join('')}</div>`:`<div class="card empty">${pas?'1-7 첫 클리어로 첫 패시브 스킬을 얻어요.':'더 많은 액티브 스킬은 사냥 중 3% 확률로 떨어져요.'}</div>`);
@@ -732,7 +732,7 @@ function charInfo(){
  return [fix,h];
 }
 function itemRow(it,d){return `<button class="row" data-it="${it.id}"><span class="gd" style="background:${GR[it.g].c}">${GR[it.g].nm}</span><span class="rn">${it.nm} <small>${SLOT[it.sl].nm} Lv${it.L}${it.lock?' · 잠금':''}${it.isNew?' · 새':''}</small><small class="ln">${itemLine(it)}</small></span><span class="dc ${d>0.5?'p':d<-0.5?'m':''}">${d>0.5?'↑':d<-0.5?'↓':'↔'} ${fmt(Math.abs(d))}</span></button>`}
-function capBar(){const over=S.bag.length>S.cap;return `<div class="sum capb"><span>장비 칸 <b class="${over?'lack':''}">${S.bag.length}/${S.cap}</b></span><button class="pbtn alt" data-act="capup" ${S.cap>=200?'disabled':''}>${S.cap>=200?'최대 200칸':`+5칸 · 엽전 ${fmt(capCost())}`}</button></div>`}
+function capBar(){const over=S.bag.length>S.cap;return `<div class="sum capb"><span>장비 칸 <b class="${over?'lack':''}">${S.bag.length}/${S.cap}</b></span><button class="pbtn alt" data-act="capup" ${S.cap>=200?'disabled':''}>${S.cap>=200?'최대 200칸':`+5칸 · 골드 ${fmt(capCost())}`}</button></div>`}
 function renderSheet(){
  if(!S.open)return;
  const t=S.tab,sub=S.sub[t];let h='',fix='';
@@ -741,19 +741,19 @@ function renderSheet(){
  else if(t==='char'&&sub==='pre'){h=presetSheet()}
  else if(t==='inv'&&sub==='eq'){fix=capBar();
   const list=S.bag.map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d);
-  h=(list.length?`<div class="list">${list.map(({it,d})=>itemRow(it,d)).join('')}</div>`:`<div class="card empty">아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.</div>`)+`<button class="pbtn alt" data-act="bulk">일반 등급 일괄 분해…</button><p class="note">가득 차면 새 일반·고급 장비는 신철 조각으로 자동 분해되고, 희귀 이상은 칸을 넘어 보관돼요.</p>`;
+  h=(list.length?`<div class="list">${list.map(({it,d})=>itemRow(it,d)).join('')}</div>`:`<div class="card empty">아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.</div>`)+`<button class="pbtn alt" data-act="bulk">일반 등급 일괄 분해…</button><p class="note">가득 차면 새 일반·고급 장비는 강화석으로 자동 분해되고, 희귀 이상은 칸을 넘어 보관돼요.</p>`;
  }else if(t==='inv'&&sub==='sk'){
-  fix=`<div class="sum"><span>낙장 <b>${fmt(S.page)}</b></span><span>엽전 <b>${fmt(S.coin)}</b></span><span>장착은 캐릭터 › 정보에서도 돼요</span></div>`;
-  h=`<div class="bks">${Object.keys(BK).map(k=>{const o=S.books[k],at=S.act.indexOf(k),ap=S.pas.indexOf(k);return `<button class="bk${o?'':' no'}" data-bk="${k}"><b class="bg">${BK[k].g}</b><span>${BK[k].nm}</span><small>${BK[k].t==='a'?'액티브':'패시브'}${o?' · Lv'+o.lv:' · 미획득'}${at>=0||ap>=0?' · 장착':''}</small>${o?`<span class="pg"><i style="width:${Math.min(100,S.page/lvCost(k).p*100)}%"></i></span><small>낙장 ${S.page}/${lvCost(k).p}</small>`:''}${o&&canLv(k)?'<i class="dot"></i>':''}</button>`}).join('')}</div>`;
+  fix=`<div class="sum"><span>스킬 조각 <b>${fmt(S.page)}</b></span><span>골드 <b>${fmt(S.coin)}</b></span><span>장착은 캐릭터 › 정보에서도 돼요</span></div>`;
+  h=`<div class="bks">${Object.keys(BK).map(k=>{const o=S.books[k],at=S.act.indexOf(k),ap=S.pas.indexOf(k);return `<button class="bk${o?'':' no'}" data-bk="${k}"><b class="bg">${BK[k].g}</b><span>${BK[k].nm}</span><small>${BK[k].t==='a'?'액티브':'패시브'}${o?' · Lv'+o.lv:' · 미획득'}${at>=0||ap>=0?' · 장착':''}</small>${o?`<span class="pg"><i style="width:${Math.min(100,S.page/lvCost(k).p*100)}%"></i></span><small>스킬 조각 ${S.page}/${lvCost(k).p}</small>`:''}${o&&canLv(k)?'<i class="dot"></i>':''}</button>`}).join('')}</div>`;
  }else if(t==='inv'&&sub==='mat'){
-  const mats=[['鐵','신철 조각',S.shard,'장비 칸 강화 재료 · 장비 분해로 얻어요'],['頁','낙장',S.page,'스킬 레벨업 재료 · 중복 스킬 분해로 얻어요'],['朱','경면주사',S.jusa,'각인 재료 · 경면주사 던전에서 얻어요']];
+  const mats=[['石','강화석',S.shard,'장비 칸 강화 재료 · 장비 분해로 얻어요'],['片','스킬 조각',S.page,'스킬 레벨업 재료 · 중복 스킬 분해로 얻어요'],['印','각인석',S.jusa,'각인 재료 · 각인석 던전에서 얻어요']];
   h=`<div class="list">${mats.map(([g,n,v,d])=>`<div class="row"><b class="bg">${g}</b><span class="rn">${n}<small class="ln">${d}</small></span><b>${fmt(v)}</b></div>`).join('')}
-  <div class="row"><b class="bg">丸</b><span class="rn">환약 ${S.pots}개<small class="ln">최대 HP 30% 회복 · 쿨타임 30초 · HP ${S.potTh}% 이하 자동</small></span><button class="pbtn" style="width:auto;margin:0;padding:7px 10px;font-size:12px" data-act="buypot">구매 · 엽전 ${fmt(potPrice())}</button></div></div>
+  <div class="row"><b class="bg">丸</b><span class="rn">회복약 ${S.pots}개<small class="ln">최대 HP 30% 회복 · 쿨타임 30초 · HP ${S.potTh}% 이하 자동</small></span><button class="pbtn" style="width:auto;margin:0;padding:7px 10px;font-size:12px" data-act="buypot">구매 · 골드 ${fmt(potPrice())}</button></div></div>
   <p class="note">재료는 장비 칸(${S.cap}칸)을 차지하지 않아요.</p>`;
  }else if(t==='dun'&&sub==='day'){
   const N=N0(),st=ST[N];
-  h=`<div class="sum"><span>기준 <b>1-${S.cleared||'-'}</b></span><span>경면주사 <b>${S.jusa}</b></span></div>
-  ${[['gold','엽전 던전','#8a6d1f',`엽전 ${fmt(st.c*100)}`],['xp','수련 산사','#2f6b55',`경험치 ${fmt(st.x*100)}`],['jusa','경면주사 던전','#8d1c14',`경면주사 ${Math.max(3,Math.floor(3*Math.pow(1.04,N-1)))}`]].map(([k,n,c,y])=>`<button class="ban" data-dun="${k}" style="background:${c}" ${S.cleared?'':'disabled'}><span>${n}<br><small>소탕 1회 = ${y}</small></span><small>입장권 ${S.dun[k]}/1</small></button>`).join('')}
+  h=`<div class="sum"><span>기준 <b>1-${S.cleared||'-'}</b></span><span>각인석 <b>${S.jusa}</b></span></div>
+  ${[['gold','골드 던전','#8a6d1f',`골드 ${fmt(st.c*100)}`],['xp','수련 산사','#2f6b55',`경험치 ${fmt(st.x*100)}`],['jusa','각인석 던전','#8d1c14',`각인석 ${Math.max(3,Math.floor(3*Math.pow(1.04,N-1)))}`]].map(([k,n,c,y])=>`<button class="ban" data-dun="${k}" style="background:${c}" ${S.cleared?'':'disabled'}><span>${n}<br><small>소탕 1회 = ${y}</small></span><small>입장권 ${S.dun[k]}/1</small></button>`).join('')}
   <p class="note">입장권은 매일 KST 05:00에 초기화돼요. 소탕은 최고 클리어 스테이지 기준 1시간분을 전투 없이 바로 줘요.</p>
   <div class="card"><b>방치 보상</b><div style="font-size:12px;margin:2px 0 6px">앱을 꺼 둔 동안 최고 클리어 스테이지 기준으로 쌓여요(최대 12시간, 표준의 10%). 프로토에서는 부재 시간을 골라 시험해요.</div><button class="pbtn alt" data-act="idle">방치 보상 시험하기</button></div>`;
  }else h=`<div class="card">대요괴 토벌은 다음 단계에서 붙여요. 시트를 바꿔도 위 전투는 계속 진행돼요.</div>`;
@@ -781,11 +781,11 @@ function traitSheet(){
 }
 function presetSheet(){
  const lock=S.mode==='b'&&!S.over;
- let h=`<h3>전투 프리셋 <small>특성·스킬·자동 설정·환약 기준·시작 칸 저장</small></h3><div class="pre">`;
+ let h=`<h3>전투 프리셋 <small>특성·스킬·자동 설정·회복약 기준·시작 칸 저장</small></h3><div class="pre">`;
  for(let i=0;i<6;i++){const p=i===S.pi?snap():S.presets[i];
-  if(i>=2){h+=`<button class="lkp" disabled><b>프리셋 ${i+1}</b><span class="tag" style="background:#9a8a66">엽전 해금 · 가격 미정</span></button>`;continue}
-  h+=`<button data-pz="${i}" class="${i===S.pi?'on':''}" ${lock&&i!==S.pi?'disabled':''}><b>프리셋 ${i+1}</b>${i===S.pi?'<span class="tag">사용 중</span>':''}<div style="font-size:12px;margin-top:2px">${p?`수호 ${trSpent(p.tr,'G')}P · 퇴마 ${trSpent(p.tr,'A')}P · 치유 ${trSpent(p.tr,'S')}P<br>액티브 ${p.act.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'} · 패시브 ${p.pas.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'}<br>시작 칸 ${BUF[Math.floor(p.home/3)][p.home%3].t} · 환약 ${p.potTh}% · 자동 회피 ${p.dodge?'켬':'끔'}`:'비어 있음 · 누르면 현재 빌드를 복사해 시작해요'}</div></button>`}
- h+=`</div><div class="card" style="margin-top:10px"><b>환약 자동 사용 기준</b> <small>(이 프리셋)</small><div class="hrs" style="margin-top:6px">${[30,40,50].map(x=>`<button data-th="${x}" class="${S.potTh===x?'on':''}">HP ${x}% 이하</button>`).join('')}</div>
+  if(i>=2){h+=`<button class="lkp" disabled><b>프리셋 ${i+1}</b><span class="tag" style="background:#9a8a66">골드 해금 · 가격 미정</span></button>`;continue}
+  h+=`<button data-pz="${i}" class="${i===S.pi?'on':''}" ${lock&&i!==S.pi?'disabled':''}><b>프리셋 ${i+1}</b>${i===S.pi?'<span class="tag">사용 중</span>':''}<div style="font-size:12px;margin-top:2px">${p?`수호 ${trSpent(p.tr,'G')}P · 퇴마 ${trSpent(p.tr,'A')}P · 치유 ${trSpent(p.tr,'S')}P<br>액티브 ${p.act.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'} · 패시브 ${p.pas.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'}<br>시작 칸 ${BUF[Math.floor(p.home/3)][p.home%3].t} · 회복약 ${p.potTh}% · 자동 회피 ${p.dodge?'켬':'끔'}`:'비어 있음 · 누르면 현재 빌드를 복사해 시작해요'}</div></button>`}
+ h+=`</div><div class="card" style="margin-top:10px"><b>회복약 자동 사용 기준</b> <small>(이 프리셋)</small><div class="hrs" style="margin-top:6px">${[30,40,50].map(x=>`<button data-th="${x}" class="${S.potTh===x?'on':''}">HP ${x}% 이하</button>`).join('')}</div>
  <p class="note">장비는 프리셋에 넣지 않아요(공용). 프리셋 전환은 무료이고 보스전 중에는 바꿀 수 없어요.</p></div>`;
  return h;
 }
@@ -800,7 +800,7 @@ function slotCard(sl){
  const c=enhCost(t),{p,left}=t<=10?enhP(sl):{p:0,left:0},L=it?it.L:1,inc=it?SLOT[sl].D*(SLOT[sl].r?1:Q(L))*(enhMul(t)-enhMul(e.n)):0;
  return `<div class="card scard"><div class="sh2"><b>${SLOT[sl].nm} 칸 +${e.n} <small style="font-weight:400;font-size:10px;color:#7a6d52">강화는 칸에 남아요</small></b></div>
  ${it?`<div class="eqi">${gTag(it.g)} ${it.nm} <small>Lv${it.L}</small><div class="ln" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${itemLine(it)} · 강화 ${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</div></div>`:'<div class="eqi">비어 있어요. 빈 칸도 강화할 수 있지만 장착 전까지 스탯은 0이에요.</div>'}
- ${t<=10?`<div class="kv" style="margin-top:6px"><span>+${t} 성공 시</span><span>${SN[st]} +${sv(st,inc)}</span><span>성공 확률</span><span>${Math.round(p*1000)/10}%${t>5?` · 확정까지 ${left}회`:''}</span><span>비용</span><span class="${S.coin<c.c||S.shard<c.s?'lack':''}">엽전 ${fmt(c.c)} · 신철 조각 ${c.s}</span></div>
+ ${t<=10?`<div class="kv" style="margin-top:6px"><span>+${t} 성공 시</span><span>${SN[st]} +${sv(st,inc)}</span><span>성공 확률</span><span>${Math.round(p*1000)/10}%${t>5?` · 확정까지 ${left}회`:''}</span><span>비용</span><span class="${S.coin<c.c||S.shard<c.s?'lack':''}">골드 ${fmt(c.c)} · 강화석 ${c.s}</span></div>
  <div class="two ft"><button class="pbtn" data-act="enh" data-sl="${sl}">강화</button>${e.n<5?`<button class="pbtn alt" data-act="enh5" data-sl="${sl}">+5까지 한 번에</button>`:`<button class="pbtn alt" data-act="enh10" data-sl="${sl}">10회 시도</button>`}</div>`:'<p class="note">프로토는 +10까지예요.</p>'}
  </div>`;
 }
@@ -827,8 +827,8 @@ function bookPop(k){
  showPop(`<div class="rib">${b.nm} · Lv${o.lv}</div><p style="font-size:13px">${bkDesc(k)}</p><p class="note">${b.t==='a'?'액티브':'패시브'} · 등급 효과 변형은 다음 단계예요. 레벨당 효과 +5%는 임시값이에요.</p>
  <div class="slots" style="grid-template-columns:repeat(${slots.length},1fr);margin:8px 0">${slots.map((x,i)=>`<button class="slot ${x?'eq':''}" data-pa="put" data-k="${k}" data-i="${i}" ${lock?'disabled':''}>${x?BK[x].g+'<br>'+BK[x].nm:(b.t==='a'?'액티브 ':'패시브 ')+(i+1)}</button>`).join('')}</div>
  ${at>=0?`<button class="pbtn alt" data-pa="unput" data-k="${k}" ${lock?'disabled':''}>장착 해제</button>`:''}
- <button class="pbtn" data-pa="lvup" data-k="${k}" ${canLv(k)?'':'disabled'}>Lv${o.lv+1}로 · 낙장 ${c.p} · 엽전 ${fmt(c.c)}</button>
- ${o.dup.length?`<button class="pbtn alt" data-pa="dupdis" data-k="${k}">중복 ${o.dup.length}권 분해 → 낙장 +${dupP}</button>`:''}
+ <button class="pbtn" data-pa="lvup" data-k="${k}" ${canLv(k)?'':'disabled'}>Lv${o.lv+1}로 · 스킬 조각 ${c.p} · 골드 ${fmt(c.c)}</button>
+ ${o.dup.length?`<button class="pbtn alt" data-pa="dupdis" data-k="${k}">중복 ${o.dup.length}권 분해 → 스킬 조각 +${dupP}</button>`:''}
  <button class="pbtn alt" data-pa="close">닫기</button>${lock?'<p class="note">보스전 중에는 편성을 바꿀 수 없어요. 강화는 가능해요.</p>':''}`);
 }
 function idlePop(h){
@@ -839,15 +839,15 @@ function idlePop(h){
  showPop(`<div class="rib">방치 보상</div><div class="hrs">${[1,8,12].map(x=>`<button data-pa="idleh" data-h="${x}" class="${x===h?'on':''}">${x}시간 부재</button>`).join('')}</div>
  <div class="two ibox"><div><small>누적 시간</small><b>${hh}:00:00</b></div><div><small>처치한 요괴</small><b>${fmt(h*720)}</b></div></div>
  <p class="note" style="text-align:center">방치 보상은 최대 12시간까지 쌓이며, 접속 중과 접속하지 않을 때 같은 기준으로 지급돼요.</p>
- <div class="icons"><span><i>錢</i>${fmt(st.c*runs)}</span><span><i>經</i>${fmt(st.x*runs)}</span><span><i>鐵</i>${fmt(r.conv)}</span><span><i>具</i>${r.items.length}</span><span><i>書</i>${r.books.length}</span></div>
- <p class="note">기준 1-${N} · 표준 ${runs}회분(10%). 일반 장비 ${r.convN}개 → 신철 조각 ${r.conv}. 고급 이상 장비 ${r.items.length}개${r.items.length?': '+r.items.map(i=>GR[i.g].nm+' '+SLOT[i.sl].nm).join(', '):''}</p>
+ <div class="icons"><span><i>金</i>${fmt(st.c*runs)}</span><span><i>經</i>${fmt(st.x*runs)}</span><span><i>鐵</i>${fmt(r.conv)}</span><span><i>具</i>${r.items.length}</span><span><i>書</i>${r.books.length}</span></div>
+ <p class="note">기준 1-${N} · 표준 ${runs}회분(10%). 일반 장비 ${r.convN}개 → 강화석 ${r.conv}. 고급 이상 장비 ${r.items.length}개${r.items.length?': '+r.items.map(i=>GR[i.g].nm+' '+SLOT[i.sl].nm).join(', '):''}</p>
  <button class="pbtn" data-pa="idleget">수령</button>`);
 }
 function testPop(){
  showPop(`<div class="rib">테스트 도구</div><p class="note">플레이테스트용이에요. 새로고침하면 처음부터 다시 시작해요(저장 없음).</p>
  <button class="pbtn alt" data-pa="t9">1-9까지 클리어 처리 (첫 클리어 보상 포함)</button>
  <button class="pbtn alt" data-pa="tfirst">첫 세션 기준 세팅 (첫 클리어 장비 6부위 · 부적·도포·미투리 +5)</button>
- <button class="pbtn alt" data-pa="tres">엽전 +50,000 · 신철 조각 +300 · 낙장 +100</button>
+ <button class="pbtn alt" data-pa="tres">골드 +50,000 · 강화석 +300 · 스킬 조각 +100</button>
  <button class="pbtn alt" data-pa="tdun">일일 던전 입장권 초기화</button>
  <p class="note" style="margin-top:8px">밸런스 검증용 시험 빌드(밸런스 문서 §2, 특성 대신 고정 보정). 현재: ${PRE[S.pre].nm}</p><div class="two" style="grid-template-columns:1fr 1fr 1fr">${Object.entries(PRE).map(([k,p])=>`<button class="pbtn alt" data-pa="tb_${k}">${p.nm}</button>`).join('')}</div>
  <button class="pbtn alt" data-pa="close">닫기</button>`);
@@ -871,7 +871,7 @@ function stageMap(){
  showPop(`<div class="rib">챕터 1 · 한양도성</div><div class="sg">${ST.slice(1).map((st,i)=>{const n=i+1;return`<button data-n="${n}" class="${n<=S.cleared?'cl':''} ${n===S.stage?'cur':''}" ${n>S.cleared+1?'disabled':''}>${n===10?'鬼':'1-'+n}</button>`}).join('')}</div><div id="sinfo" class="card" style="margin-top:10px;font-size:13px">스테이지를 누르면 정보가 보여요.</div><button class="pbtn alt" data-pa="autonext">자동 다음 스테이지: ${S.autoNext?'켬':'끔'}</button><div class="two"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" id="mGo" disabled>도전</button></div>`);
  let sel=null;
  $('popc').querySelectorAll('.sg button').forEach(b=>b.onclick=()=>{sel=+b.dataset.n;const st=ST[sel];
-  $('sinfo').innerHTML=st.boss?`<b>1-10 ${st.nm}</b><br>보스 HP ${fmt(BOSS.hp)} · 공격 ${BOSS.at} · 방어 ${BOSS.df} · 제한 90초<br>패턴: 머리 후려치기(3초), 파쇄 강타(12초마다 현재 칸 2초 예고), 60% 이하 폭주`:`<b>1-${sel} ${st.nm}</b><br>${st.f.map(k=>FT[k].nm).join(' + ')}<br>적 HP ${st.hp} · 공격 ${st.at} · 방어 ${st.df}<br>장비 풀: ${st.pool.map(k=>SLOT[k].nm).join(', ')}<br>1시간당 방치: 엽전 ${fmt(st.c*10)} · 경험치 ${fmt(st.x*10)}`;
+  $('sinfo').innerHTML=st.boss?`<b>1-10 ${st.nm}</b><br>보스 HP ${fmt(BOSS.hp)} · 공격 ${BOSS.at} · 방어 ${BOSS.df} · 제한 90초<br>패턴: 머리 후려치기(3초), 파쇄 강타(12초마다 현재 칸 2초 예고), 60% 이하 폭주`:`<b>1-${sel} ${st.nm}</b><br>${st.f.map(k=>FT[k].nm).join(' + ')}<br>적 HP ${st.hp} · 공격 ${st.at} · 방어 ${st.df}<br>장비 풀: ${st.pool.map(k=>SLOT[k].nm).join(', ')}<br>1시간당 방치: 골드 ${fmt(st.c*10)} · 경험치 ${fmt(st.x*10)}`;
   $('mGo').disabled=false});
  $('mGo').onclick=()=>{if(sel){if(sel===10){bossPrep();return}hidePop();startStage(sel)}};
 }
@@ -887,7 +887,7 @@ $('sbody').onclick=e=>{
   if(d<0&&!trValid(D)){D[id]=(D[id]||0)+1;toast('상위 계층 조건 때문에 뺄 수 없어요')}renderSheet();return}
  const pz=e.target.closest('[data-pz]');if(pz&&!pz.disabled){const i=+pz.dataset.pz;if(i!==S.pi)loadPreset(i);renderSheet();return}
  const th=e.target.closest('[data-th]');if(th){S.potTh=+th.dataset.th;savePreset();renderSheet();return}
- const pb=e.target.closest('[data-act=buypot]');if(pb){const c=potPrice();if(S.coin<c){toast('엽전이 부족해요');return}S.coin-=c;S.pots++;toast(`환약 +1 (보유 ${S.pots})`);renderSheet();return}
+ const pb=e.target.closest('[data-act=buypot]');if(pb){const c=potPrice();if(S.coin<c){toast('골드가 부족해요');return}S.coin-=c;S.pots++;toast(`회복약 +1 (보유 ${S.pots})`);renderSheet();return}
  const sl=e.target.closest('.slt[data-sl]');if(sl){S.sel={t:'eq',k:sl.dataset.sl};renderSheet();return}
  const ski=e.target.closest('[data-ski]');if(ski){S.sel={t:'sk',k:+ski.dataset.ski};renderSheet();return}
  const it=e.target.closest('[data-it]');if(it){itemPop(+it.dataset.it);return}
@@ -899,22 +899,22 @@ $('sbody').onclick=e=>{
  else if(act==='enh5'){while(S.enh[s2].n<5&&tryEnh(s2));}
  else if(act==='enh10'){for(let i=0;i<10;i++){if(tryEnh(s2)||S.coin<enhCost(S.enh[s2].n+1).c||S.shard<enhCost(S.enh[s2].n+1).s)break}}
  else if(act==='stats'){statPop();return}
- else if(act==='capup'){const c=capCost();if(S.cap>=200)return;if(S.coin<c){toast('엽전이 부족해요');return}S.coin-=c;S.cap+=5;S.capBuy++;toast(`장비 칸 +5 (${S.cap}칸)`)}
+ else if(act==='capup'){const c=capCost();if(S.cap>=200)return;if(S.coin<c){toast('골드가 부족해요');return}S.coin-=c;S.cap+=5;S.capBuy++;toast(`장비 칸 +5 (${S.cap}칸)`)}
  else if(act==='skoff'||act==='skput'){const i=S.sel.k,pas=i===4,arr=pas?S.pas:S.act,j=pas?0:i;
   if(act==='skoff')arr[j]=null;else{const k=a.dataset.k,at=arr.indexOf(k);if(at>=0)arr[at]=arr[j];arr[j]=k;if(!pas)S.cds[j]=0;toast(`${BK[k].nm} 장착`)}renderSkills()}
- else if(act==='skdup'){const k=a.dataset.k,o=S.books[k],p=o.dup.reduce((x,g)=>x+5*Math.pow(2,g),0);S.page+=p;o.dup=[];toast(`낙장 +${p}`)}
+ else if(act==='skdup'){const k=a.dataset.k,o=S.books[k],p=o.dup.reduce((x,g)=>x+5*Math.pow(2,g),0);S.page+=p;o.dup=[];toast(`스킬 조각 +${p}`)}
  else if(act==='bulk'){const tg=S.bag.filter(x=>x.g===0&&!x.lock),sh=tg.reduce((a,x)=>a+Math.ceil(5*Math.pow(1.08,x.L-1)),0);
   if(!tg.length){toast('분해할 일반 장비가 없어요');return}
-  showPop(`<div class="rib">일반 등급 일괄 분해</div><p>잠금하지 않은 일반 장비 <b>${tg.length}개</b>를 분해해요. 장착 중인 장비는 포함하지 않아요.</p><div class="kv"><span>받는 신철 조각</span><span>${sh}</span></div><div class="two"><button class="pbtn alt" data-pa="close">취소</button><button class="pbtn" data-pa="bulkok">분해</button></div>`);return}
+  showPop(`<div class="rib">일반 등급 일괄 분해</div><p>잠금하지 않은 일반 장비 <b>${tg.length}개</b>를 분해해요. 장착 중인 장비는 포함하지 않아요.</p><div class="kv"><span>받는 강화석</span><span>${sh}</span></div><div class="two"><button class="pbtn alt" data-pa="close">취소</button><button class="pbtn" data-pa="bulkok">분해</button></div>`);return}
  else if(act==='idle'){idlePop(8);return}
  else if(act==='trreset'){S.trD={};renderSheet();return}
  else if(act==='trapply'){S.tr={...S.trD};savePreset();toast('특성 적용');renderSheet()}
  ui(true);
 };
-function levelUp(k){if(!canLv(k)){toast('낙장이나 엽전이 부족해요');return}const c=lvCost(k);S.page-=c.p;S.coin-=c.c;S.books[k].lv++;toast(`${BK[k].nm} Lv${S.books[k].lv}`)}
+function levelUp(k){if(!canLv(k)){toast('스킬 조각이나 골드가 부족해요');return}const c=lvCost(k);S.page-=c.p;S.coin-=c.c;S.books[k].lv++;toast(`${BK[k].nm} Lv${S.books[k].lv}`)}
 function sweepPop(k){
  if(!S.cleared){toast('1-1을 클리어하면 열려요');return}
- const N=S.cleared,st=ST[N],amt=k==='gold'?st.c*100:k==='xp'?st.x*100:Math.max(3,Math.floor(3*Math.pow(1.04,N-1))),nm={gold:'엽전 던전',xp:'수련 산사',jusa:'경면주사 던전'}[k],un={gold:'엽전',xp:'경험치',jusa:'경면주사'}[k];
+ const N=S.cleared,st=ST[N],amt=k==='gold'?st.c*100:k==='xp'?st.x*100:Math.max(3,Math.floor(3*Math.pow(1.04,N-1))),nm={gold:'골드 던전',xp:'수련 산사',jusa:'각인석 던전'}[k],un={gold:'골드',xp:'경험치',jusa:'각인석'}[k];
  showPop(`<div class="rib">${nm} 소탕</div><div class="kv"><span>기준 스테이지</span><span>1-${N} (최고 클리어)</span><span>지급</span><span>${un} ${fmt(amt)}</span><span>남은 입장권</span><span>${S.dun[k]}/1</span></div><p class="note">전투 연출 없이 바로 지급해요.</p>
  <div class="two"><button class="pbtn alt" data-pa="close">취소</button><button class="pbtn" data-pa="sweep" data-k="${k}" ${S.dun[k]?'':'disabled'}>${S.dun[k]?'소탕':'내일 다시'}</button></div>`);
 }
@@ -923,15 +923,15 @@ $('popc').onclick=e=>{
  if(pa==='close'){hidePop();return}
  if(pa==='equip'){const it=S.bag.find(x=>x.id===id);const old=S.eq[it.sl];S.eq[it.sl]=it;S.bag=S.bag.filter(x=>x!==it);if(old)S.bag.push(old);toast(`${it.nm} 장착`);hidePop()}
  else if(pa==='lock'){const it=S.bag.find(x=>x.id===id);it.lock=!it.lock;itemPop(id);renderSheet();return}
- else if(pa==='dis'){if(b.dataset.ok){const it=S.bag.find(x=>x.id===id);const sh=Math.ceil(5*Math.pow(1.08,it.L-1))*GR[it.g].m;S.shard+=sh;S.bag=S.bag.filter(x=>x!==it);toast(`분해 · 신철 조각 +${sh}`);hidePop()}else{b.dataset.ok=1;b.textContent='한 번 더 눌러 분해';b.classList.add('warn');return}}
- else if(pa==='bulkok'){const tg=S.bag.filter(x=>x.g===0&&!x.lock);let sh=0;tg.forEach(x=>sh+=Math.ceil(5*Math.pow(1.08,x.L-1)));S.shard+=sh;S.bag=S.bag.filter(x=>!tg.includes(x));toast(`${tg.length}개 분해 · 신철 조각 +${sh}`);hidePop()}
+ else if(pa==='dis'){if(b.dataset.ok){const it=S.bag.find(x=>x.id===id);const sh=Math.ceil(5*Math.pow(1.08,it.L-1))*GR[it.g].m;S.shard+=sh;S.bag=S.bag.filter(x=>x!==it);toast(`분해 · 강화석 +${sh}`);hidePop()}else{b.dataset.ok=1;b.textContent='한 번 더 눌러 분해';b.classList.add('warn');return}}
+ else if(pa==='bulkok'){const tg=S.bag.filter(x=>x.g===0&&!x.lock);let sh=0;tg.forEach(x=>sh+=Math.ceil(5*Math.pow(1.08,x.L-1)));S.shard+=sh;S.bag=S.bag.filter(x=>!tg.includes(x));toast(`${tg.length}개 분해 · 강화석 +${sh}`);hidePop()}
  else if(pa==='put'){const i=+b.dataset.i,arr=BK[k].t==='a'?S.act:S.pas,at=arr.indexOf(k);if(at>=0)arr[at]=arr[i];arr[i]=k;if(BK[k].t==='a'){S.cds[i]=0}renderSkills();bookPop(k)}
  else if(pa==='unput'){const arr=BK[k].t==='a'?S.act:S.pas;arr[arr.indexOf(k)]=null;renderSkills();bookPop(k)}
  else if(pa==='lvup'){levelUp(k);bookPop(k)}
- else if(pa==='dupdis'){const o=S.books[k],p=o.dup.reduce((a,g)=>a+5*Math.pow(2,g),0);S.page+=p;o.dup=[];toast(`낙장 +${p}`);bookPop(k)}
- else if(pa==='sweep'){const N=S.cleared,st=ST[N];S.dun[k]--;if(k==='gold'){S.coin+=st.c*100;toast(`엽전 +${fmt(st.c*100)}`)}else if(k==='xp'){gain(0,st.x*100);toast(`경험치 +${fmt(st.x*100)}`)}else{const j=Math.max(3,Math.floor(3*Math.pow(1.04,N-1)));S.jusa+=j;toast(`경면주사 +${j}`)}hidePop()}
+ else if(pa==='dupdis'){const o=S.books[k],p=o.dup.reduce((a,g)=>a+5*Math.pow(2,g),0);S.page+=p;o.dup=[];toast(`스킬 조각 +${p}`);bookPop(k)}
+ else if(pa==='sweep'){const N=S.cleared,st=ST[N];S.dun[k]--;if(k==='gold'){S.coin+=st.c*100;toast(`골드 +${fmt(st.c*100)}`)}else if(k==='xp'){gain(0,st.x*100);toast(`경험치 +${fmt(st.x*100)}`)}else{const j=Math.max(3,Math.floor(3*Math.pow(1.04,N-1)));S.jusa+=j;toast(`각인석 +${j}`)}hidePop()}
  else if(pa==='idleh'){idlePop(+b.dataset.h);return}
- else if(pa==='idleget'){const p=S.idlePending;if(p){gain(p.c,p.x);S.shard+=p.r.conv;p.r.items.forEach(addItem);p.r.books.forEach(([bk,g])=>addBook(bk,g));toast(`방치 보상 수령 · 엽전 +${fmt(p.c)}`);S.idlePending=null}hidePop()}
+ else if(pa==='idleget'){const p=S.idlePending;if(p){gain(p.c,p.x);S.shard+=p.r.conv;p.r.items.forEach(addItem);p.r.books.forEach(([bk,g])=>addBook(bk,g));toast(`방치 보상 수령 · 골드 +${fmt(p.c)}`);S.idlePending=null}hidePop()}
  else if(pa==='pcell'){bossPrep(+b.dataset.i);return}
  else if(pa==='bossgo'){const c=+b.dataset.i;S.home=c;S.cell=c;savePreset();startBoss();return}
  else if(pa==='next'){hidePop();startStage(S.cleared+1);return}
@@ -947,10 +947,10 @@ $('autoA').onclick=()=>{S.auto=!S.auto;$('autoA').classList.toggle('on',S.auto);
 $('autoD').onclick=()=>{S.dodge=!S.dodge;$('autoD').classList.toggle('on',S.dodge);toast(S.dodge?'자동 회피: 큰 피해 예고만 피해요':'수동 회피: 칸을 직접 눌러 피하세요')};
 $('spd').onclick=()=>{S.spd=S.spd===1?2:1;$('spd').innerHTML=`<b>${S.spd}×</b>`;$('spd').classList.toggle('on',S.spd===2)};
 $('skp').onclick=e=>{const b=e.target.closest('.sk');if(!b)return;const i=+b.dataset.i,k=S.act[i];if(!k){toast(i===0?'1-3 첫 클리어로 파사 부적을 얻어요':'캐릭터 › 정보에서 장착해요');return}if(S.cds[i]>0)toast(`${BK[k].nm} ${S.cds[i].toFixed(1)}초 남음`);else cast(i)};
-$('potBtn').onclick=()=>{if(S.mode!=='b')toast('일반 사냥은 클리어마다 HP가 회복돼요');else if(S.potCd>0)toast(`환약 ${S.potCd.toFixed(0)}초 후 사용 가능`);else usePot()};
+$('potBtn').onclick=()=>{if(S.mode!=='b')toast('일반 사냥은 클리어마다 HP가 회복돼요');else if(S.potCd>0)toast(`회복약 ${S.potCd.toFixed(0)}초 후 사용 가능`);else usePot()};
 $('mapBtn').onclick=stageMap;
 $('moreBtn').onclick=()=>{const m=$('more');m.style.display=m.style.display==='none'?'flex':'none';renderMore()};
-function renderMore(){$('more').innerHTML=`<span>신철 조각 ${fmt(S.shard)}</span><span>낙장 ${fmt(S.page)}</span><span>경면주사 ${fmt(S.jusa)}</span>`}
+function renderMore(){$('more').innerHTML=`<span>강화석 ${fmt(S.shard)}</span><span>스킬 조각 ${fmt(S.page)}</span><span>각인석 ${fmt(S.jusa)}</span>`}
 $('chestBtn').onclick=()=>idlePop(8);
 $('menuBtn').onclick=testPop;
 $('bossBtn').onclick=()=>{
@@ -960,7 +960,7 @@ function bossPrep(cell){
  cell=cell??S.home;
  showPop(`<div class="rib">보스 도전 준비 · 두억시니</div><p class="note" style="margin-top:0">시작 칸을 고르세요. 이 칸이 평소 위치가 되고, 자동 회피 후 돌아와요.</p>
  <div class="mg">${BUF.flat().map((b,i)=>`<button data-pa="pcell" data-i="${i}" class="${i===cell?'on':''}">${b.t}</button>`).join('')}</div><div class="colh2"><span>후열</span><span>중열</span><span>전열 ▶ 보스</span></div>
- <div class="kv" style="margin:8px 0"><span>대표 패턴</span><span>파쇄 강타 · 12초마다</span><span>예고</span><span>현재 칸 2초 붉은 표시</span><span>환약</span><span>${S.pots}개 · HP ${S.potTh}% 이하 자동</span><span>제한 시간</span><span>90초</span></div>
+ <div class="kv" style="margin:8px 0"><span>대표 패턴</span><span>파쇄 강타 · 12초마다</span><span>예고</span><span>현재 칸 2초 붉은 표시</span><span>회복약</span><span>${S.pots}개 · HP ${S.potTh}% 이하 자동</span><span>제한 시간</span><span>90초</span></div>
  <div class="two"><button class="pbtn alt" data-pa="close">취소</button><button class="pbtn" data-pa="bossgo" data-i="${cell}">도전</button></div>`);
 }
 // 크기: ①은 가로 4 : 세로 3, 최대 화면 높이 50%. 3×3 타일은 바닥(아래 절반) 위에 원근으로 눕힌다
