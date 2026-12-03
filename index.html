@@ -230,6 +230,16 @@ h3 small{font:400 11px "Noto Sans KR";color:#7a6d52}
 .sq.fail{animation:shake .3s}.sq.land{animation:land .45s ease-out}@keyframes land{0%{transform:translateY(-14px) scale(1.25);opacity:.3}70%{transform:scale(.95)}100%{transform:none;opacity:1}}
 .flt{position:absolute;z-index:50;font:700 13px "Noto Sans KR";color:#7fe0b4;text-shadow:0 1px 2px #000;pointer-events:none;animation:flt 1s forwards}@keyframes flt{to{transform:translateY(-22px);opacity:0}}
 .dl.pulse{animation:pls .4s}@keyframes pls{40%{transform:scale(1.03);background:#d9f0dc}}
+/* D-42 페이퍼돌: 좌우 6칸 수직 1열 + 1:1 캐릭터 */
+.pd{grid-template-columns:44px minmax(0,1fr) 44px!important;gap:10px!important;align-items:stretch}
+.pcol{display:grid!important;grid-template-columns:44px!important;grid-template-rows:repeat(6,40px)!important;justify-items:center;grid-auto-rows:auto!important;gap:0!important;align-content:space-between!important}
+.pd .fig{aspect-ratio:1/1;width:100%;align-self:start;justify-content:center}
+.pd .figb .body{width:64px;height:76px;font-size:30px}.pd .figb .hat{left:-18px;right:-18px}.pd .figb{margin:18px 0 8px}
+.sq{width:44px;height:44px;border-radius:8px!important;align-self:center}.pcol .sq{width:40px;height:40px}
+.sq .pn{font:400 10px/1.15 "Noto Sans KR";color:#7a6d52;text-align:center;word-break:keep-all}.sq .pn small{font-size:8px}
+.sq.ext{border:1px dashed #d6c8a8;background:transparent;opacity:.6}
+.skr{justify-content:space-between!important;gap:6px!important;padding:0 2px}.skq{width:52px!important;height:52px!important;border-radius:8px!important}.skq b{font-size:22px}.skd{height:40px}
+.eqr{border:2px solid var(--gold)!important;background:#fff8e6!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sum{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#6b5f48;margin-bottom:8px}.sum b{color:var(--txt)}
 .doll{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
@@ -273,6 +283,45 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
 .colh2{display:grid;grid-template-columns:repeat(3,1fr);font-size:10px;color:#7a6d52;text-align:center;margin-top:2px}
 .pg{display:block;width:80%;height:4px;background:#e2d6bb;border-radius:2px;overflow:hidden;margin-top:2px}.pg i{display:block;height:100%;background:var(--jade)}
 .lkp{opacity:.55}
+
+/* ===== UI 시스템 v1 (D-43) — 버튼 컴포넌트 · 스타일 가이드 =====
+   크기: L 48 / M 40 / S 32(터치 44) · 타입: 주(금) / 보조(한지) · 상태: 기본·눌림·비활성·선택
+   곡률: 슬롯·버튼·카드 8 / 팝업·시트 12 · 간격 4의 배수 · 그림자 대신 1px 먹선 */
+:root{--gold:#c99a3a;--gold-d:#a57a22;--cin:#b8352a;--line:#c9b892;--sub:#7a6d52;--r:8px;
+ --bh-l:48px;--bh-m:40px;--bh-s:32px}
+.pbtn,.qe,.tg2,#bossBtn,.nb button,#mGo{font-family:"Noto Sans KR",sans-serif!important;font-weight:700;border-radius:var(--r)!important;box-shadow:none;text-decoration:none!important;letter-spacing:-.01em}
+/* 크기 */
+.pbtn{height:var(--bh-l);padding:0 16px!important;font-size:15px!important;margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.pbtn.m,.foot .pbtn.m{height:var(--bh-m);font-size:14px!important}
+.pbtn.s,.pbtn.qb,.qe,.capb .pbtn{height:var(--bh-s)!important;padding:0 12px!important;font-size:12px!important;width:auto!important;margin:0!important;position:relative;flex:none}
+.pbtn.s::after,.pbtn.qb::after,.qe::after,.capb .pbtn::after{content:"";position:absolute;inset:-6px 0}
+/* 타입: 주 */
+.pbtn,.qe{background:var(--gold)!important;color:#20190f!important;border:1px solid var(--gold-d)!important}
+/* 타입: 보조 */
+.pbtn.alt,.qe.alt,.pbtn.qb.alt{background:#e4d8bd!important;color:#3a3226!important;border:1px solid var(--line)!important}
+/* 상태 */
+.pbtn:not(:disabled):active,.qe:not(:disabled):active{transform:translateY(1px) scale(.98);filter:brightness(.93)}
+.pbtn:disabled,.qe:disabled{background:#d8d0c0!important;color:#8c826f!important;border-color:#cfc6b4!important;opacity:1!important}
+.pbtn.warn{background:var(--cin)!important;color:#fff!important;border-color:#8d2a20!important}
+/* 전투 조작(먹빛 바탕) = M 보조 · 켜짐은 선택 상태 */
+.tg2{height:var(--bh-m)!important;min-width:44px;background:#1c2030!important;border:1px solid #ffffff26!important;color:#aab!important;font-size:11px!important}
+.tg2.on{color:var(--gold)!important;border-color:var(--gold)!important;background:#2a2618!important}
+#bossBtn{background:#3a3e4f!important;color:#aab!important;border:1px solid #ffffff26!important}
+#bossBtn.on{background:var(--gold)!important;color:#20190f!important;border-color:var(--gold-d)!important;animation:none!important;outline:2px solid #c99a3a66;outline-offset:2px}
+/* 선택형(탭·칩) = S 보조 + 선택 상태 */
+#subt button,.chips button,.ptab button,.ttab button,.hrs button{height:var(--bh-s)!important;padding:0 12px!important;border-radius:var(--r)!important;background:#e4d8bd!important;color:#6b5f48!important;border:1px solid transparent!important;font:700 12px "Noto Sans KR"!important}
+#subt button.on,.chips button.on,.ptab button.on,.ttab button.on,.hrs button.on{background:#2a2418!important;color:#efe6d2!important}
+.ptab button,.ttab button{height:var(--bh-m)!important;font-size:13px!important}
+.nb button{width:var(--bh-s)!important;height:var(--bh-s)!important;background:#2a2418!important}
+/* 스타일 가이드: 평면·먹선·낙관 */
+.card,.row,.fig,.slot,.bk,.ban,.sum .pbtn{border-radius:var(--r)!important}
+#pop .pc{border-radius:12px!important;border:1px solid var(--gold-d)!important;box-shadow:0 8px 0 #0003}
+.fig{background:#f6efdd!important;border:1px solid var(--line)!important}
+.card{box-shadow:none}.todo{border-radius:var(--r)!important;border-width:1px!important}
+.sk.rdy{box-shadow:none!important;border-color:var(--gold)!important}
+.dl{border-radius:var(--r)!important;border-width:1px!important}
+.rib{letter-spacing:.02em}
+.seal{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:3px;background:var(--cin);color:#fff;font:700 11px "Gowun Batang";margin-right:4px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -286,12 +335,12 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
       <div class="pf"><div class="por">退</div><div class="pfr"><div class="l1"><b id="lv">Lv 1</b><span id="cpS" data-flt="1"></span></div><div class="xpr"><div class="xpb"><i id="xpi"></i></div><span id="xpp">0%</span></div></div></div>
       <div class="brow"><div class="pill"><div class="nm" id="stNm"></div><div class="bar" id="pbar"><i id="pbi"></i></div><small id="pinfo"></small><div class="bar time" id="tbar" style="display:none"><i id="tbi"></i></div></div><button id="bossBtn">보스 도전</button></div>
     </div>
-    <div class="tr"><div class="ic"><button id="chestBtn" title="방치 보상">箱<small class="il">방치</small></button><button id="mapBtn" title="지도">圖<small class="il">지도</small></button><button id="menuBtn" title="설정">⚙<small class="il">설정</small></button></div>
+    <div class="tr"><div class="ic"><button id="chestBtn" title="방치 보상">箱<small class="il">방치</small></button><button id="mapBtn" title="지도">圖<small class="il">지도</small></button><button id="menuBtn" title="설정">設<small class="il">설정</small></button></div>
       <div class="cur"><i>金</i><span id="coin">1,000</span></div><div class="cur"><i style="color:#8fe0c8">寶</i><span id="jade">0</span></div><button class="cur" id="moreBtn" style="font-size:10px">▼</button><div id="more" class="cur" style="display:none;flex-direction:column;align-items:flex-end;gap:1px"></div></div>
     <div id="gp"><div id="grid"></div></div>
     <div class="sp me" id="meS"><div class="tag">퇴마사</div><div class="hpb"><i id="hpi"></i><b id="shi"></b></div><div class="bd" id="me">退</div><div class="sh"></div></div>
     <div id="foes"></div>
-    <div id="warn">⚠ 破 예고! 붉은 칸에서 벗어나세요</div>
+    <div id="warn"><span class="seal">破</span>예고! 붉은 칸에서 벗어나세요</div>
   </section>
   <div id="ctl">
     <div class="skp" id="skp"></div>
@@ -303,7 +352,7 @@ button.ban{width:100%;border:0;text-align:left}button.ban:disabled{opacity:.5}
   </div>
   <section id="log"><div id="todoBox"></div><div id="logl"></div></section>
   <section id="sheet">
-    <div id="mini"><span id="mSt"></span><span class="mhp"><i id="mHp"></i></span><span id="mWarn">⚠ 破 예고</span><button id="mBack">전투 ›</button></div>
+    <div id="mini"><span id="mSt"></span><span class="mhp"><i id="mHp"></i></span><span id="mWarn">破 예고</span><button id="mBack">전투 ›</button></div>
     <div id="shd"><div class="grab"></div><div class="shr"><b id="shT"></b><div id="subt"></div><button id="shX" aria-label="닫기">✕</button></div></div>
     <div id="sbody"></div>
   </section>
@@ -748,20 +797,21 @@ function tryEnh(sl){
  if(left<=1||rnd()<p){e.n=t;e.fb=0;e.cnt=0;S.fxS={sl,c:'flash',t:performance.now()};toast(`${SLOT[sl].nm} 칸 +${t} 성공!`);return true}
  const [,inc]=EP[t];e.fb+=inc;e.cnt++;S.fxS={sl,c:'fail',t:performance.now()};toast(`${SLOT[sl].nm} 칸 +${t} 실패 · 다음 확률 소폭 상승`);return false;
 }
-function slotBtn(sl){const it=S.eq[sl],e=S.enh[sl],lk=SLOT[sl].ch,on=S.sel.t==='eq'&&S.sel.k===sl,fx=S.fxS&&S.fxS.sl===sl&&performance.now()-S.fxS.t<500?' '+S.fxS.c:'';
- return `<button class="sq${on?' sel':''}${lk?' lk':''}${it?'':' emp'}${fx}" data-sl="${sl}" title="${SLOT[sl].nm}" style="${it?'border-color:'+GR[it.g].c+';background:'+GR[it.g].c+'22':''}"><b>${ICON[sl]}</b>${e.n?`<em>+${e.n}</em>`:''}${lk?'<i class="lkI">2장</i>':''}${!lk&&bestUp(sl)?'<i class="dot"></i>':''}</button>`}
+function slotBtn(sl){if(!sl)return '<span class="sq ext" aria-hidden="true"></span>';const it=S.eq[sl],e=S.enh[sl],lk=SLOT[sl].ch,on=S.sel.t==='eq'&&S.sel.k===sl,fx=S.fxS&&S.fxS.sl===sl&&performance.now()-S.fxS.t<500?' '+S.fxS.c:'';
+ return `<button class="sq${on?' sel':''}${lk?' lk':''}${it?'':' emp'}${fx}" data-sl="${sl}" title="${SLOT[sl].nm}" style="${it?'border-color:'+GR[it.g].c+';background:'+GR[it.g].c+'22':''}">${it?`<b>${ICON[sl]}</b>`:`<span class="pn">${SLOT[sl].nm}${lk?'<br><small>2장</small>':''}</span>`}${e.n?`<em>+${e.n}</em>`:''}${!lk&&bestUp(sl)?'<i class="dot"></i>':''}</button>`}
 function skBtn(i){const pas=i===4,k=pas?S.pas[0]:S.act[i],on=S.sel.t==='sk'&&S.sel.k===i;
- return `<button class="sq skq${pas?' pas':''}${on?' sel':''}${k?'':' emp'}" data-ski="${i}" title="${k?BK[k].nm:(pas?'패시브':'액티브 '+(i+1))}"><b>${k?BK[k].g:(pas?'P':i+1)}</b>${k?`<em>${S.books[k].lv}</em>`:''}${k&&canLv(k)?'<i class="dot"></i>':''}</button>`}
-const LS=['gat','do','to','se','mi','bu'],RS=['yeom','ga','no','bang','yeong'];
+ return `<button class="sq skq${pas?' pas':''}${on?' sel':''}${k?'':' emp'}" data-ski="${i}" title="${k?BK[k].nm:(pas?'패시브':'액티브 '+(i+1))}">${k?`<b>${BK[k].g}</b><em>${S.books[k].lv}</em>`:`<span class="pn">${pas?'패시브':'액티브<br>'+(i+1)}</span>`}${k&&canLv(k)?'<i class="dot"></i>':''}</button>`}
+const LS=['gat','do','se','to','mi','bu'],RS=['yeom','ga','no','bang','yeong',null];
 function charInfo(){
  const s=stats(),lock=S.mode==='b'&&!S.over;
  let fix=`<div class="pd"><div class="pcol">${LS.map(slotBtn).join('')}</div>
   <div class="fig"><div class="figb"><div class="hat"></div><div class="body">退</div></div><b>퇴마사 Lv${S.lv}</b><span>전투력 <b>${fmt(s.cp)}</b></span><button class="stl" data-act="stats">능력치 상세 ›</button></div>
   <div class="pcol">${RS.map(slotBtn).join('')}</div></div>
-  <div class="skr"><span class="skl">스킬</span>${[0,1,2,3].map(skBtn).join('')}<span class="skd"></span>${skBtn(4)}</div>`;
+  <div class="skr">${[0,1,2,3].map(skBtn).join('')}<span class="skd"></span>${skBtn(4)}</div>`;
  let h='';
  if(S.sel.t==='eq'){const sl=S.sel.k,list=S.bag.filter(it=>!sl||it.sl===sl).map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d),ups=SK.filter(x=>bestUp(x)).length;
   h=`<div class="fl lh"><span class="chips"><button data-fl="" class="${sl?'':'on'}">전체 ${S.bag.length}</button>${sl?`<button class="on">${SLOT[sl].nm} ${list.length}</button>`:''}</span>${sl&&!SLOT[sl].ch?`<span class="acts"><button class="pbtn qb" data-eqp="enh">강화 +${S.enh[sl].n}</button><button class="pbtn qb alt" data-eqp="info">상세</button></span>`:''}${ups&&!sl?`<button class="pbtn qb" data-act="autoeq" ${lock?'disabled':''}>추천 장착 ${ups}</button>`:''}</div>`
+   +(sl&&S.eq[sl]?`<div class="row eqr" data-eqr="${sl}"><span class="gd" style="background:${GR[S.eq[sl].g].c}">${GR[S.eq[sl].g].nm}</span><span class="rn">${S.eq[sl].nm} <small>착용 중 · Lv${S.eq[sl].L} · 칸 +${S.enh[sl].n}</small><small class="ln">${itemLine(S.eq[sl])}</small></span><span class="dc">상세 ›</span></div>`:'')
    +(list.length?`<div class="list">${list.map(({it,d})=>itemRow(it,d,true)).join('')}</div>`:`<div class="card empty">${sl?SLOT[sl].nm+' 후보가 없어요.':'인벤토리에 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.'}</div>`);
  }else{const i=S.sel.k,pas=i===4,k=pas?S.pas[0]:S.act[i];
   const cand=Object.keys(S.books).filter(x=>BK[x].t===(pas?'p':'a')&&x!==k);
@@ -786,7 +836,7 @@ function renderSheet(){
  }else if(t==='inv'&&sub==='mat'){
   const mats=[['石','강화석',S.shard,'장비 칸 강화 재료 · 장비 분해로 얻어요'],['片','스킬 조각',S.page,'스킬 레벨업 재료 · 중복 스킬 분해로 얻어요'],['印','각인석',S.jusa,'각인 재료 · 각인석 던전에서 얻어요']];
   h=`<div class="list">${mats.map(([g,n,v,d])=>`<div class="row"><b class="bg">${g}</b><span class="rn">${n}<small class="ln">${d}</small></span><b>${fmt(v)}</b></div>`).join('')}
-  <div class="row"><b class="bg">丸</b><span class="rn">회복약 ${S.pots}개<small class="ln">최대 HP 30% 회복 · 쿨타임 30초 · HP ${S.potTh}% 이하 자동</small></span><button class="pbtn" style="width:auto;margin:0;padding:7px 10px;font-size:12px" data-act="buypot">구매 · 골드 ${fmt(potPrice())}</button></div></div>
+  <div class="row"><b class="bg">丸</b><span class="rn">회복약 ${S.pots}개<small class="ln">최대 HP 30% 회복 · 쿨타임 30초 · HP ${S.potTh}% 이하 자동</small></span><button class="pbtn s" data-act="buypot">구매 · 골드 ${fmt(potPrice())}</button></div></div>
   <p class="note">재료는 장비 칸(${S.cap}칸)을 차지하지 않아요.</p>`;
  }else if(t==='dun'&&sub==='day'){
   const N=N0(),st=ST[N];
@@ -892,12 +942,19 @@ function idlePop(h){
  <p class="note">기준 1-${N} · 표준 ${runs}회분(10%). 일반 장비 ${r.convN}개 → 강화석 ${r.conv}. 고급 이상 장비 ${r.items.length}개${r.items.length?': '+r.items.map(i=>GR[i.g].nm+' '+SLOT[i.sl].nm).join(', '):''}</p>
  <button class="pbtn" data-pa="idleget">수령</button>`);
 }
+function compPop(){const sz=[['L','','대 48'],['M','m','중 40'],['S','s','소 32']];
+ showPop(`<div class="rib">버튼 컴포넌트</div><p class="note" style="margin-top:0">크기 3 × 타입 2(주·보조) × 상태(기본·눌림·비활성). 눌림은 직접 눌러 확인해요.</p>
+ ${sz.map(([n,c,l])=>`<div style="margin-top:10px;font:700 12px 'Noto Sans KR';color:#7a6d52">${l}</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+  <button class="pbtn ${c}" style="${c==='s'?'':'width:auto'}">주 기본</button><button class="pbtn ${c} alt" style="${c==='s'?'':'width:auto'}">보조 기본</button><button class="pbtn ${c}" disabled style="${c==='s'?'':'width:auto'}">비활성 · 강화석 2 부족</button></div>`).join('')}
+ <div style="margin-top:12px;font:700 12px 'Noto Sans KR';color:#7a6d52">선택형(탭·칩)</div><div class="chips" style="margin-top:4px"><button class="on">선택</button><button>기본</button></div>
+ <div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn">주 행동</button></div>`)}
 function testPop(){
  showPop(`<div class="rib">테스트 도구</div><p class="note">플레이테스트용이에요. 새로고침하면 처음부터 다시 시작해요(저장 없음).</p>
  <button class="pbtn alt" data-pa="t9">1-9까지 클리어 처리 (첫 클리어 보상 포함)</button>
  <button class="pbtn alt" data-pa="tfirst">첫 세션 기준 세팅 (첫 클리어 장비 6부위 · 부적·도포·미투리 +5)</button>
  <button class="pbtn alt" data-pa="tres">골드 +50,000 · 강화석 +300 · 스킬 조각 +100</button>
  <button class="pbtn alt" data-pa="tdun">일일 던전 입장권 초기화</button>
+ <button class="pbtn alt" data-pa="tcomp">버튼 컴포넌트 보기</button>
  <p class="note" style="margin-top:8px">밸런스 검증용 시험 빌드(밸런스 문서 §2, 특성 대신 고정 보정). 현재: ${PRE[S.pre].nm}</p><div class="two" style="grid-template-columns:1fr 1fr 1fr">${Object.entries(PRE).map(([k,p])=>`<button class="pbtn alt" data-pa="tb_${k}">${p.nm}</button>`).join('')}</div>
  <button class="pbtn alt" data-pa="close">닫기</button>`);
 }
@@ -939,7 +996,8 @@ $('sbody').onclick=e=>{
  const pb=e.target.closest('[data-act=buypot]');if(pb){const c=potPrice();if(S.coin<c){toast('골드가 부족해요');return}S.coin-=c;S.pots++;toast(`회복약 +1 (보유 ${S.pots})`);renderSheet();return}
  const qq=e.target.closest('[data-eqq]');if(qq){if(!qq.disabled){equipItem(+qq.dataset.eqq);ui(true)}return}
  const fl=e.target.closest('[data-fl]');if(fl){S.sel={t:'eq',k:null};renderSheet();return}
- const sl=e.target.closest('.sq[data-sl]');if(sl){S.sel={t:'eq',k:sl.dataset.sl};renderSheet();return}
+ const sl=e.target.closest('.sq[data-sl]');if(sl){const k=sl.dataset.sl;S.sel={t:'eq',k};renderSheet();if(S.eq[k]&&!SLOT[k].ch)eqPop(k,'info');return}
+ const eqr=e.target.closest('[data-eqr]');if(eqr){eqPop(eqr.dataset.eqr,'info');return}
  const ep=e.target.closest('[data-eqp]');if(ep){eqPop(S.sel.k,ep.dataset.eqp);return}
  const sk2=e.target.closest('[data-skp]');if(sk2){bookPop(sk2.dataset.skp);return}
  const ski=e.target.closest('[data-ski]');if(ski){const i=+ski.dataset.ski;S.sel={t:'sk',k:i};renderSheet();return}
@@ -997,6 +1055,7 @@ $('popc').onclick=e=>{
  else if(pa==='t9'){clearTo9();hidePop();startStage(9);toast('1-9까지 클리어 처리')}
  else if(pa==='tfirst'){firstSession();hidePop();startStage(9);toast('첫 세션 기준 세팅 완료 · 보스 도전 가능')}
  else if(pa==='tres'){S.coin+=50000;S.shard+=300;S.page+=100;toast('재화 지급')}
+ else if(pa==='tcomp'){compPop();return}
  else if(pa==='tdun'){S.dun={gold:1,xp:1,jusa:1};toast('입장권 초기화')}
  ui(true);
 };
