@@ -9,6 +9,8 @@
 - `icons/` — 앱 아이콘
 - `assets/lpc_astra/` — 셀레네·보스 LPC 스프라이트 시트와 크레딧 (`tools/lpc_astra/`로 다시 합성)
 - `assets/icons/` — 장비·스킬북 아이콘 아틀라스 (임시, 교체 예정)
+- `assets/audio/` — 배경음(사냥·보스, 게임이 직접 불러옴)과 효과음 원본·크레딧 (`tools/audio/build_audio.py`로 가공, 효과음은 index.html 안에 들어 있음)
+- `assets/vfx/superpowers/` — 몬스터 공격·보스 장판 도트 이펙트 시트 원본과 크레딧 (CC0)
 - `git-push.bat` — 더블클릭하면 GitHub에 커밋·푸시
 
 ## 폰에 설치하기
