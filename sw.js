@@ -1,6 +1,6 @@
 // 아스트라 PWA 서비스워커: 앱 파일은 네트워크 우선, 오프라인이면 캐시 사용
 // 새 버전은 대기하다가 화면의 [새로고침]을 누르면 교체됨 (CACHE 이름은 tools/build_pwa.py가 빌드마다 갱신)
-const CACHE = 'astra-f817a820';
+const CACHE = 'astra-28743130';
 const CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
