@@ -3,7 +3,7 @@
 사용: python3 tools/build_pwa.py <전투씬_프로토.html> [index.html]
 프로토는 그대로 두고, PWA에 필요한 부분(메타/매니페스트, 화면 고정, 세이프에어리어,
 전투 영역 42% 상한, 서비스워커 등록)만 덧씌운다. 패턴을 못 찾으면 실패한다."""
-import re, sys
+import os, re, sys
 
 src = open(sys.argv[1], encoding='utf-8').read().replace('\r\n', '\n')
 out = sys.argv[2] if len(sys.argv) > 2 else 'index.html'
@@ -46,6 +46,10 @@ def sub(pat, rep, s, flags=0):
     return s2
 
 s = src
+# 이미지 경량화(스프라이트 여백 자르기·무손실 WebP). 이미 줄인 프로토면 그대로 지나감
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from optimize_assets import optimize
+s = optimize(s)
 s = sub(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + HEAD, s)
 s = sub(r'#app\{[^}]*\}', APP, s)
 # 하단 여백: #nav에 safe-area의 절반만
