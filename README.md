@@ -32,4 +32,6 @@ PWA는 https 주소에서만 설치됩니다. GitHub Pages를 켜면 됩니다.
 python3 tools/build_pwa.py <전투씬_프로토.html> index.html
 ```
 PWA 전용 처리: 매니페스트·아이콘 메타, iOS 상태바(black), 화면 전체 고정(#app fixed), 하단 safe-area 절반, 전투 영역 높이 42% 상한, 서비스워커 등록(새 버전이 올라오면 화면 위에 '업데이트됐어요 [새로고침]' 안내, 열려 있는 동안 5분마다·앱 복귀 시 확인). 스크립트가 `sw.js` 캐시 이름을 빌드 해시로 자동 갱신합니다.
+
+빌드할 때 `tools/optimize_assets.py`가 자동으로 이미지를 줄입니다: 몬스터·보스 스프라이트 시트의 칸 여백을 잘라 내고(화면에선 원래 칸 크기·위치에 픽셀 그대로 그림), PNG는 무손실 WebP로 바꿉니다. 프로토에 새 그림을 원본 그대로 넣어도 됩니다. 프로토 자체를 줄이려면 `python3 tools/optimize_assets.py <전투씬_프로토.html>`.
 GitHub Pages: https://recoba00-avatye.github.io/exorcist-log/
