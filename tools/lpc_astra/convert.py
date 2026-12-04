@@ -50,7 +50,7 @@ ICON_JS = ('<script>/* UI 아이콘: Lucide (ISC). PUA 글자 하나뿐인 글�
  'function fixT(t){const d=t.data;if(d.length===1&&I[d])t.parentNode.replaceChild(mk(d),t)}'
  'function scan(n){if(n.nodeType===3){fixT(n);return}if(n.nodeType!==1||n.namespaceURI===NS)return;const w=document.createTreeWalker(n,4),a=[];while(w.nextNode()){const t=w.currentNode;if(t.data.length===1&&I[t.data])a.push(t)}a.forEach(fixT)}'
  'scan(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){fixT(m.target);continue}for(const n of m.addedNodes)scan(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true})})();</script>\n'
- '<style>.lic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}:where(i,b,em,span):has(>svg.lic){flex:none}</style>\n')
+ '<style>.lic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}:where(i,b,em,span):has(>svg.lic){flex:none}/* 장비·스킬북 아이콘은 등급 테두리가 그림에 포함 → 칸 테두리·바탕을 빼고 아이콘이 칸을 채움 */.gi:has(.gic,.bic),.sq:has(.gic,.bic){border-color:transparent!important;background:none!important}.gi:has(.gic,.bic):not(.on){box-shadow:none}.gi:has(.gic,.bic) .gb,.sq:has(.gic,.bic) .gb{width:100%!important;height:100%!important;margin:0!important}.gic,.bic{border-radius:6px}.sk .bic{inset:6%}</style>\n')
 i = s.rindex('</body>')
 s = s[:i] + ICON_JS + s[i:]
 
@@ -83,6 +83,18 @@ ci = s.index('<div class="rib">크레딧</div>'); cj = s.index('<p style="font-s
 s = s[:ci] + ('<div class="rib">크레딧</div><p style="font-size:12px;margin-top:12px">셀레네·보스·몬스터 스프라이트는 Liberated Pixel Cup(LPC) 에셋을 Universal LPC Spritesheet Character Generator로 합성·색 변경해 썼어요. 라이선스: OGA-BY 3.0 · CC-BY 3.0 · CC0(레이어별, 공유 조건 없는 쪽 선택).</p>'
     f'<p class="note" style="line-height:1.6">{authors}</p><p class="note">레이어별 출처·라이선스: 프로토타입/assets/lpc/CREDITS.md · 프로토타입/assets/lpc_astra/CREDITS.md</p>'
     '<p style="font-size:12px;margin-top:10px">UI 아이콘: Lucide (lucide.dev), ISC 라이선스.</p>') + s[cj:]
+
+# 장비·스킬북 아이콘: 사용자 제공 아스트라 시트(테두리 포함)
+import io
+from PIL import Image as _I
+def _webp(fn):
+    b = io.BytesIO(); _I.open(fn).save(b, 'WEBP', quality=88, method=6); return base64.b64encode(b.getvalue()).decode()
+for cls, fn in (('.gic{', '/home/user/work/icons/gear_atlas.png'), ('.bic{', '/home/user/work/icons/book_atlas.png')):
+    i = s.index(cls); a = s.index('url(data:image/', i); b = s.index(')', a)
+    s = s[:a] + 'url(data:image/webp;base64,' + _webp(fn) + s[b:]
+
+# 버그: 저장된 clrW(마지막 클리어 웨이브 번호)가 재접속 뒤 다시 같은 웨이브 번호에 걸리면 클리어 처리가 막혀 멈춤 → 스테이지 시작 때 초기화
+must("function startStage(n){S.stage=n;", "function startStage(n){S.stage=n;S.clrW=null;")
 
 open(dst, 'w', encoding='utf-8').write(s)
 print('ok', dst, len(s))
