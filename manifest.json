@@ -1,7 +1,7 @@
 {
-  "name": "오늘도 퇴마 중: 요괴실록",
-  "short_name": "요괴실록",
-  "description": "요괴실록 전투씬 프로토타입",
+  "name": "아스트라: 어둠의 불꽃",
+  "short_name": "아스트라",
+  "description": "아스트라: 어둠의 불꽃 전투씬 프로토타입",
   "id": "./",
   "start_url": "./",
   "scope": "./",
