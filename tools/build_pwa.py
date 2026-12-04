@@ -12,7 +12,7 @@ HEAD = '''<meta name="theme-color" content="#10132a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="요괴실록">
+<meta name="apple-mobile-web-app-title" content="아스트라">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -64,9 +64,9 @@ swp = os.path.join(os.path.dirname(os.path.abspath(out)), 'sw.js')
 if os.path.exists(swp):
     h = hashlib.sha1(s.encode('utf-8')).hexdigest()[:8]
     sw = open(swp, encoding='utf-8').read()
-    sw, n = re.subn(r"const CACHE = '[^']*';", f"const CACHE = 'yogoe-{h}';", sw)
+    sw, n = re.subn(r"const CACHE = '[^']*';", f"const CACHE = 'astra-{h}';", sw)
     if n != 1:
         sys.exit('sw.js CACHE 줄 없음')
     open(swp, 'w', encoding='utf-8').write(sw)
-    print('sw cache', f'yogoe-{h}')
+    print('sw cache', f'astra-{h}')
 print('ok', out, len(s))
