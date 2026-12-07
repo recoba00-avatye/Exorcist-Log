@@ -819,6 +819,33 @@ span.imk s.e{background:#0b0d18!important;border:1px solid #aab6dd!important;box
 .sq span.imk s,.ri span.imk s,.cn i span.imk s{width:4px;height:4px}.sq span.imk u,.ri span.imk u,.cn i span.imk u{width:5px;height:5px}
 .cn i{position:relative}
 .gi .tg{top:3px;bottom:auto}
+/* D-75 시트 탭 = 맨 위 고정(스크롤과 무관), 오른쪽 닫기 */
+#stb{flex:none;display:flex;align-items:center;gap:6px;padding:8px var(--sx);background:#111422;border-bottom:1px solid #e2b54a44;position:relative;z-index:3}
+#stb #subt{flex:1;min-width:0;display:flex;gap:4px;padding:0!important;overflow-x:auto;scrollbar-width:none}#stb #subt::-webkit-scrollbar{display:none}
+#stb #subt button{flex:1 0 auto;min-width:56px;height:36px!important}
+#shX2{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:var(--r);background:#232842;border:1px solid #363d5c;color:#ece3cc;font-size:18px;position:relative}#shX2::after{content:'';position:absolute;inset:-6px}
+#sact{padding:8px var(--sx) 8px!important}
+/* 팝업: 제목·탭을 위에 고정 */
+#popc>.rib{position:sticky;top:0;z-index:4}
+#popc>.ptab{position:sticky;top:var(--ribH,44px);z-index:4;margin:0 calc(-1*var(--sx)) 8px;padding:8px var(--sx);background:#1c2135;border-bottom:1px solid #363d5c}
+#popc>.rib+.ptab{margin-top:-10px}
+#popc>.px{z-index:5}
+/* 인벤토리 타일 이름 */
+.gi .gn{position:absolute;left:0;right:0;top:3px;font-size:10px;line-height:12px;color:#a59f8b;text-align:center;pointer-events:none}
+.sum b.ok{color:#7fd8a6}
+/* 제작: 부위 머리 + 제작식 줄 */
+.crh{display:flex;align-items:center;gap:10px;margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:#161a2b;border:1px solid #363d5c}
+.crh .gi{width:44px;height:44px;flex:none;position:relative}.crh>div{display:flex;flex-direction:column;min-width:0}.crh b{font:700 15px "Gowun Batang";color:#e8c45a}.crh small{font-size:11px;color:#a59f8b}
+.rcr{display:flex;flex-direction:column;gap:6px;width:100%;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:#1a1f33;border:1px solid #363d5c;border-left:4px solid var(--tc);text-align:left;color:#ece3cc;font:inherit}
+.rcr.ok{background:color-mix(in srgb,var(--tc) 12%,#1a1f33);border-color:color-mix(in srgb,var(--tc) 70%,#363d5c)}
+.rch{display:flex;align-items:center;gap:8px}.rch b{flex:1;min-width:0;font:700 14px "Gowun Batang";overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtg{flex:none;font:700 11px/18px "Noto Sans KR";font-style:normal;padding:0 7px;border-radius:9px;background:var(--tc);color:#fff}
+.cpg{flex:none;font:700 12px/18px "Noto Sans KR";padding:0 7px;border-radius:8px}.cpg.up{background:#1f7a55;color:#fff}.cpg.dn{background:#5a2a2a;color:#f3b0a8}
+.rwp .gi .imk{top:2px;bottom:auto}
+.rcb{display:flex;align-items:center;gap:10px}.rcb .rwq{flex:none;gap:3px}.rcb .rwq .rqi,.rcb .rwq .rqi .rnc{width:28px;height:28px}.rcb small{font-size:11px;color:#c9c2ab;line-height:1.35}
+.rcf{display:flex;align-items:center;justify-content:space-between;font-size:12px}.rcf>span{color:#e8c45a;font-weight:700}
+.rst{font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:8px}.rst.ok{background:#1f7a55;color:#fff}.rst.no{background:#2b3150;color:#a59f8b}
+#nav [data-t=bag]{letter-spacing:-.04em}
 </style>
 </head>
 <body>
@@ -848,8 +875,9 @@ span.imk s.e{background:#0b0d18!important;border:1px solid #aab6dd!important;box
   <section id="sheet">
     <div id="mini"><span id="mSt"></span><span class="mhp"><i id="mHp"></i></span><span id="mWarn">강타 예고</span><button id="mBack">전투 ›</button></div>
     <div id="shd"><div class="grab"></div><div class="shr"><b id="shT"></b><button id="shX" aria-label="닫기">✕</button></div></div>
+    <div id="stb"><div id="subt" role="tablist"></div><button id="shX2" aria-label="닫기"><i></i></button></div>
     <div id="sbody"></div>
-    <div id="sfoot"><div id="sact"></div><div id="subt"></div></div>
+    <div id="sfoot"><div id="sact"></div></div>
   </section>
   <div id="toast"></div>
   <div id="pop"><div class="pc" id="popc"></div></div>
@@ -857,9 +885,9 @@ span.imk s.e{background:#0b0d18!important;border:1px solid #aab6dd!important;box
     <button data-t="grow"><i></i>성장</button>
     <button data-t="eq"><i></i>장비</button>
     <button data-t="sk"><i></i>스킬</button>
-    <button data-t="x" id="navC"><i></i>방치</button>
+    <button data-t="cr"><i></i>제작</button>
     <button data-t="dun"><i></i>던전</button>
-    <button data-t="bag"><i></i>가방</button>
+    <button data-t="bag"><i></i>인벤토리</button>
     <button data-t="shop"><i></i>상점</button>
   </nav>
 </div>
@@ -1173,7 +1201,7 @@ let UID=1;
 const S={stage:1,cleared:0,lv:1,xp:0,tr:{},trD:null,trTab:'G',presets:[null,null],pi:0,potTh:40,autoNext:true,mvRedT:0,potDefT:0,killAtkT:0,coin:1000,shard:0,page:0,jusa:0,jade:0,mode:'n',kills:0,wv:0,clears:0,gt:0,open:false,scrK:null,auto:true,dodge:true,spd:1,pre:'bal',preNext:null,
  px:.25,py:.55,me:{dir:3},mvT:null,manT:0,dodgeT:0,atkT:.5,cds:[0,0,0,0],potCd:0,pots:3,hp:600,shield:0,shT:0,counter:false,enemies:[],tg:[],t:0,wave:0,waveT:0,vulT:0,over:false,meter:null,lastBoss:null,
  eq:{},enh:{},bag:[],cap:100,capBuy:0,books:{},act:[null,null,null,null],pas:[null],dun:{gold:1,xp:1,jusa:1},mark:0,
- tab:'eq',sub:{grow:'stat',eq:'gear',sk:'a',dun:'day',bag:'eq',shop:'rec'},sel:{t:'eq',k:null},cards:[],offer:null,mail:null,eqTab:'info'};
+ tab:'eq',sub:{grow:'stat',eq:'gear',sk:'a',dun:'day',bag:'all',cr:'craft',shop:'rec'},sel:{t:'eq',k:null},cards:[],offer:null,mail:null,eqTab:'info'};
 SK.forEach(k=>{S.eq[k]=null;S.enh[k]={n:0,fb:0,cnt:0}});
 const N0=()=>Math.max(1,S.cleared);
 // ===== 장비 생성·스탯 =====
@@ -1361,7 +1389,7 @@ function raidPrep(lv){const R=RAID[lv-1],B=raidB(lv),r=rdState(),pr=r.left>0;
 function startRaid(lv){const r=rdState();S.raidLv=lv;S.raidB=raidB(lv);S.raidRw=r.left>0;savePreset();hidePop();if(S.open)closeSheet();startBoss()}
 function rdChest(lv,small){const R=RAID[lv-1],L=ST[Math.max(R.un,Math.min(MAXN,S.cleared))].L,out=[];
  const cat=small?pick([2,3,4],[20,12,8]):pick([0,1,2,3,4],RCAT.map(c=>c[1]));
- if(cat===0){const g=pick([0,1,2,3,4],R.gp),pl=ST[Math.min(MAXN,R.un)].pool,it=makeItem(pl[Math.floor(rnd()*pl.length)],L,g);if(rnd()*100<R.sock)it.sock=sockN();dexAdd(it);if(it.g>=2)centerNote('drop',it);if(S.bag.length>=S.cap&&it.g<2){sendMail('월드 상자 장비','가방이 가득 차서 보관',null,0,it);out.push(`${GR[it.g].nm} ${it.nm} (보상함)`)}else{S.bag.push(it);out.push(`<b style="color:${GR[it.g].c}">${GR[it.g].nm} ${it.nm}</b>`)}}
+ if(cat===0){const g=pick([0,1,2,3,4],R.gp),pl=ST[Math.min(MAXN,R.un)].pool,it=makeItem(pl[Math.floor(rnd()*pl.length)],L,g);if(rnd()*100<R.sock)it.sock=sockN();dexAdd(it);if(it.g>=2)centerNote('drop',it);if(S.bag.length>=S.cap&&it.g<2){sendMail('월드 상자 장비','인벤토리가 가득 차서 보관',null,0,it);out.push(`${GR[it.g].nm} ${it.nm} (보상함)`)}else{S.bag.push(it);out.push(`<b style="color:${GR[it.g].c}">${GR[it.g].nm} ${it.nm}</b>`)}}
  else if(cat===1){const {act,pas}=bookPool(R.un),all=[...act,...pas],k=pick(all.map(a=>a[0]),all.map(a=>a[1]||1)),g=pick([0,1,2,3,4],R.gp);const p=addBook(k,g);out.push(`<span style="--gc:${GR[g].c}">${bIco(k,g,'in')}</span><b style="color:${GR[g].c}">${GR[g].nm}</b> 스킬북 ${BK[k].nm}${p?` → 스킬 조각 +${p}`:''}`)}
  else{const n=Math.round([0,0,30,15,3][cat]*lv*(small?.5:1));if(cat===2)S.shard+=n;else if(cat===3)S.page+=n;else S.jusa+=n;out.push(`${['','','강화 조각','스킬 조각','세공석'][cat]} +${n}`)}
  return out}
@@ -1416,11 +1444,11 @@ function rnMergeAll(dry){const R={...(S.runes||{})};let n=0;for(let t=0;t<4;t++)
  if(!dry){for(const id in R)if(R[id]<=0)delete R[id];S.runes=R}return{n,c:0}}
 const rnLock=()=>S.mode==='b'&&!S.over;
 function rnItem(tg){const [t,v]=String(tg).split(':');return t==='eq'?S.eq[v]:S.bag.find(x=>x.id===+v)}
-function rnRet(tg){const [t,v]=String(tg).split(':');if(t==='eq')eqPop(v,'rune');else if(t==='it')itemPop(+v);else if(t==='rn')rnInfoPop(v);else hidePop()}
+function rnRet(tg){const [t,v]=String(tg).split(':');if(t==='eq')eqPop(v,'rune');else if(t==='it')itemPop(+v,'rune');else if(t==='rn')rnInfoPop(v);else hidePop()}
 function rnTg(it){return Object.values(S.eq).includes(it)?'eq:'+it.sl:'it:'+it.id}
 // ===== D-70 제작식(디아블로식 룬 조합): 소켓 수가 맞는 빈 소켓 장비에 정해진 룬을 순서대로 넣으면 특별 장비가 된다 =====
 // 장비의 등급·옵션·룬 효과는 그대로 남고, 제작식 고유 능력치가 범위 안에서 무작위로 붙는다(전투력 환산 값 lo~hi를 장비 레벨로 키움).
-// 완성되면 룬은 장비와 한 몸이 되어 뺄 수 없다. 룬을 손으로 순서대로 끼워도 완성되고, 가방 › 제작 › 제작식에서 한 번에 만들 수도 있다.
+// 완성되면 룬은 장비와 한 몸이 되어 뺄 수 없다. 룬을 손으로 순서대로 끼워도 완성되고, 하단 제작 메뉴에서 한 번에 만들 수도 있다.
 const RW_C='#e8c45a';
 const RWS=[
  {k:'oath',nm:'맹세의 불꽃',parts:['bu'],rn:['atk0','cr0'],st:[['atk',50,90],['cr',30,55],['cd',20,40]],d:'불꽃과 별빛을 새긴 성불. 치명타 빌드의 시작'},
@@ -1447,18 +1475,19 @@ function rwFit(it,R){return !!it&&!it.rw&&R.parts.includes(it.sl)&&it.sock===R.r
 function rwBases(R){const ok=it=>rwFit(it,R)&&!it.lock;return [...SK.map(sl=>S.eq[sl]).filter(ok),...S.bag.filter(ok)]}
 function rwNeed(R){const c={};R.rn.forEach(id=>c[id]=(c[id]||0)+1);return c}
 function rwHasRunes(R){const c=rwNeed(R);return Object.keys(c).every(id=>rnHas(id)>=c[id])}
-function rwMake(it,R){it.rn=[...R.rn];it.rw={k:R.k,s:R.st.map(([k,lo,hi])=>({k,c:lo+rnd()*(hi-lo)}))};it.bn=it.bn||it.nm;it.nm=`${R.nm} ${SLOT[it.sl].nm}`;it.lock=true;it.isNew=false;
+function rwMake(it,R){it.rn=[...R.rn];it.rw={k:R.k,s:R.st.map(([k,lo,hi])=>({k,c:lo+rnd()*(hi-lo)}))};it.bn=it.bn||it.nm;it.nm=R.sl?R.nm:`${R.nm} ${SLOT[it.sl].nm}`;it.lock=true;it.isNew=false;
  centerNote('rw',{it,R});SND.play('clear');addLog(`제작식 완성 <b style="color:${RW_C}">${it.nm}</b> · ${it.rw.s.map(o=>SN[o.k]).join('·')}`,{g:''})}
 function rwCheck(it,R0){if(it.rw||!it.sock)return;if(R0){rwMake(it,R0);return}const sl=rnSlots(it);if(sl.some(r=>!r))return;const R=RWN.find(R=>R.parts.includes(it.sl)&&R.rn.length===sl.length&&R.rn.every((id,i)=>sl[i]===id));if(R)rwMake(it,R)}
 function rwLine(it){return it.rw?it.rw.s.map(o=>` · <b style="color:${RW_C}">${SN[o.k]} +${sv(o.k,rwV(o.k,o.c,it.L))}</b>${rgTx(o.k,rwV(o.k,RWK[it.rw.k].st.find(x=>x[0]===o.k)[1],it.L),rwV(o.k,RWK[it.rw.k].st.find(x=>x[0]===o.k)[2],it.L))}`).join(''):''}
 function rwRow(R){const ok=rwHasRunes(R),bs=rwBases(R).length;return `<button class="rwr${ok&&bs?' ok':''}" data-rw="${R.k}"><span class="rwn"><b>${R.nm}</b><small>${R.parts.map(k=>SLOT[k].nm).join('·')} · 소켓 ${R.rn.length}${bs?` · 맞는 장비 ${bs}`:''}</small></span><span class="rwq">${R.rn.map(id=>`<i class="rqi${rnHas(id)?'':' no'}">${rnIco(id)}</i>`).join('')}</span>${ok&&bs?'<i class="dot2"></i>':''}</button>`}
-function rcpPop(k){const R=RWK[k],bs=rwBases(R);let sel=bs.find(it=>rnTg(it)===S.rwB)||bs[0]||null;S.rwB=sel?rnTg(sel):null;const L=sel?sel.L:ST[N0()].L,need=rwNeed(R),ok=rwHasRunes(R);
- showPop(`<div class="rib" style="background:linear-gradient(90deg,#8a6a1c,${RW_C},#8a6a1c);color:#1b1f31">제작식 · ${R.nm}</div><p class="note" style="margin:8px 0 6px">${R.d}</p>
- <h3>룬 <small>이 순서대로 소켓에 들어가요</small></h3><div class="rwq big">${R.rn.map((id,i)=>`<span class="rqi${rnHas(id)>=need[id]?'':' no'}">${rnIco(id)}<small>${i+1}. ${rnNm(id)}<br>${rnHas(id)}/${need[id]}</small></span>`).join('<em>›</em>')}</div>
- <h3 style="margin-top:10px">장비 조건</h3><p style="font-size:13px;margin:0 0 6px">${R.parts.map(k=>SLOT[k].nm).join(' 또는 ')} · <b>소켓 ${R.rn.length}개</b> · 소켓이 모두 비어 있어야 해요</p>
- <h3 style="margin-top:6px">완성 능력치 <small>Lv${L} 기준 · 범위 안에서 무작위</small></h3><div class="kv">${R.st.map(([k,lo,hi])=>`<span>${SN[k]}</span><span style="color:${RW_C}">+${sv(k,rwV(k,lo,L))} ~ ${sv(k,rwV(k,hi,L))}</span>`).join('')}<span>그 밖</span><span>장비 등급 옵션·룬 효과는 그대로</span></div>
- <h3 style="margin-top:10px">재료 장비 <small>${bs.length?'눌러서 고르기':'없음'}</small></h3>${bs.length?bs.map(it=>{const eq=Object.values(S.eq).includes(it);return `<button class="rsk${sel===it?' on':''}" data-pa="rwbase" data-k="${rnTg(it)}" data-rw="${k}" style="--rc:${GR[it.g].c}"><span class="ri gi" style="--gc:${GR[it.g].c}"><b class="gb">${gIco(it.sl,it.g)}</b>${itMk(it)}</span><span><b>${GR[it.g].nm} ${it.nm}${eq?' · 착용':''}</b><small>Lv${it.L} · ${it.opts.map(optTx).join(' · ')}</small></span><em>${sel===it?'선택됨':'고르기'}</em></button>`}).join(''):`<div class="card empty">소켓 ${R.rn.length}개짜리 ${R.parts.map(k=>SLOT[k].nm).join('·')} 장비가 필요해요. 장비 드랍의 20%가 소켓 장비예요(3소켓 10%). 잠금한 장비는 빠져요.</div>`}
- <p class="note">완성하면 룬은 장비와 한 몸이 되어 뺄 수 없고, 분해해도 돌려받지 않아요. 완성한 장비는 잠금돼요. 룬을 같은 순서로 직접 끼워도 완성돼요.</p>
+function rcpPop(k){const R=RWK[k],bs=rwBases(R);let sel=bs.find(it=>rnTg(it)===S.rwB)||bs[0]||null;S.rwB=sel?rnTg(sel):null;const L=sel?sel.L:ST[N0()].L,need=rwNeed(R),ok=rwHasRunes(R),T=RW_T.find(x=>x.k===R.t),sl=R.sl||R.parts[0],cur=S.eq[sl];
+ showPop(`<div class="rib" style="background:linear-gradient(90deg,#8a6a1c,${RW_C},#8a6a1c);color:#1b1f31">${T?T.nm+' 제작식 · ':'제작식 · '}${R.nm}</div>
+ <h3 style="margin-top:10px">1. 재료 룬 <small>이 순서대로 소켓에 들어가요</small></h3><div class="rwq big">${R.rn.map((id,i)=>`<span class="rqi${rnHas(id)>=need[id]?'':' no'}">${rnIco(id)}<small>${i+1}. ${rnNm(id)}<br><b class="${rnHas(id)>=need[id]?'':'lack'}">보유 ${rnHas(id)}/${need[id]}</b></small></span>`).join('<em>›</em>')}</div>
+ <h3 style="margin-top:10px">2. 재료 장비 <small>${R.parts.map(k=>SLOT[k].nm).join('·')} · 빈 소켓 ${R.rn.length}개${bs.length>1?' · 눌러서 고르기':''}</small></h3>${bs.length?bs.map(it=>{const eq=Object.values(S.eq).includes(it);return `<button class="rsk${sel===it?' on':''}" data-pa="rwbase" data-k="${rnTg(it)}" data-rw="${k}" style="--rc:${GR[it.g].c}"><span class="ri gi" style="--gc:${GR[it.g].c}"><b class="gb">${gIco(it.sl,it.g)}</b>${itMk(it)}</span><span><b>${GR[it.g].nm} ${it.nm}${eq?' · 착용':''}</b><small>Lv${it.L} · ${it.opts.map(optTx).join(' · ')}</small></span><em>${sel===it?'✓ 선택':'고르기'}</em></button>`}).join(''):`<div class="card empty" style="text-align:left">소켓 ${R.rn.length}개짜리 ${R.parts.map(k=>SLOT[k].nm).join('·')} 장비가 없어요.<br><small>장비 드랍의 20%가 소켓 장비예요(2소켓 35%·3소켓 10%). 잠금한 장비는 빠져요.</small></div>`}
+ <h3 style="margin-top:10px">3. 완성하면 <small>${sel?'평균값 기준 · 지금 착용과 비교':'Lv'+L+' 기준'}</small></h3>
+ ${sel?`<div class="cmp"><div><small>현재 착용</small>${cur?`<b>${cur.nm}</b> Lv${cur.L} ${gTag(cur.g)}`:'<b>비어 있음</b>'}</div><div><small>완성 장비</small><b style="color:${RW_C}">${R.nm}</b> Lv${sel.L} ${gTag(sel.g)}</div></div><div style="margin:8px 0 0">${cmpBox('완성 후 장착하면',gearStats(S.eq),gearStats({...S.eq,[sel.sl]:rwPrev(sel,R)}),4)}</div>`:''}
+ <div class="kv">${R.st.map(([k,lo,hi])=>`<span>${SN[k]}</span><span style="color:${RW_C}">+${sv(k,rwV(k,lo,L))} ~ ${sv(k,rwV(k,hi,L))}</span>`).join('')}<span>그 밖</span><span>장비 등급 옵션은 그대로</span></div>
+ <p class="note">제작식 능력치는 위 범위 안에서 무작위로 정해져요. 완성하면 룬은 장비와 한 몸이 되어 뺄 수 없고, 분해해도 돌려받지 않아요. 완성한 장비는 잠금돼요.</p>
  <div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="rwgo" data-k="${k}" ${ok&&sel&&!(rnLock()&&Object.values(S.eq).includes(sel))?'':'disabled'}>${!sel?'재료 장비 없음':!ok?'룬이 모자라요':'제작'}</button></div>`)}
 function rwSheet(){const parts=SK,sl=parts.includes(S.rwSl)&&!slLk(S.rwSl)?S.rwSl:'bu',T=RW_T.find(x=>x.k===S.rwT)||RW_T[0],R=RWK[sl+'_'+T.k],bs=rwBases(R),need=rwNeed(R),ok=rwHasRunes(R);
  let sel=bs.find(it=>rnTg(it)===S.rwB)||bs[0]||null;S.rwB=sel?rnTg(sel):null;const L=sel?sel.L:ST[N0()].L,rdy=x=>rwHasRunes(x)&&rwBases(x).length>0;
@@ -1498,11 +1527,11 @@ function rnToPop(id){const L=rnTargets(id);S.rnSel=id;
  ${L.map(it=>{const eq=Object.values(S.eq).includes(it);return `<button class="rsk" data-pa="rnin" data-k="${rnTg(it)}" style="--rc:${GR[it.g].c}"><span class="ri gi" style="--gc:${GR[it.g].c}"><b class="gb">${gIco(it.sl,it.g)}</b>${itMk(it)}</span><span><b>${it.nm}${eq?' · 착용':''}</b><small>${rnSlots(it).map(r=>r?rnNm(r):'빈 소켓').join(' · ')} · Lv${it.L} 기준 +${sv(rnK(id),rnVal(id,it.L))}</small></span><em>끼우기 ›</em></button>`}).join('')}
  <div class="foot"><button class="pbtn alt" data-pa="rnbk2" data-k="${id}">뒤로</button></div>`)}
 function rnPut(it,i,id){const sl=rnSlots(it);if(sl[i])rnAdd(sl[i]);rnAdd(id,-1);sl[i]=id;S.fxS={sl:it.sl,c:'flash',t:performance.now()};rwCheck(it)}
-// 가방 › 룬: 위 룬 주머니, 아래 소켓 장비(착용 먼저). 하단 고정 = 일괄 합성 / 추천 룬 끼우기
+// 제작 › 룬 주머니: 위 룬 주머니, 아래 소켓 장비(착용 먼저). 하단 고정 = 일괄 합성 / 추천 룬 끼우기
 function rnSheet(){const own=RNK.flatMap(k=>[4,3,2,1,0].map(t=>rnId(k,t))).filter(id=>rnHas(id)),items=[...SK.map(sl=>S.eq[sl]).filter(it=>it&&it.sock),...S.bag.filter(it=>it.sock)],emp=rnEqItems().reduce((a,it)=>a+rnSlots(it).filter(r=>!r).length,0),mg=rnMergeAll(true),auto=rnEqItems().some(rnFill);
  const fix=`<div class="sum"><span>룬 <b>${rnTot()}</b>개</span><span>착용 장비 빈 소켓 <b>${emp}</b></span><span>완성 가능 제작식 <b>${RWN.filter(R=>rwHasRunes(R)&&rwBases(R).length).length}</b></span></div>`;
  const h=`<h3>룬 주머니 <small>누르면 정보·합성·끼우기</small></h3>${grid(own.map(id=>`<button class="gi rnt" data-rnid="${id}" style="--gc:${GR[rnT(id)].c}" title="${rnNm(id)}"><b class="gb">${rnIco(id)}</b><em>×${S.runes[id]}</em></button>`),'룬이 없어요. 사냥·방치 보상에서 낮은 확률(클리어당 1%)로 떨어져요. 같은 룬 3개를 합성하면 다음 단계가 돼요.')}
- <h3>소켓 장비 <small>착용 ${rnEqItems().length} · 가방 ${S.bag.filter(it=>it.sock).length}</small></h3>
+ <h3>소켓 장비 <small>착용 ${rnEqItems().length} · 인벤토리 ${S.bag.filter(it=>it.sock).length}</small></h3>
  ${items.length?items.map(it=>{const eq=Object.values(S.eq).includes(it);return `<button class="rsk" data-rsi="${rnTg(it)}" style="--rc:${GR[it.g].c}"><span class="ri gi" style="--gc:${GR[it.g].c}"><b class="gb">${gIco(it.sl,it.g)}</b>${itMk(it)}</span><span><b style="${it.rw?'color:'+RW_C:''}">${it.nm}${eq?' · 착용':''}</b><small>${rnSlots(it).map(r=>r?`<i class="rdot" style="--rc:${GR[rnT(r)].c}">${RN[rnK(r)].g}</i>`:'<i class="rdot e">◇</i>').join('')} ${SLOT[it.sl].nm} Lv${it.L}</small></span><em>${eq&&rnFill(it)?'<i class="dot2"></i>':''}소켓 ›</em></button>`}).join(''):'<div class="card empty">소켓(◈) 장비가 없어요. 장비 드랍의 20%가 소켓 장비예요.</div>'}
  <p class="note">룬은 장비 칸을 차지하지 않아요. 착용한 소켓 장비에 끼운 룬만 전투력에 들어가요.</p>`;
  const act=`<button class="pbtn m alt" data-act="rnmergeall" ${mg.n?'':'disabled'}>${mg.n?`일괄 합성 ${mg.n}`:'합성할 룬 없음'}</button><button class="pbtn m" data-act="rnautoall" ${auto&&!rnLock()?'':'disabled'}>${auto?'추천 룬 끼우기':'끼울 룬·소켓 없음'}</button>`;
@@ -1805,12 +1834,12 @@ function ui(full){
  if(full)renderSheet();
 }
 // ===== 시트 =====
-const SUBS={grow:[['stat','능력치'],['trait','특성'],['pre','프리셋']],eq:[['gear','장비'],['acc','장신구']],sk:[['a','액티브'],['p','패시브']],dun:[['day','일일 던전'],['raid','월드 보스']],bag:[['eq','장비'],['rn','룬'],['craft','제작'],['mat','재료']],shop:[['rec','추천'],['att','출석'],['dia','다이아'],['gold','골드']]};
-const TABN={grow:'성장',eq:'장비',sk:'스킬',dun:'던전',bag:'가방',shop:'상점'};
-function setTab(t,sub){S.pick=null;const same=S.tab===t&&(!sub||S.sub[t]===sub);S.tab=t;if(sub)S.sub[t]=sub;S.open=true;$('sheet').classList.add('open');$('app').classList.add('so');$('navC').innerHTML='<i>✕</i>';$('navC').classList.add('x');requestAnimationFrame(fit);
+const SUBS={grow:[['stat','능력치'],['trait','특성'],['pre','프리셋']],eq:[['gear','장비'],['acc','장신구']],sk:[['a','액티브'],['p','패시브']],dun:[['day','일일 던전'],['raid','월드 보스']],bag:[['all','전체'],['bk','스킬북'],['mat','재료'],['eq','장비']],cr:[['craft','제작식'],['rn','룬 주머니']],shop:[['rec','추천'],['att','출석'],['dia','다이아'],['gold','골드']]};
+const TABN={grow:'성장',eq:'장비',sk:'스킬',dun:'던전',bag:'인벤토리',cr:'제작',shop:'상점'};
+function setTab(t,sub){S.pick=null;const same=S.tab===t&&(!sub||S.sub[t]===sub);S.tab=t;if(sub)S.sub[t]=sub;S.open=true;$('sheet').classList.add('open');$('app').classList.add('so');requestAnimationFrame(fit);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('shT').textContent=TABN[t];
  $('subt').innerHTML=SUBS[t].map(([k,n])=>`<button data-s="${k}" class="${S.sub[t]===k?'on':''}">${n}</button>`).join('');S.scrK=same?S.scrK:null;renderSheet()}
-function closeSheet(){S.open=false;requestAnimationFrame(fit);$('navC').innerHTML='<i></i>방치';$('navC').classList.remove('x');$('sheet').classList.remove('open');$('app').classList.remove('so');document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('on'));hidePop()}
+function closeSheet(){S.open=false;requestAnimationFrame(fit);$('sheet').classList.remove('open');$('app').classList.remove('so');document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('on'));hidePop()}
 function refreshSheet(){if(S.open&&S.tab!=='eq'&&S.tab!=='sk')renderSheet()}
 function todo(){
  const lb=S.lastBoss;let t,d;
@@ -1869,28 +1898,44 @@ function skSheet(){
 }
 function itemRow(it,d,q){return `<div class="row" data-it="${it.id}"><span class="gd" style="background:${GR[it.g].c}">${GR[it.g].nm}</span><span class="rn">${it.nm} <small>${SLOT[it.sl].nm} Lv${it.L}${it.lock?' · 잠금':''}${it.isNew?' · 새':''}</small><small class="ln">${itemLine(it)}</small></span><span class="dc ${d>0.5?'p':d<-0.5?'m':''}">${d>0.5?'↑':d<-0.5?'↓':'↔'} ${fmt(Math.abs(d))}</span>${q?`<button class="qe${d>0.5?'':' alt'}" data-eqq="${it.id}" ${S.mode==='b'&&!S.over?'disabled':''}>장착</button>`:''}</div>`}
 function capBar(){const over=S.bag.length>S.cap;return `<div class="sum capb"><span>장비 칸 <b class="${over?'lack':''}">${S.bag.length}/${S.cap}</b></span><button class="pbtn alt" data-act="capup" ${S.cap>=200?'disabled':''}>${S.cap>=200?'최대 200칸':`+5칸 · 골드 ${fmt(capCost())}`}</button></div>`}
+// ===== D-75 인벤토리: 전체 · 스킬북 · 재료 · 장비 =====
+const INV_NOTE='↑ 표시는 착용 장비보다 전투력이 높아요. 장비를 누르면 비교·강화·세공·룬을 한곳에서 해요. 왼쪽 아래 점은 세공(색 = 품질 하·중·상), 마름모는 소켓(빈 소켓은 테두리, 룬은 룬 색)이에요. 가득 차면 새 일반·고급 장비는 강화 조각으로 자동 분해되고, 희귀 이상은 칸을 넘어 보관돼요.';
+function invEqFA(){const low=lowItems();
+ if(S.pick){const pk=S.bag.filter(x=>S.pick.has(x.id)),sh=pk.reduce((a,x)=>a+disVal(x),0);
+  return [`<div class="sum capb"><span><b>${pk.length}</b>개 선택 · 강화 조각 +${fmt(sh)}</span></div>`,`<button class="pbtn m alt" data-act="pickoff">취소</button><button class="pbtn m" data-act="pickdis" ${pk.length?'':'disabled'}>${pk.length?`${pk.length}개 분해`:'장비를 고르세요'}</button>`]}
+ return [capBar(),`<button class="pbtn m alt" data-act="pickon" ${S.bag.length?'':'disabled'}>선택 분해</button><button class="pbtn m alt" data-act="bulklow" ${low.length?'':'disabled'}>${low.length?`낮은 장비 일괄 분해 ${low.length}`:'낮은 장비 없음'}</button>`]}
+function matTiles(){return [...[['','강화 조각',S.shard],['','스킬 조각',S.page],['','세공석',S.jusa]].map(([g,n,v],i)=>`<button class="gi" data-mat="${i}" title="${n}"><b>${g}</b><em>${fmt(v)}</em><small class="gn">${n}</small></button>`),`<button class="gi" data-mat="3" title="물약"><b></b><em>${S.pots}</em><small class="gn">물약</small></button>`,...(S.tk?[`<button class="gi" data-mat="6" title="던전 추가 입장권"><b></b><em>${S.tk}</em><small class="gn">입장권</small></button>`]:[]),...['L','H'].filter(t=>S.tix&&S.tix[t]).map(t=>`<button class="gi" data-shp="selgo" data-k="${t}" title="${GR[t==='L'?4:3].nm} 장비 선택권" style="--gc:${GR[t==='L'?4:3].c}"><b style="color:${GR[t==='L'?4:3].c}"></b><em>${S.tix[t]}</em><small class="gn">선택권</small></button>`)]}
+function rnTiles(){return RNK.flatMap(k=>[4,3,2,1,0].map(t=>rnId(k,t))).filter(id=>rnHas(id)).map(id=>`<button class="gi rnt" data-rnid="${id}" style="--gc:${GR[rnT(id)].c}" title="${rnNm(id)}"><b class="gb">${rnIco(id)}</b><em>×${S.runes[id]}</em></button>`)}
+function bkOwn(){return Object.keys(BK).filter(k=>S.books[k]).sort((a,b)=>bkG(b)-bkG(a)||S.books[b].lv-S.books[a].lv)}
+function invSheet(sub){
+ const lvN=[...S.act,...S.pas].filter(k=>k&&canLv(k)).length,bkAct=`<button class="pbtn m alt" data-shp="tab2" data-k="sk">스킬 편성</button><button class="pbtn m" data-act="sklvall" ${lvN?'':'disabled'}>${lvN?`장착 스킬 일괄 레벨업 ${lvN}`:'레벨업 가능 없음'}</button>`;
+ if(sub==='bk'){const own=bkOwn(),sec=(t,nm)=>{const ks=Object.keys(BK).filter(k=>BK[k].t===t).sort((a,b)=>(!!S.books[b])-(!!S.books[a])||(S.books[b]?bkG(b)-bkG(a):0));return `<h3>${nm} <small>보유 ${ks.filter(k=>S.books[k]).length}/${ks.length}</small></h3>`+grid(ks.map(bkTile),'')};
+  return [`<div class="sum"><span>보유 스킬북 <b>${own.length}</b>/${Object.keys(BK).length}</span><span>스킬 조각 <b>${fmt(S.page)}</b></span><span>골드 <b>${fmt(S.coin)}</b></span></div>`,
+   sec('a','액티브')+sec('p','패시브')+`<p class="note">누르면 효과·레벨업·장착을 해요. 흐린 칸은 아직 없는 스킬북이에요. 이미 가진 스킬북을 또 얻으면 스킬 조각으로 바뀌어요.</p>`,bkAct]}
+ const [fix,act]=invEqFA(),list=S.bag.map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d),own=bkOwn();
+ const h=`<h3>장비 <small>${S.bag.length}/${S.cap} · 착용 장비는 [장비] 메뉴</small></h3>`+grid(list.map(({it,d})=>itTile(it,d)),'아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')
+  +`<h3>스킬북 <small>보유 ${own.length}</small></h3>`+grid(own.map(bkTile),'아직 스킬북이 없어요.')
+  +`<h3>재료</h3>`+grid([...matTiles(),...rnTiles()],'')+`<p class="note">${S.pick?'잠금한 장비는 고를 수 없어요.':INV_NOTE}</p>`;
+ return [fix,h,act]}
 function renderSheet(){
  if(!S.open)return;
  const t=S.tab,sub=S.sub[t];let h='',fix='',act='';
  if(t==='eq'){[fix,h,act]=eqSheet()}
  else if(t==='sk'){[fix,h,act]=skSheet()}
- else if(t==='bag'&&sub==='craft'){[fix,h,act]=craftSheet()}
- else if(t==='bag'&&sub==='rn'){[fix,h,act]=rnSheet()}
+ else if(t==='cr'&&sub==='rn'){[fix,h,act]=rnSheet()}
+ else if(t==='cr'){[fix,h,act]=craftSheet()}
+ else if(t==='bag'&&(sub==='all'||sub==='bk')){[fix,h,act]=invSheet(sub)}
  else if(t==='grow'&&sub==='stat'){const xp=S.xp/XPN(S.lv)*100;fix=`<div class="gwh"><div class="por"></div><div><b>셀레네 Lv${S.lv}</b><div class="xpr"><div class="xpb"><i style="width:${xp}%"></i></div><span>${xp.toFixed(1)}%</span></div></div></div>`;h=statHTML()}
  else if(t==='grow'&&sub==='trait'){h=traitSheet();act=TRACT}
  else if(t==='grow'&&sub==='pre'){h=presetSheet()}
- else if(t==='bag'&&sub==='eq'){
-  const list=S.bag.map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d),low=lowItems();
-  if(S.pick){const pk=S.bag.filter(x=>S.pick.has(x.id)),sh=pk.reduce((a,x)=>a+disVal(x),0);
-   fix=`<div class="sum capb"><span><b>${pk.length}</b>개 선택 · 강화 조각 +${fmt(sh)}</span></div>`;act=`<button class="pbtn m alt" data-act="pickoff">취소</button><button class="pbtn m" data-act="pickdis" ${pk.length?'':'disabled'}>${pk.length?`${pk.length}개 분해`:'장비를 고르세요'}</button>`}
-  else{fix=capBar();act=`<button class="pbtn m alt" data-act="pickon" ${list.length?'':'disabled'}>선택 분해</button><button class="pbtn m alt" data-act="bulklow" ${low.length?'':'disabled'}>${low.length?`낮은 장비 일괄 분해 ${low.length}`:'낮은 장비 없음'}</button>`}
-  h=grid(list.map(({it,d})=>itTile(it,d)),'아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')+`<p class="note">${S.pick?'잠금한 장비는 고를 수 없어요.':'↑ 표시는 착용 장비보다 전투력이 높아요. 왼쪽 아래 점은 세공(색 = 품질 하·중·상), 마름모는 소켓(빈 소켓은 테두리, 룬은 룬 색)이에요. 가득 차면 새 일반·고급 장비는 강화 조각으로 자동 분해되고, 희귀 이상은 칸을 넘어 보관돼요.'}</p>`;
+ else if(t==='bag'&&sub==='eq'){[fix,act]=invEqFA();const list=S.bag.map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d);
+  h=grid(list.map(({it,d})=>itTile(it,d)),'아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')+`<p class="note">${S.pick?'잠금한 장비는 고를 수 없어요.':INV_NOTE}</p>`;
  }else if(false){
   fix=`<div class="sum"><span>스킬 조각 <b>${fmt(S.page)}</b></span><span>골드 <b>${fmt(S.coin)}</b></span><span>중복 → 조각 자동</span></div>`;
   h=grid(Object.keys(BK).sort((a,b)=>(!!S.books[b])-(!!S.books[a])).map(bkTile),'')+`<p class="note">↑ 표시는 지금 레벨업할 수 있어요. 중복 스킬북은 얻는 즉시 스킬 조각으로 바뀌어 재료 탭에 쌓여요.</p>`;
  }else if(t==='bag'&&sub==='mat'){
-  const mats=[['','강화 조각',S.shard,'장비 칸 강화 재료 · 장비 분해로 얻어요'],['','스킬 조각',S.page,'스킬 레벨업 재료 · 중복 스킬북을 얻으면 바로 바뀌어요'],['','세공석',S.jusa,'세공 재료 · 세공 던전에서 얻어요']];
-  h=grid([...mats.map(([g,n,v],i)=>`<button class="gi" data-mat="${i}" title="${n}"><b>${g}</b><em>${fmt(v)}</em></button>`),`<button class="gi" data-mat="3" title="물약"><b></b><em>${S.pots}</em></button>`,...(S.tk?[`<button class="gi" data-mat="6" title="던전 추가 입장권"><b></b><em>${S.tk}</em></button>`]:[]),...['L','H'].filter(t=>S.tix&&S.tix[t]).map(t=>`<button class="gi" data-shp="selgo" data-k="${t}" title="${GR[t==='L'?4:3].nm} 장비 선택권" style="--gc:${GR[t==='L'?4:3].c}"><b style="color:${GR[t==='L'?4:3].c}"></b><em>${S.tix[t]}</em></button>`)],'')+`<p class="note">재료는 장비 칸(${S.cap}칸)을 차지하지 않아요. 누르면 설명과 사용처가 나와요.</p>`;
+  fix=`<div class="sum"><span>강화 조각 <b>${fmt(S.shard)}</b></span><span>스킬 조각 <b>${fmt(S.page)}</b></span><span>세공석 <b>${fmt(S.jusa)}</b></span><span>룬 <b>${rnTot()}</b></span></div>`;
+  h=`<h3>재료 <small>누르면 설명·사용처</small></h3>`+grid(matTiles(),'')+`<h3>룬 <small>누르면 정보·합성·끼우기</small></h3>`+grid(rnTiles(),'룬이 없어요. 사냥·방치 보상에서 낮은 확률(클리어당 1%)로 떨어져요.')+`<p class="note">재료와 룬은 장비 칸(${S.cap}칸)을 차지하지 않아요.</p>`;
  }else if(t==='dun'&&sub==='day'){
   const N=N0(),st=ST[N];
   h=`<div class="sum"><span>기준 <b>${S.cleared?SL(S.cleared):'1-1 클리어 전'}</b></span><span>세공석 <b>${S.jusa}</b></span></div>
@@ -1938,19 +1983,44 @@ function savePreset(){S.presets[S.pi]=snap()}
 function loadPreset(i){savePreset();const p=S.presets[i]||snap();S.pi=i;S.tr={...p.tr};S.trD=null;S.act=[...p.act];S.pas=[...p.pas];S.auto=p.auto;S.dodge=p.dodge;S.potTh=p.potTh;
  $('autoA').classList.toggle('on',S.auto);$('autoD').classList.toggle('on',S.dodge);renderSkills();savePreset();toast(`프리셋 ${i+1} 적용`)}
 const CR_PT=[2,5,12],CR_G=[5,15,50];function crCost(g){const N=Math.max(1,Math.min(MAXN,S.cleared||1));return {p:CR_PT[g],c:CR_G[g]*ST[N].c}}
-function craftSheet(){const [h,act]=rnCraftBody();return [`<div class="sum"><span>룬 <b>${rnTot()}</b>개</span><span>소켓 장비 <b>${[...Object.values(S.eq),...S.bag].filter(it=>it&&it.sock&&!it.rw).length}</b></span><span>완성 가능 <b>${RWN.filter(R=>rwHasRunes(R)&&rwBases(R).length).length}</b></span></div>`,h,act]}// D-71: 제작 = 제작식만(포인트 제작 삭제)
+function craftSheetOld(){const [h,act]=rnCraftBody();return [`<div class="sum"><span>룬 <b>${rnTot()}</b>개</span><span>소켓 장비 <b>${[...Object.values(S.eq),...S.bag].filter(it=>it&&it.sock&&!it.rw).length}</b></span><span>완성 가능 <b>${RWN.filter(R=>rwHasRunes(R)&&rwBases(R).length).length}</b></span></div>`,h,act]}// D-71: 제작 = 제작식만(포인트 제작 삭제)
+// ===== D-75 제작: 위 = 착용 부위(소켓 표식), 부위를 누르면 그 부위의 제작식 3종(공격·방어·유틸) 목록 =====
+function rwRdy(R){return rwHasRunes(R)&&rwBases(R).length>0}
+function rwPrev(it,R){return {...it,rn:[...R.rn],rw:{k:R.k,s:R.st.map(([k,lo,hi])=>({k,c:(lo+hi)/2}))}}}
+function rwGain(R){const bs=rwBases(R);if(!bs.length)return null;const g0=cpOf(gearStats(S.eq));return Math.max(...bs.map(it=>cpOf(gearStats({...S.eq,[it.sl]:rwPrev(it,R)}))-g0))}
+function craftSheet(){const parts=[...LS,...RS.filter(Boolean)],rdy=k=>slLk(k)?0:RW_T.filter(T=>rwRdy(RWK[k+'_'+T.k])).length;
+ let sl=parts.includes(S.rwSl)&&!slLk(S.rwSl)?S.rwSl:null;if(!sl){sl=parts.find(k=>rdy(k))||'bu';S.rwSl=sl}
+ const all=RWN.filter(rwRdy).length,cur=S.eq[sl],nb=[...Object.values(S.eq),...S.bag].filter(it=>it&&it.sl===sl&&it.sock&&!it.rw).length;
+ const fix=`<div class="sum"><span>룬 <b>${rnTot()}</b>개</span><span>소켓 장비 <b>${[...Object.values(S.eq),...S.bag].filter(it=>it&&it.sock&&!it.rw).length}</b></span><span>지금 제작 가능 <b class="${all?'ok':''}">${all}</b></span></div>`;
+ const tile=k=>{const it=S.eq[k],lk=slLk(k),n=rdy(k);return `<button class="gi crs${k===sl?' on':''}" data-rws="${k}" ${lk?'disabled':''} style="${it?'--gc:'+GR[it.g].c:''}"><b class="gb">${gIco(k,it?it.g:0)}</b>${itMk(it)}<em>${SLOT[k].nm}</em>${n?'<i class="dot2"></i>':''}${lk?'<i class="lkt">2장</i>':''}</button>`};
+ const row=T=>{const R=RWK[sl+'_'+T.k],need=rwNeed(R),hr=rwHasRunes(R),bs=rwBases(R),ok=hr&&bs.length,gn=rwGain(R),L=bs[0]?bs[0].L:ST[N0()].L;
+  const stt=ok?['ok','제작 가능']:!bs.length?['no',`소켓 ${R.rn.length}개 ${SLOT[sl].nm} 필요`]:['no','룬 부족'];
+  return `<button class="rcr${ok?' ok':''}" data-rw="${R.k}" style="--tc:${T.c}"><span class="rch"><i class="rtg">${T.nm}</i><b>${R.nm}</b>${gn!=null?`<span class="cpg ${gn>=0?'up':'dn'}">전투력 ${gn>=0?'+':''}${fmt(gn)}</span>`:''}</span>
+  <span class="rcb"><span class="rwq">${R.rn.map(id=>`<i class="rqi${rnHas(id)>=need[id]?'':' no'}">${rnIco(id)}</i>`).join('')}</span><small>${R.st.slice(0,3).map(([k,lo,hi])=>`${SN[k]} +${sv(k,rwV(k,lo,L))}~${sv(k,rwV(k,hi,L))}`).join(' · ')}</small></span>
+  <span class="rcf"><i class="rst ${stt[0]}">${stt[1]}</i><span>${ok?'제작하기 ›':'자세히 ›'}</span></span></button>`};
+ const h=`<h3>부위 선택 <small>빨간 점 = 지금 만들 수 있는 제작식</small></h3><div class="gr g6 rwp">${parts.map(tile).join('')}</div>
+ <div class="crh"><span class="gi" style="${cur?'--gc:'+GR[cur.g].c:''}"><b class="gb">${gIco(sl,cur?cur.g:0)}</b>${itMk(cur)}</span><div><b>${SLOT[sl].nm} 제작식</b><small>착용 ${cur?`${cur.nm} Lv${cur.L}${cur.sock?` · 소켓 ${cur.sock}`:' · 소켓 없음'}`:'없음'} · 맞는 소켓 장비 ${nb}개</small></div></div>
+ ${RW_T.map(row).join('')}
+ <p class="note">소켓이 모두 빈 ${SLOT[sl].nm}에 룬을 순서대로 넣으면 특별 장비가 돼요. 장비의 원래 옵션은 그대로 남고 제작식 능력치가 더해져요. 전투력 수치는 가장 좋은 재료 장비를 평균값으로 만들어 장착했을 때와 지금을 비교한 값이에요.</p>`;
+ const first=RWN.filter(rwRdy).sort((a,b)=>(b.sl===sl)-(a.sl===sl))[0];
+ const act=`<button class="pbtn m" data-act="rwnext" ${first?'':'disabled'}>${first?`제작 가능 ${all}개 · ${first.nm} 보기`:'지금 만들 수 있는 제작식이 없어요'}</button>`;
+ return [fix,h,act]}
 function lowItems(){return S.bag.filter(x=>!x.lock&&S.eq[x.sl]&&dCP(x)<-0.5)}
 const MATS=[['','강화 조각','장비 칸 강화 재료예요. 장비를 분해하면 얻어요.'],['','스킬 조각','스킬 레벨업 재료예요. 이미 가진 스킬북을 또 얻으면 바로 조각으로 바뀌어요.'],['','세공석','장비 옵션을 다시 뽑는 세공 재료예요. 세공 던전에서 얻어요.']];
 function matPop(i){if(i===6){showPop(`<div class="rib">던전 추가 입장권 · ${S.tk||0}장</div><p style="font-size:13px">어느 일일 던전이든 무료 입장을 다 쓴 뒤 1회 더 소탕해요. 골드·다이아로 사는 것보다 먼저 써요.</p><p class="note">출석·성장 지원 선물로 얻어요. 하루 구매 한도에 들어가지 않아요.</p><div class="acts2"><span></span><span><button class="pbtn s" data-shp="tab2" data-k="dun">던전으로 가기</button></span></div>`);return}if(i===3){showPop(`<div class="rib">물약 · ${S.pots}개</div><p style="font-size:13px">최대 HP 30% 회복 · 쿨타임 30초 · HP ${S.potTh}% 이하에서 자동 사용</p><div class="cost"><span>가격</span><span class="${S.coin<potPrice()?'lack':''}">골드 ${fmt(potPrice())} <small style="font-weight:400;color:#a59f8b">/ 보유 ${fmt(S.coin)}</small></span></div><div class="acts2"><span></span><span><button class="pbtn s" data-pa="buypot" ${S.coin<potPrice()?'disabled':''}>${S.coin<potPrice()?'골드 부족':'구매'}</button></span></div>`);return}
  const [g,n,d]=MATS[i],v=[S.shard,S.page,S.jusa][i];showPop(`<div class="rib">${g} ${n} · ${fmt(v)}</div><p style="font-size:13px">${d}</p>`)}
 function bestUp(sl){return S.bag.some(it=>it.sl===sl&&dCP(it)>0.5)}
+// D-75 비교 박스(강화·세공·제작·교체 공통): g0 = 지금, g1 = 바뀐 뒤. 전투력 + 크게 바뀐 능력치 n줄
+function cmpBox(title,g0,g1,n,pre){const c0=cpOf(g0),c1=cpOf(g1),d=c1-c0,ch=Object.keys(W).map(k=>[k,g1[k]-g0[k]]).filter(([,v])=>Math.abs(v)>1e-6).sort((a,b)=>Math.abs(b[1]*W[b[0]])-Math.abs(a[1]*W[a[0]])).slice(0,n==null?4:n);
+ return dBox(title,[...(pre||[]),['전투력',fmt(c0),fmt(c1),(d>=0?'+':'')+fmt(d),'big'+(d<0?' neg':'')],...ch.map(([k,v])=>[SN[k],sv(k,g0[k]),sv(k,g1[k]),(v>0?'+':'')+sv(k,v),v<0?'neg':''])],d<-0.5)}
+function popRe(tab){const [t,v]=String(S.popTg||'').split(':');if(t==='it'&&S.bag.some(x=>x.id===+v))itemPop(+v,tab);else if(t==='eq')eqPop(v,tab);else hidePop()}
 function dBox(title,rows,neg){return `<div class="dl${neg?' neg':''}"><div class="dh">${title}</div>${rows.map(([l,c,n,d,cl])=>`<div class="dr ${cl||''}"><span>${l}</span><span class="c">${c}</span><span class="ar">→</span><span class="n">${n}</span>${d?`<span class="df">${d}</span>`:'<span></span>'}</div>`).join('')}</div>`}
 function slotCard(sl){
  const it=S.eq[sl],e=S.enh[sl],t=e.n+1,st=SLOT[sl].st;
  if(slLk(sl))return `<div class="card">${SLOT[sl].nm}은 1-10 균열집행관를 처치하면 챕터 2에서 드랍돼요.</div>`;
  if(t>10)return `<div class="card empty">프로토는 +10까지예요.</div>`;
- const c=enhCost(t),{p,left}=enhP(sl),L=it?it.L:1,cur=enhVal(sl,e.n,L),nx=enhVal(sl,t,L),inc=it?nx-cur:0,cp=stats().cp,dcp=it?W[st]*inc:0;
- return dBox(`+${t} 성공하면`,[['칸 강화','+'+e.n,'+'+t,'','big'],[SN[st]+' (강화분)',sv(st,it?cur:0),sv(st,it?nx:0),it?'+'+sv(st,inc):'장착 후'],['전투력',fmt(cp),fmt(cp+dcp),dcp?'+'+fmt(dcp):'']])
+ const c=enhCost(t),{p,left}=enhP(sl),L=it?it.L:ST[N0()].L,cur=enhVal(sl,e.n,L),nx=enhVal(sl,t,L),g0=gearStats(S.eq);e.n=t;const g1=gearStats(S.eq);e.n=t-1;
+ return (it?cmpBox(`+${t} 성공하면`,g0,g1,2,[['칸 강화','+'+(t-1),'+'+t,'']]):dBox(`+${t} 성공하면`,[['칸 강화','+'+e.n,'+'+t,'','big'],[SN[st]+' (강화분)',sv(st,cur),sv(st,nx),'장착 후']]))+`<p class="note" style="margin:-2px 0 8px">${SLOT[sl].nm} 칸 강화분 ${SN[st]} +${sv(st,cur)} → +${sv(st,nx)} · 강화는 칸에 남아 장비를 바꿔도 그대로예요</p>`
   +`<div class="cost"><span>성공 확률</span><span>${Math.round(p*1000)/10}%${t>5?` · 확정까지 ${left}회`:''}</span><span>골드</span><span class="${S.coin<c.c?'lack':''}">${fmt(c.c)} <small style="font-weight:400;color:#a59f8b">/ 보유 ${fmt(S.coin)}</small></span><span>강화 조각</span><span class="${S.shard<c.s?'lack':''}">${c.s} <small style="font-weight:400;color:#a59f8b">/ 보유 ${fmt(S.shard)}</small></span></div>
  <div class="two ft"><button class="pbtn" data-pa="enh" data-sl="${sl}" ${S.coin<c.c||S.shard<c.s?'disabled':''}>${S.shard<c.s?`강화 조각 ${c.s-S.shard} 부족`:S.coin<c.c?`골드 ${fmt(c.c-S.coin)} 부족`:'강화'}</button>${e.n<5?`<button class="pbtn alt" data-pa="enh5" data-sl="${sl}">+5까지 한 번에</button>`:`<button class="pbtn alt" data-pa="enh10" data-sl="${sl}">10회 시도</button>`}</div>`;
 }
@@ -1967,39 +2037,46 @@ function engRoll(it){const n=engLines(it),lk=n>1&&S.engLk!=null&&it.eng&&it.eng.
   const E=EQL[q],f=E.lo+rnd()*(E.hi-E.lo);nw.push({k,q,v:40/W[k]*(PCT[k]?Qp(it.L):(2*Q(it.L)-1))*f})}
  it.engP=nw.some(o=>o.q===2)?0:(it.engP||0)+1;
  if(!keep)return nw;const out=[];out[lk]=keep;out[1-lk]=nw[0];return out}
-function engBody(sl){const it=S.eq[sl];if(!it)return `<p class="empty">장비를 장착하면 세공할 수 있어요. 세공은 장비에 남아요.</p>`;
+function engBody(it){if(!it)return `<p class="empty">장비를 장착하면 세공할 수 있어요. 세공은 장비에 남아요.</p>`;const sl=it.sl,on=S.eq[sl]===it,E0=on?S.eq:{...S.eq,[sl]:it};
  const cur=it.eng||[],nw=S.engNew&&S.engNew.id===it.id?S.engNew.r:null,line=(o,i,lk)=>`<div class="egl" style="--qc:${EQL[o.q].c}"><i>${EQL[o.q].nm}</i><span>${engTxR(o,it.L)}</span>${lk?`<button class="pbtn s alt${S.engLk===i?' on':''}" data-pa="clock" data-i="${i}">${S.engLk===i?'잠금 중':'잠금'}</button>`:''}</div>`;
- if(nw){const g0=gearStats(S.eq),it2={...it,eng:nw},g1=gearStats({...S.eq,[sl]:it2}),d=cpOf(g1)-cpOf(g0);
+ if(nw){const g0=gearStats(E0),g1=gearStats({...E0,[sl]:{...it,eng:nw}});
   return `<div class="egc"><div><small>현재 세공</small>${cur.length?cur.map((o,i)=>line(o,i)).join(''):'<p class="empty" style="margin:4px 0">없음</p>'}</div><div><small>새 결과</small>${nw.map((o,i)=>line(o,i)).join('')}</div></div>
-  ${dBox('새 옵션을 적용하면',[['전투력',fmt(stats().cp),fmt(stats().cp+d),(d>=0?'+':'')+fmt(d),'big'+(d<0?' neg':'')]],d<0)}
+  ${cmpBox(on?'새 옵션을 적용하면':'새 옵션을 적용하면 · 이 장비를 장착했을 때',g0,g1,4)}
   <p class="note">세공석은 이미 썼어요. [유지]를 누르면 새 결과는 버려지고 지금 세공이 남아요.</p>`}
  const n=engLines(it),c=engCost(it),lack=S.jusa<c;
  return `<div class="kv"><span>세공 줄</span><span>${n}줄${n>1?' (전설: 서로 다른 스탯 2줄)':''}</span><span>보유 세공석</span><span class="${lack?'lack':''}">${S.jusa}</span><span>상 등급 확정까지</span><span>${ENG_PITY-(it.engP||0)}회</span></div>
  <div style="margin:8px 0">${cur.length?cur.map((o,i)=>line(o,i,n>1&&cur.length>1)).join(''):'<p class="empty" style="margin:4px 0">아직 세공이 없어요.</p>'}</div>
  <p class="note">품질 하 60% · 중 30% · 상 10%. 결과를 보고 적용하거나 유지해요. 세공은 장비에 남고 분해해도 돌려받지 않아요.${n>1?' 전설은 한 줄을 잠그면 나머지 한 줄만 다시 뽑아요(세공석 3개).':''}</p>`}
-function eqPop(sl,tab){tab=tab||S.eqTab;if(tab!=='carve'||S.popSl!==sl){S.engNew=null;S.engLk=null}S.eqTab=tab;S.popSl=sl;const it=S.eq[sl],e=S.enh[sl],st=SLOT[sl].st;
+function carveFoot(it){return it?(S.engNew&&S.engNew.id===it.id?`<div class="foot"><button class="pbtn alt" data-pa="ckeep">유지</button><button class="pbtn" data-pa="capply">새 옵션 적용</button></div>`:S.jusa<engCost(it)?`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="cdun">세공석 모으기 · 던전</button></div>`:`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="carve">${it.eng&&it.eng.length?'다시 세공':'세공'} · 세공석 ${engCost(it)}</button></div>`):''}
+function runeFoot(it,tg){return it&&it.sock?`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="rnauto" data-k="${tg}" ${rnFill(it)&&!rnLock()?'':'disabled'}>${rnFill(it)?'추천 룬 끼우기':'더 좋은 룬 없음'}</button></div>`:`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="rnbag">소켓 장비 · 룬 주머니</button></div>`}
+function eqPop(sl,tab){tab=tab||S.eqTab;if(tab!=='carve'||S.popTg!=='eq:'+sl){S.engNew=null;S.engLk=null}S.eqTab=tab;S.popSl=sl;S.popTg='eq:'+sl;const it=S.eq[sl],e=S.enh[sl],st=SLOT[sl].st;
  if(slLk(sl)){showPop(`<div class="rib">${SLOT[sl].nm}</div><p>${SLOT[sl].nm} 부위는 1-10 균열집행관를 처치하면 열려요.</p><button class="pbtn alt" data-pa="close">닫기</button>`);return}
  let body='';
  if(tab==='info'){body=it?`<div class="kv"><span>기본</span><span>${SN[st]} ${sv(st,baseVal(sl,it.L))}</span>${it.opts.map((o,i)=>`<span>옵션 ${i+1}</span><span>${optTxR(o,it)}</span>`).join('')}${(it.eng||[]).map(o=>`<span>세공 · ${EQL[o.q].nm}</span><span style="color:${EQL[o.q].c}">${engTxR(o,it.L)}</span>`).join('')}${it.rw?it.rw.s.map(o=>{const r=RWK[it.rw.k].st.find(x=>x[0]===o.k);return `<span>제작식 · ${RWK[it.rw.k].nm}</span><span style="color:${RW_C}">${SN[o.k]} +${sv(o.k,rwV(o.k,o.c,it.L))}${rgTx(o.k,rwV(o.k,r[1],it.L),rwV(o.k,r[2],it.L))}</span>`}).join(''):''}${rnSlots(it).map((r,i)=>`<span>소켓 ${i+1}</span><span style="color:${r?GR[rnT(r)].c:'#7fd8ff'}">${r?rnNm(r)+' · '+rnTx(r,it.L):'비어 있음'}</span>`).join('')}<span>칸 강화 +${e.n}</span><span>${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</span><span>장비 레벨</span><span>Lv${it.L}</span></div><p class="note">강화 단계는 장비가 아니라 칸에 남아요. 장비를 바꿔도 +${e.n}은 그대로예요.</p>`:`<p class="empty">비어 있어요. 아래 목록에서 ${SLOT[sl].nm}을 골라 장착해요. 빈 칸도 강화할 수 있어요.</p>`}
  else if(tab==='enh'){body=slotCard(sl)}
  else if(tab==='rune'){body=rnBody(it,'eq:'+sl)}
- else body=engBody(sl);
+ else body=engBody(it);
  const n=S.bag.filter(x=>x.sl===sl).length;
  showPop(`<div class="rib" style="background:${it?GR[it.g].c:'#b6ae98'}">${SLOT[sl].nm} +${e.n}${it?' · '+it.nm+' Lv'+it.L:' · 비어 있음'}</div>
  <div class="ptab p4">${[['info','정보'],['enh','강화'],['carve','세공'],['rune',it&&it.sock?`룬 ${rnSlots(it).filter(Boolean).length}/${it.sock}`:'룬']].map(([k,nm])=>`<button data-pa="eqtab" data-k="${k}" class="${tab===k?'on':''}">${nm}</button>`).join('')}</div>
  <div class="pbody">${body}</div>
- ${tab==='enh'?'':tab==='rune'?(it&&it.sock?`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="rnauto" data-k="eq:${sl}" ${rnFill(it)&&!rnLock()?'':'disabled'}>${rnFill(it)?'추천 룬 끼우기':'더 좋은 룬 없음'}</button></div>`:`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="rnbag">소켓 장비 보기 · 가방</button></div>`):tab==='carve'?(it?(S.engNew&&S.engNew.id===it.id?`<div class="foot"><button class="pbtn alt" data-pa="ckeep">유지</button><button class="pbtn" data-pa="capply">새 옵션 적용</button></div>`:S.jusa<engCost(it)?`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="cdun">세공석 모으기 · 던전</button></div>`:`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="carve">${it.eng&&it.eng.length?'다시 세공':'세공'} · 세공석 ${engCost(it)}</button></div>`):''):`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="eqtab" data-k="enh">강화하기</button></div>`}`)}
-function itemPop(id){
- const it=S.bag.find(x=>x.id===id);if(!it)return;it.isNew=false;
- const cur=S.eq[it.sl],d=dCP(it),g0=gearStats(S.eq),g1=gearStats({...S.eq,[it.sl]:it});
- const ch=Object.keys(W).map(k=>[k,g1[k]-g0[k]]).filter(([,v])=>Math.abs(v)>1e-6).sort((a,b)=>Math.abs(b[1]*W[b[0]])-Math.abs(a[1]*W[a[0]])).slice(0,3);
- const sh=Math.ceil(5*Math.pow(1.08,it.L-1))*GR[it.g].m;
- showPop(`<div class="rib" style="background:${GR[it.g].c}">${it.rw?'✦ ':''}${GR[it.g].nm} ${it.nm}${it.sock?` · 소켓 ${it.sock}`:''}</div>${it.sock?`<div class="rsw">${rnRows(it,'it:'+it.id)}</div><p class="note" style="margin:2px 0 0">${it.rw?'✦ 제작식 장비: 룬이 고정돼 있어요. 분해해도 룬은 돌려받지 않아요.':'◈ 소켓 장비: 룬을 끼워 장착하거나, 가방 › 제작에서 이 부위의 공격·방어·유틸 제작식으로 특별 장비를 만들 수 있어요.'}</p>`:''}
- <div class="cmp"><div><small>현재 장착</small>${cur?`<b>${cur.nm}</b> Lv${cur.L} ${gTag(cur.g)}<div class="ln">${itemLine(cur)}</div>`:'<b>비어 있음</b>'}</div><div><small>후보</small><b>${it.nm}</b> Lv${it.L} ${gTag(it.g)}<div class="ln">${itemLine(it)}</div></div></div>
- <div style="margin:8px 0 0">${dBox(d>=0?'교체하면':'교체하면 약해져요',[['전투력',fmt(stats().cp),fmt(stats().cp+d),(d>=0?'+':'')+fmt(d),'big'+(d<0?' neg':'')],...ch.map(([k,v])=>[SN[k],sv(k,g0[k]),sv(k,g1[k]),(v>0?'+':'')+sv(k,v),v<0?'neg':''])],d<0)}</div>
- <p class="note">분해하면 강화 조각 +${sh}${(it.rn||[]).some(Boolean)?' · 끼운 룬은 돌려받아요':''} · 강화는 ${SLOT[it.sl].nm} 칸(현재 +${S.enh[it.sl].n})에 남고, 세공은 장비에 남아요.${cur&&cur.eng&&cur.eng.length?' 교체하면 지금 장비의 세공 효과는 빠져요.':''}</p>
- <div class="acts2"><span><button class="pbtn s alt" data-pa="lock" data-id="${id}">${it.lock?'잠금 해제':'잠금'}</button><button class="pbtn s alt" data-pa="dis" data-id="${id}" ${it.lock?'disabled':''}>분해</button></span><span><button class="pbtn s alt" data-pa="ienh" data-sl="${it.sl}">강화</button><button class="pbtn s alt" data-pa="icarve" data-sl="${it.sl}">세공</button><button class="pbtn s" data-pa="equip" data-id="${id}" ${S.mode==='b'&&!S.over?'disabled':''}>${S.mode==='b'&&!S.over?'보스전 뒤':'장착'}</button></span></div>`);
+ ${tab==='enh'?'':tab==='rune'?runeFoot(it,'eq:'+sl):tab==='carve'?carveFoot(it):`<div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn" data-pa="eqtab" data-k="enh">강화하기</button></div>`}`)}
+function itemPop(id,tab){// D-75 인벤토리 장비: 비교·강화·세공·룬 탭(착용 장비 팝업과 같은 배치)
+ const it=S.bag.find(x=>x.id===id);if(!it)return;it.isNew=false;tab=tab||'cmp';const tg='it:'+id;if(tab!=='carve'||S.popTg!==tg){S.engNew=null;S.engLk=null}S.popTg=tg;S.itTab=tab;
+ const cur=S.eq[it.sl],g0=gearStats(S.eq),g1=gearStats({...S.eq,[it.sl]:it}),d=cpOf(g1)-cpOf(g0),bl=S.mode==='b'&&!S.over;let body='',foot='';
+ if(tab==='cmp'){body=`<div class="cmp"><div><small>현재 장착</small>${cur?`<b>${cur.nm}</b> Lv${cur.L} ${gTag(cur.g)}<div class="ln">${itemLine(cur)}</div>`:'<b>비어 있음</b>'}</div><div><small>이 장비</small><b>${it.nm}</b> Lv${it.L} ${gTag(it.g)}<div class="ln">${itemLine(it)}</div></div></div>
+ <div style="margin:8px 0 0">${cmpBox(d>=-0.5?'교체하면':'교체하면 약해져요',g0,g1,3)}</div>
+ <p class="note">분해하면 강화 조각 +${disVal(it)}${(it.rn||[]).some(Boolean)?' · 끼운 룬은 돌려받아요':''} · 강화는 ${SLOT[it.sl].nm} 칸(현재 +${S.enh[it.sl].n})에 남고, 세공은 장비에 남아요.${cur&&cur.eng&&cur.eng.length?' 교체하면 지금 장비의 세공 효과는 빠져요.':''}</p>`;
+  foot=`<div class="acts2"><span><button class="pbtn s alt" data-pa="lock" data-id="${id}">${it.lock?'잠금 해제':'잠금'}</button><button class="pbtn s alt" data-pa="dis" data-id="${id}" ${it.lock?'disabled':''}>분해</button></span><span><button class="pbtn s" data-pa="equip" data-id="${id}" ${bl?'disabled':''}>${bl?'보스전 뒤':'장착'}</button></span></div>`}
+ else if(tab==='enh')body=slotLk(it.sl)+slotCard(it.sl);
+ else if(tab==='carve'){body=engBody(it);foot=carveFoot(it)}
+ else{body=rnBody(it,tg);foot=runeFoot(it,tg)}
+ showPop(`<div class="rib" style="background:${GR[it.g].c}">${it.rw?'✦ ':''}${GR[it.g].nm} ${it.nm} · Lv${it.L}</div>
+ <div class="ptab p4">${[['cmp','비교'],['enh',`강화 +${S.enh[it.sl].n}`],['carve','세공'],['rune',it.sock?`룬 ${rnSlots(it).filter(Boolean).length}/${it.sock}`:'룬']].map(([k,nm])=>`<button data-pa="eqtab" data-k="${k}" class="${tab===k?'on':''}">${nm}</button>`).join('')}</div>
+ <div class="pbody">${body}</div>${foot}`);
 }
+// 인벤토리 장비의 강화 탭: 강화는 칸 단위라 지금 그 칸에 낀 장비 기준임을 먼저 알려 줌
+function slotLk(sl){const c=S.eq[sl];return `<div class="sum" style="margin:0 0 6px"><span>${SLOT[sl].nm} 칸 <b>+${S.enh[sl].n}</b></span><span>지금 착용 <b>${c?c.nm:'없음'}</b></span></div>`}
 function bkDesc(k){const b=BK[k],m=1+.05*(bLv(k)-1);if(b.t==='p'&&k!=='hoh')return b.d;return b.co?b.d.replace(/계수 [\d.]+/,'계수 '+(b.co*m).toFixed(2))+` · 쿨타임 ${b.cd}초`:b.sh?`4초 동안 최대 HP ${Math.round(b.sh*m*100)}% 보호막 · 쿨타임 ${b.cd}초`:`최대 HP +${(3+.2*(bLv(k)-1)).toFixed(1)}%`}
 function potPrice(){return Math.ceil(3*ST[N0()].c)}
 function lvCost(k){const L=S.books[k].lv;return{p:Math.ceil(5*Math.pow(1.15,L-1)),c:Math.ceil(2*ST[N0()].c*Math.pow(1.2,L-1))}}
@@ -2031,13 +2108,13 @@ function compPop(){const sz=[['L','','대 48'],['M','m','중 40'],['S','s','소 
   <button class="pbtn ${c}" style="${c==='s'?'':'width:auto'}">주 기본</button><button class="pbtn ${c} alt" style="${c==='s'?'':'width:auto'}">보조 기본</button><button class="pbtn ${c}" disabled style="${c==='s'?'':'width:auto'}">비활성 · 강화 조각 2 부족</button></div>`).join('')}
  <div style="margin-top:12px;font:700 12px 'Noto Sans KR';color:#a59f8b">선택형(탭·칩)</div><div class="chips" style="margin-top:4px"><button class="on">선택</button><button>기본</button></div>
  <div class="foot"><button class="pbtn alt" data-pa="close">닫기</button><button class="pbtn">주 행동</button></div>`)}
-// D-58 보상함 수신 규칙: 운영 보상·보스 첫 처치 기념·놓친 미션 보상·월드 보스 주간 보상·가방이 찬 상태의 월드 보스 장비가 온다. 만료 없음(PWA 운영기획 §5)
+// D-58 보상함 수신 규칙: 운영 보상·보스 첫 처치 기념·놓친 미션 보상·월드 보스 주간 보상·인벤토리가 찬 상태의 월드 보스 장비가 온다. 만료 없음(PWA 운영기획 §5)
 const MAIL0=[{t:'테스트 참여 감사 보상',d:'운영',g:'',n:10000},{t:'첫 접속 선물',d:'운영',g:'',n:100}];
 const MG={'':'골드','':'다이아','':'강화 조각','':'세공석','':'스킬 조각','':'월드 인장'};
 function sendMail(t,d,g,n,it){if(!S.mail)S.mail=MAIL0.slice();S.mail.push({t,d,g,n,it,at:Date.now()})}
 function mailTake(m){if(m.it){if(S.bag.length>=S.cap&&m.it.g<2)return false;S.bag.push(m.it);dexAdd(m.it);return true}
  if(m.g==='')S.coin+=m.n;else if(m.g==='')S.jade+=m.n;else if(m.g==='')S.shard+=m.n;else if(m.g==='')S.jusa+=m.n;else if(m.g==='')S.page+=m.n;else if(m.g==='')S.mark=(S.mark||0)+m.n;return true}
-function menuPop(){if(!S.mail)S.mail=MAIL0.slice();const M=[['mail','','보상함',S.mail.length],['bag','','가방'],['map','','스테이지'],['log','','전투 기록'],['mis','','미션',msReady()],['book','','도감'],['set','','설정'],['cred','','크레딧'],['test','','테스트 도구']];
+function menuPop(){if(!S.mail)S.mail=MAIL0.slice();const M=[['mail','','보상함',S.mail.length],['bag','','인벤토리'],['map','','스테이지'],['log','','전투 기록'],['mis','','미션',msReady()],['book','','도감'],['set','','설정'],['cred','','크레딧'],['test','','테스트 도구']];
  showPop(`<div class="rib">메뉴</div><div class="mnu">${M.map(([k,g,n,b])=>`<button data-pa="m_${k}" class="${b<0?'lkd':''}"><i>${g}</i><span>${n}</span>${b>0?'<em></em>':''}</button>`).join('')}</div>`)}
 function setPop(){const a=S.ad||(S.ad={mode:'off',maxG:0,sockPt:false}),L=S.adLog||[];
  showPop(`<div class="rib">설정</div>${sndSet()}<h3 style="margin-top:10px">자동 분해 <small>새로 얻는 장비에 적용</small></h3>
@@ -2047,7 +2124,7 @@ function setPop(){const a=S.ad||(S.ad={mode:'off',maxG:0,sockPt:false}),L=S.adLo
  <div class="card" style="margin:8px 0;font-size:12px"><b>항상 보호</b><br>착용·잠금 · 희귀 이상 · 스킬북 +1 옵션 · 세공한 장비 · 착용 장비보다 전투력이 높은 장비 · 소켓 장비(제작식 재료)</div>
  <h3>최근 자동 분해 <small>${S.adN||0}개 · 강화 조각 ${fmt(S.adSh||0)}</small></h3>
  ${L.length?L.slice(0,5).map((x,i)=>`<div class="mrow"><div><b style="color:${GR[x.it.g].c}">${GR[x.it.g].nm} ${x.it.nm}</b><small>Lv${x.it.L} · ${x.pt?'제작 포인트 +'+x.pt:'강화 조각 +'+x.sh}</small></div><button class="pbtn s alt" data-pa="adback" data-i="${i}" ${(x.pt?(S.cpt||0)<x.pt:S.shard<x.sh)?'disabled':''}>복구</button></div>`).join(''):'<p class="empty">아직 없어요.</p>'}
- <p class="note">복구하면 받은 재료를 돌려주고 장비를 다시 가방에 넣어요.</p>
+ <p class="note">복구하면 받은 재료를 돌려주고 장비를 다시 인벤토리에 넣어요.</p>
  <h3 style="margin-top:10px">전투</h3><button class="pbtn alt" data-pa="autonext">자동 다음 스테이지: ${S.autoNext?'켬':'끔'}</button>`)}
 // ===== D-57 일일 미션: 매일 05:00(KST) 초기화, 5개 모두 완료하면 보너스 (보상 수치 임시값) =====
 const MS=[{k:'kill',nm:'몬스터 300마리 처치',n:300,r:['',()=>ST[Math.max(1,S.cleared)].c*20]},{k:'clear',nm:'스테이지 클리어 15회',n:15,r:['',()=>30]},{k:'enh',nm:'칸 강화 3회 시도',n:3,r:['',()=>ST[Math.max(1,S.cleared)].c*10]},{k:'dun',nm:'일일 던전 소탕 1회',n:1,r:['',()=>2]},{k:'idle',nm:'방치 보상 받기',n:1,r:['',()=>20]},{k:'carve',nm:'장비 세공 1회',n:1,r:['',()=>20]}];
@@ -2064,7 +2141,7 @@ function msPop(){const m=msState(),done=MS.filter(x=>m.got[x.k]).length;
  <div class="mrow msr"><div><b>모든 미션 완료 보너스</b><small>${done}/${MS.length}</small></div><span class="mi"><i>${MS_ALL[0]}</i>${MS_ALL[1]()}</span><button class="pbtn s${done===MS.length&&!m.all?'':' alt'}" data-pa="msall" ${done===MS.length&&!m.all?'':'disabled'}>${m.all?'완료':'받기'}</button></div>
  <div class="acts2"><span></span><span><button class="pbtn s" data-pa="msgetall" ${msReady()?'':'disabled'}>모두 받기</button></span></div>`)}
 function mailPop(){if(!S.mail)S.mail=MAIL0.slice();showPop(`<div class="rib">보상함 · ${S.mail.length}</div>${S.mail.length?S.mail.map((m,i)=>`<div class="mrow"><div><b>${m.t}</b><small>${m.d}</small></div>${m.it?`<span class="mi"><i style="color:${GR[m.it.g].c}">${gIco(m.it.sl,m.it.g)}</i>${GR[m.it.g].nm} Lv${m.it.L}</span>`:`<span class="mi"><i>${m.g}</i>${fmt(m.n)}</span>`}<button class="pbtn s" data-pa="mget" data-i="${i}">받기</button></div>`).join(''):'<p class="empty">받을 우편이 없어요.</p>'}
- <div class="acts2"><small class="note" style="margin:0">우편은 기한 없이 보관돼요. 장비는 가방에 자리가 있을 때 받아요.</small><span><button class="pbtn s" data-pa="mall" ${S.mail.length?'':'disabled'}>모두 받기</button></span></div>`)}
+ <div class="acts2"><small class="note" style="margin:0">우편은 기한 없이 보관돼요. 장비는 인벤토리에 자리가 있을 때 받아요.</small><span><button class="pbtn s" data-pa="mall" ${S.mail.length?'':'disabled'}>모두 받기</button></span></div>`)}
 function credPop(){showPop(`<div class="rib">크레딧</div><p style="font-size:12px;margin-top:12px">셀레네·보스·몬스터 스프라이트는 Liberated Pixel Cup(LPC) 에셋을 Universal LPC Spritesheet Character Generator로 합성·색 변경해 썼어요. 라이선스: OGA-BY 3.0 · CC-BY 3.0 · CC0(레이어별, 공유 조건 없는 쪽 선택).</p><p class="note" style="line-height:1.6">bluecarrot16, JaidynReiman, Benjamin K. Smith (BenCreating), Evert, Eliza Wyatt (ElizaWy), TheraHedwig, MuffinElZangano, Durrani, Johannes Sjölund (wulax), Stephen Challener (Redshrike), Napsio, William.Thomsponj, AntumDeluge, Tuomo Untinen (reemax), Matthew Krohn (makrohn), Zi Ye, Manuel Riecke (MrBeast), Joe White, ElizaWy, Nila122, Dr. Jamgo, Pierre Vigier (pvigier), Michael Whitlock (bigbeargames), thecilekli, Napsio (Vitruvian Studio), tskaufma, Sander Frenken (castelonia), drjamgo@hotmail.com</p><p class="note">레이어별 출처·라이선스: 프로토타입/assets/lpc/CREDITS.md · 프로토타입/assets/lpc_astra/CREDITS.md</p><p style="font-size:12px;margin-top:10px">UI 아이콘: Lucide (lucide.dev), ISC 라이선스.</p><p style="font-size:12px;margin-top:10px">타격·스킬 이펙트 텍스처: Kenney Particle Pack, Kenney Vleugels (kenney.nl), CC0. 크기·색 가공.</p><p style="font-size:12px;margin-top:6px">픽셀 타격·스킬 이펙트: Free Pixel Effects, cs5475, CC0.</p><p class="note">프로토타입/assets/vfx/CREDITS.md</p><p style="font-size:12px;margin-top:10px">몬스터 공격·보스 장판 도트 이펙트: Superpowers RPG Battle System (Pixel-boy · Sparklin Labs), CC0. 장판 테두리·파편·혼불·이동 표시는 직접 찍은 도트.</p>
 <p style="font-size:12px;margin-top:6px">마수·망령·해골·악몽마·대악마 스프라이트: Gothicvania Collection · Gothicvania Cemetery (ansimuz), CC0. 걷기·공격 프레임 재배치, 좌우 반전·색 변경.</p><p style="font-size:12px;margin-top:10px">배경음: Superpowers RPG Battle System (Pixel-boy · Sparklin Labs), CC0.<br>효과음: Kenney (Impact Sounds · RPG Audio · UI Audio · Digital Audio · Sci-fi Sounds · Music Jingles), Superpowers (Medieval Fantasy · Ninja Adventure), Beatscribe 팡파레, 모두 CC0.</p><p class="note">assets/audio/CREDITS.md</p>`)}
 function logPop(){showPop(`<div class="rib">전투 기록</div><div class="logf">${$('logl').innerHTML}</div>`)}
@@ -2095,10 +2172,10 @@ function firstSession(){
 function dots(){
  savePreset();
  const ch=SK.some(sl=>!slLk(sl)&&bestUp(sl))||[...S.act,...S.pas].some(k=>k&&canLv(k)),inv=S.bag.length>S.cap,dun=S.cleared&&Object.values(S.dun).some(v=>v>0);
- const eqD=SK.some(sl=>!slLk(sl)&&(bestUp(sl)||rnFill(S.eq[sl]))),skD=[...S.act,...S.pas].some(k=>k&&canLv(k));document.querySelector('#nav [data-t=eq]').classList.toggle('dt',eqD);document.querySelector('#nav [data-t=sk]').classList.toggle('dt',skD);document.querySelector('#nav [data-t=grow]').classList.toggle('dt',S.lv-trSpent(S.tr)>0);document.querySelector('#nav [data-t=bag]').classList.toggle('dt',inv);document.querySelector('#nav [data-t=dun]').classList.toggle('dt',!!dun);
+ const eqD=SK.some(sl=>!slLk(sl)&&(bestUp(sl)||rnFill(S.eq[sl]))),skD=[...S.act,...S.pas].some(k=>k&&canLv(k));document.querySelector('#nav [data-t=eq]').classList.toggle('dt',eqD);document.querySelector('#nav [data-t=sk]').classList.toggle('dt',skD);document.querySelector('#nav [data-t=grow]').classList.toggle('dt',S.lv-trSpent(S.tr)>0);document.querySelector('#nav [data-t=bag]').classList.toggle('dt',inv);document.querySelector('#nav [data-t=cr]').classList.toggle('dt',RWN.some(rwRdy));document.querySelector('#nav [data-t=dun]').classList.toggle('dt',!!dun);
  {const sd=shDots();document.querySelector('#nav [data-t=shop]').classList.toggle('dt',Object.values(sd).some(Boolean));if(S.open&&S.tab==='shop')document.querySelectorAll('#subt button').forEach(b=>b.classList.toggle('dt',!!sd[b.dataset.s]))}
 }
-let popT=0;function showPop(h){clearTimeout(popT);$('popc').innerHTML=h+'<button class="px" data-pa="close" aria-label="닫기">✕</button>';const p=$('pop');if(!p.classList.contains('on')){p.style.display='flex';requestAnimationFrame(()=>p.classList.add('on'))}}
+let popT=0;function showPop(h){clearTimeout(popT);const pc0=$('popc'),keep=pc0.querySelector('.ptab')&&$('pop').classList.contains('on')?pc0.scrollTop:0;$('popc').innerHTML=h+'<button class="px" data-pa="close" aria-label="닫기">✕</button>';{const r=pc0.querySelector('.rib');pc0.style.setProperty('--ribH',(r?r.offsetHeight:0)+'px');pc0.scrollTop=pc0.querySelector('.ptab')?Math.min(keep,pc0.scrollHeight):0}const p=$('pop');if(!p.classList.contains('on')){p.style.display='flex';requestAnimationFrame(()=>p.classList.add('on'))}}
 function hidePop(){const p=$('pop');if(!p.classList.contains('on'))return;p.classList.remove('on');popT=setTimeout(()=>p.style.display='none',160)}
 function stageMap(c,a){
  const cs=Math.min(MAXN,S.stage),topA=AC(Math.min(MAXN,S.cleared+1));if(typeof c!=='number')c=0;
@@ -2123,8 +2200,8 @@ function stageMap(c,a){
 }
 
 // ===== 입력 =====
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='x'){if(S.open)closeSheet();else idlePop(8);return}if(S.open&&S.tab===t)closeSheet();else setTab(t)};
-$('shX').onclick=closeSheet;$('mBack').onclick=closeSheet;
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(S.open&&S.tab===t)closeSheet();else setTab(t)};
+$('shX').onclick=closeSheet;$('shX2').onclick=closeSheet;$('mBack').onclick=closeSheet;
 $('logl').onclick=e=>{const b=e.target.closest('[data-it]');if(!b){logPop();return}const id=+b.dataset.it,it=S.bag.find(x=>x.id===id);if(!it){toast('이미 장착했거나 분해한 장비예요',1);return}S.sel={t:'eq',k:it.sl};setTab('eq');itemPop(id)};
 {let y0=null;$('shd').addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});$('shd').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>50)closeSheet();y0=null})}
 $('subt').onclick=e=>{const b=e.target.closest('button');if(b)setTab(S.tab,b.dataset.s)};
@@ -2134,7 +2211,7 @@ $('sbody').onclick=e=>{
  const crm=e.target.closest('[data-crm]');if(crm){S.crM=crm.dataset.crm;renderSheet();return}const crk=e.target.closest('[data-crk]');if(crk){S.crK=crk.dataset.crk;renderSheet();return}const crt=e.target.closest('[data-crt]');if(crt){S.crT=+crt.dataset.crt;renderSheet();return}
  const rwb=e.target.closest('[data-rw]');if(rwb){rcpPop(rwb.dataset.rw);return}
  const rws=e.target.closest('[data-rws]');if(rws){if(!rws.disabled){S.rwSl=rws.dataset.rws;S.rwB=null;renderSheet()}return}const rwt=e.target.closest('[data-rwt]');if(rwt){S.rwT=rwt.dataset.rwt;S.rwB=null;renderSheet();return}const rwbb=e.target.closest('[data-rwb]');if(rwbb){S.rwB=rwbb.dataset.rwb;renderSheet();return}
- const rnb=e.target.closest('[data-rnid]');if(rnb){rnInfoPop(rnb.dataset.rnid);return}const rsi=e.target.closest('[data-rsi]');if(rsi){const [t,v]=rsi.dataset.rsi.split(':');if(t==='eq')eqPop(v,'rune');else itemPop(+v);return}
+ const rnb=e.target.closest('[data-rnid]');if(rnb){rnInfoPop(rnb.dataset.rnid);return}const rsi=e.target.closest('[data-rsi]');if(rsi){const [t,v]=rsi.dataset.rsi.split(':');if(t==='eq')eqPop(v,'rune');else itemPop(+v,'rune');return}
  const crs=e.target.closest('[data-crs]');if(crs){S.crSl=crs.dataset.crs;renderSheet();return}const crg=e.target.closest('[data-crg]');if(crg){S.crG=+crg.dataset.crg;renderSheet();return}
  const tt=e.target.closest('[data-tt]');if(tt){S.trTab=tt.dataset.tt;renderSheet();return}
  const tn=e.target.closest('[data-tn]');if(tn&&!tn.disabled){const id=tn.dataset.tn,d=+tn.dataset.d,D=S.trD;D[id]=(D[id]||0)+d;if(!D[id])delete D[id];
@@ -2161,7 +2238,8 @@ $('sbody').onclick=e=>{
  else if(act==='enh10'){for(let i=0;i<10;i++){if(tryEnh(s2)||S.coin<enhCost(S.enh[s2].n+1).c||S.shard<enhCost(S.enh[s2].n+1).s)break}}
  else if(act==='stats'){statPop();return}
  else if(act==='craft'){const g=S.crG??0,c=crCost(g),sl=SK.filter(k=>!slLk(k)).includes(S.crSl)?S.crSl:'bu',N=Math.max(1,Math.min(MAXN,S.cleared||1));if((S.cpt||0)<c.p||S.coin<c.c)return;S.cpt-=c.p;S.coin-=c.c;const it=makeItem(sl,ST[N].L,g);dexAdd(it);addItem(it);if(g>=2)centerNote('drop',it);toast(`제작 완료: ${GR[g].nm} ${it.nm}`);addLog(`제작 <b style="color:${GR[g].c}">${GR[g].nm} ${it.nm}</b> Lv${it.L}`,{it:it.id,g:''});renderSheet();ui(true)}
- else if(act==='rnbag'){setTab('bag','rn');return}
+ else if(act==='rnbag'){setTab('cr','rn');return}
+ else if(act==='rwnext'){const R=RWN.filter(rwRdy).sort((a,b)=>(b.sl===S.rwSl)-(a.sl===S.rwSl))[0];if(R){S.rwSl=R.sl;renderSheet();rcpPop(R.k)}return}
  else if(act==='rwgo'){const sl=S.rwSl||'bu',R=RWK[sl+'_'+(S.rwT||'a')],it=rnItem(S.rwB);if(!R||!it||!rwFit(it,R)||!rwHasRunes(R))return;if(rnLock()&&Object.values(S.eq).includes(it))return;R.rn.forEach((id,i)=>{rnAdd(id,-1);rnSlots(it)[i]=id});rwCheck(it,R);S.rwB=null;toast(`제작식 완성: ${it.nm}`)}
  else if(act==='rncraft'){const k=S.crK||'atk',t=S.crT??0,c=rnCost(t),src=t?rnId(k,t-1):null;if(S.coin<c.c||(src&&rnHas(src)<3))return;S.coin-=c.c;if(src)rnAdd(src,-3);const id=rnId(k,t);rnAdd(id);if(t>=2)centerNote('rune',{id});toast(`${t?'합성':'제작'} 완료: ${rnNm(id)}`);addLog(`룬 ${t?'합성':'제작'} <b style="color:${GR[t].c}">${rnNm(id)}</b>`,{g:''})}
  else if(act==='rnmergeall'){const r=rnMergeAll();if(r.n)toast(`룬 ${r.n}회 합성`)}
@@ -2219,14 +2297,14 @@ $('popc').onclick=e=>{
  if(pa==='adg'){S.ad.maxG=+k;setPop();return}
  if(pa==='ads'){S.ad.sockPt=k==='1';setPop();return}
  if(pa==='adback'){const x=(S.adLog||[])[+b.dataset.i];if(x){if(x.pt){if((S.cpt||0)<x.pt)return;S.cpt-=x.pt}else{if(S.shard<x.sh)return;S.shard-=x.sh}x.it.lock=true;S.bag.push(x.it);S.adLog.splice(+b.dataset.i,1);toast(`${x.it.nm} 복구 · 잠금해 둘게요`)}setPop();renderSheet();return}
- if(pa==='mget'||pa==='mall'){if(pa==='mall'){const n0=S.mail.length;S.mail=S.mail.filter(m=>!mailTake(m));const got=n0-S.mail.length;toast(S.mail.length?`우편 ${got}개 받기 · 가방이 차서 장비 ${S.mail.length}개는 남겨 뒀어요`:`우편 ${got}개 받기`)}else{const i=+b.dataset.i,m=S.mail[i];if(mailTake(m)){S.mail.splice(i,1);toast(m.it?`${m.it.nm} 받기`:`${m.t} · ${MG[m.g]} +${fmt(m.n)}`)}else toast('가방이 가득 찼어요 · 칸을 비우고 받아요',1)}mailPop();ui();return}
+ if(pa==='mget'||pa==='mall'){if(pa==='mall'){const n0=S.mail.length;S.mail=S.mail.filter(m=>!mailTake(m));const got=n0-S.mail.length;toast(S.mail.length?`우편 ${got}개 받기 · 인벤토리가 차서 장비 ${S.mail.length}개는 남겨 뒀어요`:`우편 ${got}개 받기`)}else{const i=+b.dataset.i,m=S.mail[i];if(mailTake(m)){S.mail.splice(i,1);toast(m.it?`${m.it.nm} 받기`:`${m.t} · ${MG[m.g]} +${fmt(m.n)}`)}else toast('인벤토리가 가득 찼어요 · 칸을 비우고 받아요',1)}mailPop();ui();return}
  if(pa==='rnpick'){rnPickPop(k,+b.dataset.i);return}
  if(pa==='rnput'){const T=S.rnTg,it=T&&rnItem(T.tg);if(!it||rnLock()||!rnHas(k))return;rnPut(it,T.i,k);toast(`${rnNm(k)} 끼움${Object.values(S.eq).includes(it)?' · 전투력 '+fmt(stats().cp):''}`);rnRet(T.tg);renderSheet();ui();return}
  if(pa==='rnout'){const T=S.rnTg,it=T&&rnItem(T.tg);if(!it||rnLock())return;const sl=rnSlots(it),r=sl[T.i];if(r){rnAdd(r);sl[T.i]=null;toast(`${rnNm(r)} 뺌 · 룬 주머니로`)}rnRet(T.tg);renderSheet();ui();return}
  if(pa==='rnback'){const T=S.rnTg;if(T)rnRet(T.tg);else hidePop();return}
  if(pa==='rnauto'){const it=rnItem(k);if(!it||rnLock())return;const n=rnAuto([it]);toast(n?`추천 룬 ${n}개 끼움 · 전투력 ${fmt(stats().cp)}`:'더 좋은 룬이 없어요');rnRet(k);renderSheet();ui();return}
- if(pa==='rnmk'){hidePop();S.crM='rw';setTab('bag','craft');return}
- if(pa==='rnbag'){hidePop();setTab('bag','rn');return}
+ if(pa==='rnmk'){hidePop();S.crM='rw';setTab('cr','craft');return}
+ if(pa==='rnbag'){hidePop();setTab('cr','rn');return}
  if(pa==='rnmerge'){const t=rnT(k);if(t>=4||rnHas(k)<3)return;rnAdd(k,-3);const up=rnId(rnK(k),t+1);rnAdd(up);if(t+1>=2)centerNote('rune',{id:up});toast(`합성 완료: ${rnNm(up)}`);rnInfoPop(rnHas(k)?k:up);renderSheet();ui();return}
  if(pa==='rnto'){rnToPop(k);return}
  if(pa==='rwbase'){S.rwB=k;rcpPop(b.dataset.rw);return}
@@ -2234,21 +2312,21 @@ $('popc').onclick=e=>{
  if(pa==='rnbk2'){rnInfoPop(k);return}
  if(pa==='rnin'){const it=rnItem(k),id=S.rnSel;if(!it||!id||!rnHas(id)||rnLock())return;const sl=rnSlots(it);let i=sl.indexOf(null);if(i<0){i=sl.reduce((m,r,j)=>rnT(r)<rnT(sl[m])?j:m,0);if(rnT(sl[i])>=rnT(id))return}rnPut(it,i,id);toast(`${it.nm}에 ${rnNm(id)} 끼움`);if(rnHas(id))rnInfoPop(id);else hidePop();renderSheet();ui();return}
  if(pa==='equip'){equipItem(id);hidePop()}
- else if(pa==='eqtab'){eqPop(S.popSl,k);return}
- else if(pa==='enh'||pa==='enh5'||pa==='enh10'){const s2=b.dataset.sl,n0=S.enh[s2].n,t0=S.enTry||0;if(pa==='enh')tryEnh(s2);else if(pa==='enh5'){while(S.enh[s2].n<5&&tryEnh(s2));}else{for(let i=0;i<10;i++){if(tryEnh(s2)||S.coin<enhCost(S.enh[s2].n+1).c||S.shard<enhCost(S.enh[s2].n+1).s)break}}eqPop(s2,'enh');ui(true);const dl=document.querySelector('#popc .dl');if(dl&&S.fxS&&S.fxS.c==='flash')dl.classList.add('pulse');{const n1=S.enh[s2].n,tr=(S.enTry||0)-t0,bd=document.querySelector('#popc .pbody');if(tr&&bd){const ok=n1>n0,q=n1<10?enhP(s2):null;bd.insertAdjacentHTML('afterbegin',`<div class="enr ${ok?'ok':'bad'}">${ok?`+${n1} 성공!${tr>1?` (${tr}회 시도)`:''}`:`+${n0+1} 실패${tr>1?` · ${tr}회 모두`:''}${q?` · 다음 확률 ${Math.round(q.p*1000)/10}% · 확정까지 ${q.left}회`:''}`}</div>`);if(!ok&&dl){dl.classList.remove('shk');void dl.offsetWidth;dl.classList.add('shk')}}}return}
- else if(pa==='lock'){const it=S.bag.find(x=>x.id===id);it.lock=!it.lock;itemPop(id);renderSheet();return}
+ else if(pa==='eqtab'){popRe(k);return}
+ else if(pa==='enh'||pa==='enh5'||pa==='enh10'){const s2=b.dataset.sl,n0=S.enh[s2].n,t0=S.enTry||0;if(pa==='enh')tryEnh(s2);else if(pa==='enh5'){while(S.enh[s2].n<5&&tryEnh(s2));}else{for(let i=0;i<10;i++){if(tryEnh(s2)||S.coin<enhCost(S.enh[s2].n+1).c||S.shard<enhCost(S.enh[s2].n+1).s)break}}popRe('enh');ui(true);const dl=document.querySelector('#popc .dl');if(dl&&S.fxS&&S.fxS.c==='flash')dl.classList.add('pulse');{const n1=S.enh[s2].n,tr=(S.enTry||0)-t0,bd=document.querySelector('#popc .pbody');if(tr&&bd){const ok=n1>n0,q=n1<10?enhP(s2):null;bd.insertAdjacentHTML('afterbegin',`<div class="enr ${ok?'ok':'bad'}">${ok?`+${n1} 성공!${tr>1?` (${tr}회 시도)`:''}`:`+${n0+1} 실패${tr>1?` · ${tr}회 모두`:''}${q?` · 다음 확률 ${Math.round(q.p*1000)/10}% · 확정까지 ${q.left}회`:''}`}</div>`);if(!ok&&dl){dl.classList.remove('shk');void dl.offsetWidth;dl.classList.add('shk')}}}return}
+ else if(pa==='lock'){const it=S.bag.find(x=>x.id===id);it.lock=!it.lock;itemPop(id,S.itTab);renderSheet();return}
  else if(pa==='dis'){if(b.dataset.ok){const it=S.bag.find(x=>x.id===id);const sh=Math.ceil(5*Math.pow(1.08,it.L-1))*GR[it.g].m;S.shard+=sh;const rb=rnBack(it);S.bag=S.bag.filter(x=>x!==it);toast(`분해 · 강화 조각 +${sh}${rnBackTx(rb)}`);hidePop()}else{b.dataset.ok=1;b.textContent='확인';b.classList.add('warn');return}}
  else if(pa==='bulkok'){const tg=S.bag.filter(x=>x.g===0&&!x.lock);let sh=0;tg.forEach(x=>sh+=Math.ceil(5*Math.pow(1.08,x.L-1)));S.shard+=sh;const rb=rnBackAll(tg);S.bag=S.bag.filter(x=>!tg.includes(x));toast(`${tg.length}개 분해 · 강화 조각 +${sh}${rnBackTx(rb)}`);hidePop()}
  else if(pa==='put'){const i=+b.dataset.i,arr=BK[k].t==='a'?S.act:S.pas,at=arr.indexOf(k);if(at>=0)arr[at]=arr[i];arr[i]=k;if(BK[k].t==='a'){S.cds[i]=0}renderSkills();bookPop(k)}
  else if(pa==='unput'){const arr=BK[k].t==='a'?S.act:S.pas;arr[arr.indexOf(k)]=null;renderSkills();bookPop(k)}
  else if(pa==='lvup'){levelUp(k);bookPop(k)}
  else if(pa==='bput'){const arr=BK[k].t==='a'?S.act:S.pas;let i=S.sel.t==='sk'&&(S.sel.k===4)===(BK[k].t==='p')?(S.sel.k===4?0:S.sel.k):arr.indexOf(null);if(i<0)i=0;arr[i]=k;if(BK[k].t==='a')S.cds[i]=0;renderSkills();toast(`${BK[k].nm} 장착`);bookPop(k)}
- else if(pa==='carve'){const it=S.eq[S.popSl];if(!it)return;const c=engCost(it);if(S.jusa<c){toast('세공석이 부족해요');return}S.jusa-=c;S.engNew={id:it.id,r:engRoll(it)};msAdd('carve');eqPop(S.popSl,'carve');ui();return}
- else if(pa==='capply'){const it=S.eq[S.popSl];if(it&&S.engNew&&S.engNew.id===it.id){it.eng=S.engNew.r;S.engNew=null;S.fxS={sl:it.sl,c:'flash',t:performance.now()};toast('새 세공 적용');addLog(`세공 ${it.nm}: ${it.eng.map(o=>EQL[o.q].nm+' '+SN[o.k]).join(', ')}`,{g:''})}eqPop(S.popSl,'carve');renderSheet();return}
- else if(pa==='ckeep'){S.engNew=null;toast('기존 세공 유지');eqPop(S.popSl,'carve');return}
- else if(pa==='clock'){const i=+b.dataset.i;S.engLk=S.engLk===i?null:i;eqPop(S.popSl,'carve');return}
+ else if(pa==='carve'){const it=rnItem(S.popTg);if(!it)return;const c=engCost(it);if(S.jusa<c){toast('세공석이 부족해요');return}S.jusa-=c;S.engNew={id:it.id,r:engRoll(it)};msAdd('carve');popRe('carve');ui();return}
+ else if(pa==='capply'){const it=rnItem(S.popTg);if(it&&S.engNew&&S.engNew.id===it.id){it.eng=S.engNew.r;S.engNew=null;S.fxS={sl:it.sl,c:'flash',t:performance.now()};toast('새 세공 적용');addLog(`세공 ${it.nm}: ${it.eng.map(o=>EQL[o.q].nm+' '+SN[o.k]).join(', ')}`,{g:''})}popRe('carve');renderSheet();return}
+ else if(pa==='ckeep'){S.engNew=null;toast('기존 세공 유지');popRe('carve');return}
+ else if(pa==='clock'){const i=+b.dataset.i;S.engLk=S.engLk===i?null:i;popRe('carve');return}
  else if(pa==='cdun'){hidePop();setTab('dun');return}
- else if(pa==='ienh'||pa==='icarve'){eqPop(b.dataset.sl,pa==='ienh'?'enh':'carve');return}
+ else if(pa==='ienh'||pa==='icarve'){popRe(pa==='ienh'?'enh':'carve');return}
  else if(pa==='buypot'){if(S.coin>=potPrice()){S.coin-=potPrice();S.pots++;toast('물약 +1')}matPop(3)}
  else if(pa==='lowok'){const tg=lowItems();let sh=0;tg.forEach(x=>sh+=disVal(x));S.shard+=sh;const rb=rnBackAll(tg);S.bag=S.bag.filter(x=>!tg.includes(x));toast(`${tg.length}개 분해 · 강화 조각 +${sh}${rnBackTx(rb)}`);hidePop()}
  else if(pa==='pickok'){const tg=S.bag.filter(x=>S.pick.has(x.id));let sh=0;tg.forEach(x=>sh+=disVal(x));S.shard+=sh;const rb=rnBackAll(tg);S.bag=S.bag.filter(x=>!tg.includes(x));S.pick=null;toast(`${tg.length}개 분해 · 강화 조각 +${sh}${rnBackTx(rb)}`);hidePop()}
@@ -2607,7 +2685,7 @@ function shopSheet(){const sub=S.sub.shop;let h='',act='';
   h+=`<div class="dpk">${DIA.map(([nm,won,n],i)=>{const x2=!(S.dfp||{})[i];return `<button class="dpi" data-shp="pay" data-k="dia${i}">${x2?'<span class="x2">첫 구매 2배</span>':''}<i class="dg"></i><b>${fmt(x2?n*2:n)}</b>${x2?`<s>${fmt(n)}</s>`:'<s></s>'}<small>다이아 ${nm}</small><span class="won">${fmt(won)}원</span></button>`}).join('')}</div>
   <p class="note">첫 구매 2배는 상품마다 한 번이에요. 다이아는 월드 보스 누적 보상·챕터 보스 첫 처치·일일 미션·출석으로도 모여요.</p>`;
  }else{const i=S.preN||2;
-  h+=`<h3>편의</h3>`+shRow('','가방 +5칸',`지금 ${S.cap}칸 · 최대 200칸`,`<button class="pbtn s" data-act="capup" ${S.cap>=200?'disabled':''}>${S.cap>=200?'최대':`<i></i>${fmt(capCost())}`}</button>`)
+  h+=`<h3>편의</h3>`+shRow('','인벤토리 +5칸',`지금 ${S.cap}칸 · 최대 200칸`,`<button class="pbtn s" data-act="capup" ${S.cap>=200?'disabled':''}>${S.cap>=200?'최대':`<i></i>${fmt(capCost())}`}</button>`)
    +shRow('',`전투 프리셋 ${Math.min(6,i+1)}번`,i>=6?'프리셋 6칸 모두 열림':`지금 ${i}칸 · 성장 › 프리셋에서 써요`,`<button class="pbtn s" data-shp="preup" ${i>=6?'disabled':''}>${i>=6?'최대':`<i></i>${fmt(PRE_C[i])}`}</button>`);
   h+=`<h3>소모품</h3>`+shRow('','물약',`보유 ${S.pots}개 · 1개 골드 ${fmt(potPrice())}`,`<button class="pbtn s alt" data-shp="pot" data-k="1">1개</button><button class="pbtn s" data-shp="pot" data-k="10">10개</button>`);
   h+=`<h3>일일 던전 추가 입장 <small>던전 탭에서 소탕할 때 바로 사요</small></h3><div class="card shc"><div class="kv"><span>무료</span><span>하루 ${DUN_FREE}회</span><span>골드 구매</span><span>하루 ${DUN_GOLD.length}회 · 골드 소탕 1회분의 ${DUN_GOLD.map(x=>x*100+'%').join('·')}</span><span>다이아 구매</span><span>하루 ${DUN_DIA.length}회 · ${DUN_DIA.join('·')}</span><span>던전당 하루 최대</span><span>${DUN_FREE+DUN_MAXB}회</span></div><div class="rt"><button class="pbtn s alt" data-shp="tab2" data-k="dun">던전으로 가기</button></div></div>`;
