@@ -900,7 +900,7 @@ const ANC=[null,
  {nm:'봉화탑 하층',hp:294,at:34,df:23,K:113,c:147,x:77,fc:882,fx:842,f:['dog','dog','jol'],pool:['to','mi','se','yeom'],pre:'봉화',first:{item:['to','봉화 장갑']}},
  {nm:'봉화탑 상층',hp:302,at:35,df:23,K:116,c:159,x:80,fc:952,fx:884,f:['sha','mang'],pool:['to','mi','se','yeom'],pre:'봉화',first:{book:'hoh'}},
  {nm:'봉화 아래 균열지',hp:309,at:36,df:24,K:119,c:171,x:84,fc:1028,fx:929,f:['dog','sha','jol'],pool:['bu','mi','se','ga'],pre:'균열지',first:{item:['se','균열지 망토']}},
- {nm:'부서진 성벽 틈',hp:317,at:37,df:24,K:122,c:185,x:89,fc:1111,fx:975,f:['ra','sha'],pool:['bu','mi','se','ga'],pre:'성벽',first:{}},
+ {nm:'부서진 성벽 틈',hp:317,at:37,df:24,K:122,c:185,x:89,fc:1111,fx:975,f:['ra','sha'],pool:['bu','mi','se','ga'],pre:'성벽',first:{book:'chiyu'}},
  {nm:'균열 제단',K:125,c:200,x:93,fc:1199,fx:1024,boss:1,pool:['bu','gat','do','se','yeom'],pre:'제단',first:{item:['mi','수비대의 장화'],book:'ban'}},
  // D-57: 챕터 2 통곡의 절벽 (스테이지_마스터_50.csv S2_01~S2_10, 챕터2_통곡의 절벽_콘텐츠시트)
  {nm:'통곡의 진입로',hp:349,at:40,df:26,K:128,c:216,x:98,fc:1295,fx:1075,f:['san','jol'],pool:['do','to','mi','se'],pre:'절벽길',first:{item:['do','절벽 수호 흉갑']}},
@@ -909,7 +909,7 @@ const ANC=[null,
  {nm:'끊어진 현수교',hp:376,at:43,df:28,K:138,c:272,x:113,fc:1632,fx:1245,f:['mu','san'],pool:['bu','to','yeom','ga'],pre:'현수교',first:{item:['bang','현수교 팔찌']}},
  {nm:'이름 없는 망루',hp:386,at:45,df:28,K:141,c:294,x:119,fc:1762,fx:1307,f:['jangE'],pool:['gat','do','no','bang'],pre:'망루',first:{item:['yeom','메아리 나침반'],book:'maek'}},
  {nm:'피난민의 우회로',hp:395,at:46,df:29,K:145,c:317,x:125,fc:1903,fx:1372,f:['san','san','soe'],pool:['bu','mi','no','yeong'],pre:'피난로',first:{item:['yeong','피난로 정령']}},
- {nm:'메아리 갱도',hp:405,at:47,df:30,K:148,c:343,x:131,fc:2056,fx:1441,f:['mu','jang'],pool:['bu','mi','no','yeong'],pre:'갱도',first:{}},
+ {nm:'메아리 갱도',hp:405,at:47,df:30,K:148,c:343,x:131,fc:2056,fx:1441,f:['mu','jang'],pool:['bu','mi','no','yeong'],pre:'갱도',first:{book:'saeng'}},
  {nm:'침식된 보급 적치장',hp:415,at:48,df:30,K:152,c:370,x:138,fc:2220,fx:1513,f:['soe','mu','san'],pool:['gat','se','bang','ga'],pre:'보급로',first:{book:'bang2'}},
  {nm:'감시자의 전망대',hp:426,at:49,df:31,K:156,c:400,x:144,fc:2398,fx:1588,f:['chang','soe'],pool:['gat','se','bang','ga'],pre:'전망대',first:{}},
  {nm:'감시자의 벼랑',K:160,c:432,x:152,fc:2589,fx:1668,boss:1,pool:['bu','do','yeom','ga','yeong'],pre:'벼랑',first:{item:['ga','보급로 인장'],book:'gogae'}},
@@ -1115,11 +1115,14 @@ const BK={
  hwa:{nm:'불꽃 고리',g:'화',t:'a',co:1.3,cd:9,aoe:'ring',r:.34,d:'주변 원형 범위의 모든 적에게 공격 계수 1.3'},
  noe:{nm:'연쇄 번개',g:'번',t:'a',co:1.1,cd:12,aoe:'bolt',r:.7,n:10,d:'멀리 있는 적까지 최대 10마리에게 번개, 공격 계수 1.1'},
  hoh:{nm:'주둔군의 호흡',g:'호',t:'p',hp:3,d:'최대 HP +3%'},
+ // 2026-12-07 회복 스킬북: 즉시 회복 액티브(보호막 15%/24초와 비슷한 생존량, 쿨타임이 짧은 대신 넘치는 회복은 버려짐)·지속 회복 패시브
+ chiyu:{nm:'별빛 치유',g:'치',t:'a',heal:.12,cd:20,d:'최대 HP 12% 즉시 회복'},
  // D-57 챕터 2 스킬북 (챕터1_2_장비_스킬북_드랍표)
  cheon:{nm:'절벽 관통',g:'관',t:'a',co:1.8,cd:11,pen:20,d:'단일 공격 계수 1.8, 이 공격은 방어 관통 +20%'},
  bang2:{nm:'메아리 파동',g:'파',t:'a',co:1.2,cd:15,aoe:'all',d:'적 전체에 공격 계수 1.2, 0.8초 뒤 잔향이 한 번 더(계수 0.4)'},
  maek:{nm:'수호 맥박',g:'맥',t:'p',d:'받는 피해 감소 +2%'},
  gogae:{nm:'절벽의 결의',g:'결',t:'p',d:'보스전에서 공격력 +3%, 치명타 저항 +2%'},
+ saeng:{nm:'생명의 고동',g:'생',t:'p',reg:.0025,d:'전투 중 초당 최대 HP 0.25% 회복'},
  // D-58 챕터 3~5 스킬북 (각 챕터 콘텐츠시트 §7)
  hyang:{nm:'정화의 숨결',g:'숨',t:'a',sh:.12,cd:18,clean:1,d:'4초 동안 최대 HP 12% 보호막, 발밑 오염 지형을 바로 지움'},
  geu:{nm:'그을음 내성',g:'그',t:'p',d:'오염 지형 피해 -15%'},
@@ -1137,7 +1140,7 @@ const BK={
 // 스킬북 아이콘(D-61): 같은 등급은 같은 그림. 액티브=책, 패시브=두루마리. 구분용으로 스킬 한자를 작은 표식으로 얹음. 등급은 보유 중 가장 높은 등급
 function bkG(k){const o=S.books&&S.books[k];return o?Math.max(0,Math.min(4,o.g|0)):0}
 function bIco(k,g,cls){g=g==null?bkG(k):g;return `<span class="bic${cls?' '+cls:''}" style="background-position:${g*25}% ${BK[k].t==='p'?100:0}%"><s class="bgl">${BK[k].g}</s></span>`}
-function bookSrc(k){for(let n=1;n<=MAXN;n++)if(ST[n].first.book===k)return `${SL(n)} ${ST[n].boss?BOSSES[n].nm+' 첫 처치':'첫 클리어'}로 얻어요.`;return '1-1 이후 사냥 중 3% 확률로 떨어져요.'}
+function bookSrc(k){for(let n=1;n<=MAXN;n++)if(ST[n].first.book===k)return `${SL(n)} ${ST[n].boss?BOSSES[n].nm+' 첫 처치':'첫 클리어'}로 얻어요.`;return '1-1 이후 사냥 중 0.8% 확률로 떨어져요.'}
 const BUF=[
  [{k:'cd',v:5,t:'치피 +5%'},{k:'acc',v:5,t:'명중 +5%'},{k:'red',v:5,t:'받피 -5%'}],
  [{k:'atk',v:5,t:'공격 +5%'},{k:'cdr',v:3,t:'쿨감 +3%'},{k:'def',v:5,t:'방어 +5%'}],
@@ -1236,7 +1239,7 @@ const optTxR=(o,it)=>o.k==='bk'?`${BK[o.b].nm} Lv +1`:`${SN[o.k]} +${sv(o.k,o.v)
 const engV=(o,L,f)=>40/W[o.k]*(PCT[o.k]?Qp(L):(2*Q(L)-1))*f,engTxR=(o,L)=>`${SN[o.k]} +${sv(o.k,o.v)}${rgTx(o.k,engV(o,L,EQL[o.q].lo),engV(o,L,EQL[o.q].hi))}`;
 function stats(){
  const p=PRE[S.pre],g=gearStats(S.eq),cb=cardSum();
- const s={...g,maxhp:g.hp*p.hp,atk:g.atk*p.atk,def:g.def*p.def,cr:g.cr+(p.cr||0),res:g.res+(p.res||0),reg:p.reg||0,accP:0};
+ const s={...g,maxhp:g.hp*p.hp,atk:g.atk*p.atk,def:g.def*p.def,cr:g.cr+(p.cr||0),res:g.res+(p.res||0),reg:(p.reg||0)+(S.pas.includes('saeng')&&S.books.saeng?regOf(bLv('saeng')):0),accP:0};
  s.cp=cpOf(g);
  if(S.potDefT>0&&tv('G8'))s.def*=1.04;if(S.killAtkT>0&&tv('A10'))s.atk*=1.05;
  s.atk*=1+(cb.atk||0)/100;s.def*=1+(cb.def||0)/100;s.cd+=cb.cd||0;s.accP+=cb.acc||0;s.red+=cb.red||0;s.cr+=cb.cr||0;s.as+=cb.as||0;s.cdr+=cb.cdr||0;s.res+=cb.res||0;
@@ -1352,10 +1355,10 @@ function firstReward(n){
 function gain(c,x){S.coin+=c;S.xp+=x;while(S.xp>=XPN(S.lv)){S.xp-=XPN(S.lv);S.lv++;SND.play('lvup');toast(`레벨 업! Lv${S.lv} · 특성 포인트 +1`)}}
 // ===== 드랍 (챕터1~2 드랍표: 장비 10%, 책 0.8% — 2026-12-06 하향) =====
 function bookPool(n){n=ST[n]?Math.min(50,ST[n].L):n;
- const a=n<=4?[['pasa',40],['gyeol',30],['hwa',30]]:n<=9?[['pasa',25],['gyeol',25],['hwa',20],['noe',15],['ban',15]]:n<=15?[['pasa',15],['gyeol',20],['hwa',15],['noe',15],['ban',15],['cheon',20]]:n<=20?[['pasa',10],['gyeol',15],['hwa',15],['noe',15],['ban',15],['cheon',15],['bang2',15]]:Object.keys(BK).filter(k=>BK[k].t==='a').map(k=>[k,10]);
+ const a=n<=4?[['pasa',40],['gyeol',30],['hwa',30]]:n<=9?[['pasa',25],['gyeol',25],['hwa',20],['noe',15],['ban',15],['chiyu',15]]:n<=15?[['pasa',15],['gyeol',20],['hwa',15],['noe',15],['ban',15],['cheon',20],['chiyu',15]]:n<=20?[['pasa',10],['gyeol',15],['hwa',15],['noe',15],['ban',15],['cheon',15],['bang2',15],['chiyu',15]]:Object.keys(BK).filter(k=>BK[k].t==='a').map(k=>[k,10]);
  // D-57: 확정 보상 스킬북는 해당 스테이지 첫 클리어 뒤에만 드랍 풀에 들어감
  const got=k=>{for(let i=1;i<=MAXN;i++)if(ST[i].first.book===k)return S.cleared>=i;return true};
- const act=a.filter(([k])=>got(k)),pas=(n<=20?[['hoh',S.cleared>=ON(7)?50:0],['maek',S.cleared>=ON(15)?30:0],['gogae',S.cleared>=ON(20)?20:0]]:Object.keys(BK).filter(k=>BK[k].t==='p').map(k=>[k,10])).filter(x=>x[1]&&got(x[0]));
+ const act=a.filter(([k])=>got(k)),pas=(n<=20?[['hoh',S.cleared>=ON(7)?50:0],['maek',S.cleared>=ON(15)?30:0],['gogae',S.cleared>=ON(20)?20:0],['saeng',S.cleared>=ON(17)?20:0]]:Object.keys(BK).filter(k=>BK[k].t==='p').map(k=>[k,10])).filter(x=>x[1]&&got(x[0]));
  return{act,pas};
 }
 // 2026-12-06 스킬북 드랍 하향: 클리어당 3% → 0.8%. 대신 첫날(처음 시작 후 24시간) 사냥 클리어 HBK_AT번째에 영웅 스킬북 1권 확정
@@ -1623,11 +1626,13 @@ function foeMove(e,dt){const d=dist(e.x,e.y,S.px,S.py);if(d>e.rg){if(e.ang==null
  if(WALK.length&&!inWalk(e.x,e.y)){const p=toWalk(e.x,e.y);e.x=p.x;e.y=p.y}
  return d<=e.rg+.02}
 // ===== 스킬 =====
+function healAmt(k,lv){const b=BK[k];return b.heal*(1+.05*(lv-1))*(1+tv('S2')*.0175)}// 회복의 손길(S2)은 물약·회복 스킬 모두에
+function regOf(lv){return .0025*(1+.04*(lv-1))*(1+tv('S2')*.0175)}
 function bLv(k){return S.books[k]?Math.min(20,S.books[k].lv+bkBonus(k)):1}
 function skCd(k){return BK[k].cd*(1-stats().cdr/100)}
 function cast(i){
- const k=S.act[i];if(!k||S.cds[i]>0||S.waveT>0||!S.enemies.some(e=>e.hp>0))return;if(S.silT>0){toast(`침묵 중 · ${S.silT.toFixed(1)}초 뒤 스킬 사용 가능`,1);return}if(BK[k].co&&!BK[k].aoe&&!inRange()){toast('대상에게 다가가는 중이에요',1);return}
- const b=BK[k],m=1+.05*(bLv(k)-1);S.cds[i]=skCd(k);SND.play(b.aoe==='ring'||b.noEcho?'fire':b.aoe==='bolt'?'zap':b.aoe==='all'?'bell':k==='ban'?'slash':k==='cheon'?'ice':b.co?'holy':b.sh?'shield':'holy');
+ const k=S.act[i];if(!k||S.cds[i]>0||S.waveT>0||!S.enemies.some(e=>e.hp>0))return;if(BK[k].heal&&S.hp>=stats().maxhp){toast('HP가 가득 차 있어요',1);return}if(S.silT>0){toast(`침묵 중 · ${S.silT.toFixed(1)}초 뒤 스킬 사용 가능`,1);return}if(BK[k].co&&!BK[k].aoe&&!inRange()){toast('대상에게 다가가는 중이에요',1);return}
+ const b=BK[k],m=1+.05*(bLv(k)-1);S.cds[i]=skCd(k);SND.play(b.aoe==='ring'||b.noEcho?'fire':b.aoe==='bolt'?'zap':b.aoe==='all'?'bell':k==='ban'?'slash':k==='cheon'?'ice':b.co?'holy':b.sh?'shield':b.heal?'heal':'holy');
  if(b.aoe){stopHit(.09);shake(2)}else if(b.co)shake(1);
  if(b.aoe==='ring'){vfx('ring',S.px,S.py,b.r);S.me.anA={k:'cast',t:S.gt,d:.55};HK='fire';aoe(S.px,S.py,b.r,b.co*m);HK=null}
  else if(b.aoe==='bolt'){S.me.anA={k:'cast',t:S.gt,d:.55};const hs=S.enemies.filter(e=>e.hp>0).sort((a,c)=>dist(S.px,S.py,a.x,a.y)-dist(S.px,S.py,c.x,c.y)).slice(0,b.n);hs.forEach((e,j)=>setTimeout(()=>vfx('bolt',e.x,e.y),j*40));let sh=0;HK='arc';for(const e of hs){const [d,cr]=dmgTo(e,b.co*m);hitE(e,d,cr,sh++<3)}HK=null}
@@ -1636,6 +1641,7 @@ function cast(i){
   setTimeout(()=>{if(S.over||S.mode==='b'&&S.hold)return;SND.play('bell',{v:.5,r:1.25,gap:0});vfx('bell',S.px,S.py);HK='ice';aoe(S.px,S.py,9,b.co*m/3);HK=null;ui()},800)}
  else if(b.co){const t=curTgt();if(t){vfx(k==='ban'?'slash':'talis',t.x,t.y);if(k==='cheon')sf('mice',t.x,t.y,{sc:2.2,must:1})}S.penX=b.pen||0;const bx=b.bossX&&curTgt()&&curTgt().boss?1+b.bossX:1;playerAttack(b.co*m*bx,b.g);S.penX=0}
  if(b.clean&&S.hz)S.hz=S.hz.filter(h=>dist(S.px,S.py,h.x,h.y)>=h.r);if(b.sh){vfx('dome',S.px,S.py);const s=stats();S.shield=s.maxhp*b.sh*m*(1+tv('G6')*.04+tv('S8')*.04);S.shT=4;fx('me','방벽','dg')}
+ if(b.heal){const s=stats(),h=Math.round(Math.min(s.maxhp-S.hp,s.maxhp*healAmt(k,bLv(k))));S.hp+=h;S.meter.heal=(S.meter.heal||0)+h;S.me.anA={k:'cast',t:S.gt,d:.55};fx('me','+'+fmt(h),'hl');sf('heal',S.px,S.py,{sc:1,dy:-34,must:1});PXL.burst(S.px,S.py,12,{a:-Math.PI/2,sp:1.6,v:60,g:-30,d:.8,c:['#ffffff','#fff1b8','#7fe0b4'],dy:-20,jx:24})}
  if(tv('S5'))S.act.forEach((x,j)=>{if(x&&j!==i)S.cds[j]=Math.max(0,S.cds[j]-BK[x].cd*.02)});
 }
 // ===== 메인 루프 =====
@@ -1650,11 +1656,11 @@ function step(dt){
  for(let i=0;i<4;i++)S.cds[i]=Math.max(0,S.cds[i]-dt);
  if(S.preSp>0){S.preSp-=dt;if(S.preSp<=0)spawnWave(true)}
  if(S.waveT>0){S.waveT-=dt;if(S.waveT<=0)spawnWave();return}
- if(s.reg&&S.hp>0)S.hp=Math.min(s.maxhp,S.hp+s.maxhp*s.reg*dt);
+ if(s.reg&&S.hp>0){const h0=S.hp;S.hp=Math.min(s.maxhp,S.hp+s.maxhp*s.reg*dt);m.heal=(m.heal||0)+S.hp-h0}
  S.hp=Math.min(S.hp,s.maxhp);
  autoMove(dt);const rIn=inRange();
  S.atkT-=dt;if(S.atkT<=0){if(rIn){S.atkT+=s.iv;playerAttack(1)}else S.atkT=0}
- if(S.auto&&!(S.silT>0))for(let i=0;i<4;i++){const k=S.act[i];if(!k||S.cds[i]>0)continue;const b=BK[k];if(b.aoe==='all'&&S.enemies.filter(e=>e.hp>0).length<3&&!S.enemies.some(e=>e.boss&&e.hp>0))continue;if(b.aoe==='ring'&&S.enemies.filter(e=>e.hp>0&&dist(S.px,S.py,e.x,e.y)<=b.r).length<Math.min(3,S.enemies.filter(e=>e.hp>0).length))continue;if(b.co&&!b.aoe&&!rIn)continue;cast(i);break}
+ if(S.auto&&!(S.silT>0))for(let i=0;i<4;i++){const k=S.act[i];if(!k||S.cds[i]>0)continue;const b=BK[k];if(b.aoe==='all'&&S.enemies.filter(e=>e.hp>0).length<3&&!S.enemies.some(e=>e.boss&&e.hp>0))continue;if(b.aoe==='ring'&&S.enemies.filter(e=>e.hp>0&&dist(S.px,S.py,e.x,e.y)<=b.r).length<Math.min(3,S.enemies.filter(e=>e.hp>0).length))continue;if(b.co&&!b.aoe&&!rIn)continue;if(b.heal&&s.maxhp-S.hp<s.maxhp*healAmt(k,bLv(k))*.8)continue;cast(i);break}
  if(S.hp<s.maxhp*S.potTh/100&&S.pots>0&&S.potCd<=0)usePot();
  for(const e of S.enemies){if(e.hp<=0)continue;
   if(e.boss){
@@ -1686,7 +1692,7 @@ function endBoss(win,why){
   const first=S.cleared<N;
   if(first){S.cleared=N;gain(st.fc,st.fx);firstReward(N);if(st.wall){const a=AC(N),mt=`${a}장 ${CHN[CH(N)]} 완료 기념`;sendMail(mt,`${BOSS.nm} 첫 처치`,'',100*a);sendMail(mt,`${BOSS.nm} 첫 처치`,'',5*a)}}else{gain(Math.round(st.c*bM('g')),st.x);rollDrops(N,1,false)}
   const fr=[st.first.item&&st.first.item[1],st.first.book&&BK[st.first.book].nm].filter(Boolean).join(', ');
-  html=`<div class="rib win">${BOSS.nm} 처치</div><div class="kv"><span>처치 시간</span><span>${rec.t.toFixed(1)}초</span><span>DPS</span><span>${fmt(rec.dps)}</span><span>${BOSS.sm} 회피 / 피격</span><span>${m.smDodge} / ${m.smHit}</span><span>물약 사용</span><span>${m.potUsed}개</span>
+  html=`<div class="rib win">${BOSS.nm} 처치</div><div class="kv"><span>처치 시간</span><span>${rec.t.toFixed(1)}초</span><span>DPS</span><span>${fmt(rec.dps)}</span><span>${BOSS.sm} 회피 / 피격</span><span>${m.smDodge} / ${m.smHit}</span><span>물약 사용</span><span>${m.potUsed}개</span>${m.heal>=1?`<span>스킬 회복</span><span>${fmt(m.heal)}</span>`:''}
   ${first?`<span>첫 클리어</span><span>골드 +${fmt(st.fc)} · 경험치 +${fmt(st.fx)}</span><span>획득</span><span>${fr}</span>${ST[N+1]?`<span>새로 열림</span><span>${SL(N+1)} ${ST[N+1].nm}${N===SPC?' · 귀걸이·팔찌·정령 부위':N%NORM===0?` · ${AC(N+1)}장 ${ACT[AC(N+1)].nm} (장비 Lv${ACT[AC(N+1)].L[0]+1}~${ACT[AC(N+1)].L[1]}, 상위 등급 드랍 ↑)`:''}</span>`:''}`:`<span>보상</span><span>골드 +${st.c} · 경험치 +${st.x}</span>`}</div>`;
  }else{const r=cause(rec,why,m);
   html=`<div class="rib">${why==='time'?'시간 초과':why==='quit'?'도전 포기':'전투 불능'}</div><h3>${r.t}</h3><p style="font-size:13px;margin:0 0 8px">${r.d}</p><div class="kv">${r.ev.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div>`;
@@ -1704,11 +1710,11 @@ function cause(r,why,m){
  if(why==='quit')return{t:'도전을 포기했어요',d:'준비가 되면 보스 도전 버튼으로 다시 들어올 수 있어요.',ev:[['보스 남은 HP',pct(r.bossLeft)]]};
  if(S.wallR<1)return{t:'성장 벽: 전투력이 권장보다 낮아요',d:'챕터 끝 보스는 권장 전투력에 못 미치면 주는 피해가 줄고 받는 피해가 늘어요. 방치 보상과 일일 던전 소탕으로 골드·강화 조각을 모아 칸 강화를 올리고, 더 좋은 장비로 바꾼 뒤 다시 도전해요.',ev:[['권장 전투력',fmt(wallReq(S.stage))],['내 전투력',fmt(r.cp)+' ('+pct(S.wallR)+')'],['보스 남은 HP',pct(r.bossLeft)]]};
  if(m.atk<10)return{t:'원인을 정하기 어려워요',d:'이번 전투만으로 원인을 정하기 어려워요. 장비와 패턴 대응을 확인하고 다시 도전해 보세요.',ev:[['공격 횟수',m.atk+'회']]};
- if(why!=='time'&&(m.lastSrc==='sm'||m.smTaken>=m.taken*.35))return{t:`${BOSS.sm} 대응 실패`,d:`${BOSS.sm}${BOSS.echo?'와 잔향':''}이 큰 피해를 줬어요. 붉은 예고 칸에서 이동하거나 갑옷·신발 강화, 달빛 방벽를 준비해 보세요.`,ev:[[BOSS.sm+' 피해 비중',pct(m.smTaken/Math.max(1,m.taken))],[BOSS.sm+' 피격 / 회피',m.smHit+' / '+m.smDodge]]};
+ if(why!=='time'&&(m.lastSrc==='sm'||m.smTaken>=m.taken*.35))return{t:`${BOSS.sm} 대응 실패`,d:`${BOSS.sm}${BOSS.echo?'와 잔향':''}이 큰 피해를 줬어요. 붉은 예고 칸에서 이동하거나 갑옷·신발 강화, 달빛 방벽을 준비해 보세요.`,ev:[[BOSS.sm+' 피해 비중',pct(m.smTaken/Math.max(1,m.taken))],[BOSS.sm+' 피격 / 회피',m.smHit+' / '+m.smDodge]]};
  if(why!=='time'&&S.pots>0&&m.potUsed===0)return{t:'물약이 사용되지 않았어요',d:'자동 사용 기준과 보유량을 확인해 보세요.',ev:[['남은 물약',S.pots+'개']]};
  if(1-r.acc>.15)return{t:'공격이 자주 빗나갔어요',d:'투구(명중)을 장착·강화하거나 중열 좌측(명중 +5%) 칸을 시험해 보세요.',ev:[['명중률',pct(r.acc)],['공격 횟수',m.atk+'회']]};
  if(why==='time')return{t:'공격력이 부족해요',d:'성불 강화, 공격 옵션 장비, 잔광 베기 레벨업을 시험해 보세요. 강타 뒤 취약 4초에 스킬을 맞추면 좋아요.',ev:[['보스 남은 HP',pct(r.bossLeft)],['DPS',fmt(r.dps)]]};
- return{t:'생존력이 부족해요',d:'기본 공격 누적 피해가 컸어요. 갑옷·신발 강화나 수호 특성(단단한 숨·단련된 갑주)을 시험해 보세요.',ev:[['받은 피해',fmt(m.taken)],['물약 사용',m.potUsed+'개']]};
+ return{t:'생존력이 부족해요',d:'기본 공격 누적 피해가 컸어요. 갑옷·신발 강화나 수호 특성(단단한 숨·단련된 갑주), 회복 스킬북(별빛 치유·생명의 고동)을 시험해 보세요.',ev:[['받은 피해',fmt(m.taken)],['물약 사용',m.potUsed+'개'],['스킬 회복',fmt(m.heal||0)]]};
 }
 function stageFail(){SND.play('lose');
  S.enemies.forEach(x=>x.hp=0);S.tg=[];
@@ -2095,11 +2101,11 @@ function itemPop(id,tab){// D-75 인벤토리 장비: 비교·강화·세공·�
 }
 // 인벤토리 장비의 강화 탭: 강화는 칸 단위라 지금 그 칸에 낀 장비 기준임을 먼저 알려 줌
 function slotLk(sl){const c=S.eq[sl];return `<div class="sum" style="margin:0 0 6px"><span>${SLOT[sl].nm} 칸 <b>+${S.enh[sl].n}</b></span><span>지금 착용 <b>${c?c.nm:'없음'}</b></span></div>`}
-function bkDesc(k){const b=BK[k],m=1+.05*(bLv(k)-1);if(b.t==='p'&&k!=='hoh')return b.d;return b.co?b.d.replace(/계수 [\d.]+/,'계수 '+(b.co*m).toFixed(2))+` · 쿨타임 ${b.cd}초`:b.sh?`4초 동안 최대 HP ${Math.round(b.sh*m*100)}% 보호막 · 쿨타임 ${b.cd}초`:`최대 HP +${(3+.2*(bLv(k)-1)).toFixed(1)}%`}
+function bkDesc(k){const b=BK[k],m=1+.05*(bLv(k)-1);if(k==='saeng')return `전투 중 초당 최대 HP ${(regOf(bLv(k))*100).toFixed(2)}% 회복`;if(b.heal)return `최대 HP ${(healAmt(k,bLv(k))*100).toFixed(1)}% 즉시 회복 · 쿨타임 ${b.cd}초`;if(b.t==='p'&&k!=='hoh')return b.d;return b.co?b.d.replace(/계수 [\d.]+/,'계수 '+(b.co*m).toFixed(2))+` · 쿨타임 ${b.cd}초`:b.sh?`4초 동안 최대 HP ${Math.round(b.sh*m*100)}% 보호막 · 쿨타임 ${b.cd}초`:`최대 HP +${(3+.2*(bLv(k)-1)).toFixed(1)}%`}
 function potPrice(){return Math.ceil(3*ST[N0()].c)}
 function lvCost(k){const L=S.books[k].lv;return{p:Math.ceil(5*Math.pow(1.15,L-1)),c:Math.ceil(2*ST[N0()].c*Math.pow(1.2,L-1))}}
 function canLv(k){if(!S.books[k])return false;const c=lvCost(k);return S.page>=c.p&&S.coin>=c.c&&S.books[k].lv<20}
-function skEff(k,lv){const b=BK[k],m=1+.05*(lv-1);if(b.t==='p'&&k!=='hoh')return ['효과',b.d];return b.co?['공격 계수',(b.co*m).toFixed(2)]:b.sh?['보호막',Math.round(b.sh*m*1000)/10+'%']:['최대 HP',(3+.2*(lv-1)).toFixed(1)+'%']}
+function skEff(k,lv){const b=BK[k],m=1+.05*(lv-1);if(k==='saeng')return ['초당 회복',(regOf(lv)*100).toFixed(2)+'%'];if(b.heal)return ['회복',(healAmt(k,lv)*100).toFixed(1)+'%'];if(b.t==='p'&&k!=='hoh')return ['효과',b.d];return b.co?['공격 계수',(b.co*m).toFixed(2)]:b.sh?['보호막',Math.round(b.sh*m*1000)/10+'%']:['최대 HP',(3+.2*(lv-1)).toFixed(1)+'%']}
 function bookPop(k){
  const o=S.books[k],b=BK[k];
  if(!o){showPop(`<div class="rib">${b.nm}</div><p>${b.d}</p><p class="note">${bookSrc(k)}</p><button class="pbtn alt" data-pa="close">닫기</button>`);return}
@@ -2169,6 +2175,7 @@ function testPop(){
  <button class="pbtn alt" data-pa="tfirst">첫 세션 기준 세팅 (첫 클리어 장비 6부위 · 성불·갑옷·신발 +5)</button>
  <button class="pbtn alt" data-pa="tres">골드 +50,000 · 강화 조각 +300 · 스킬 조각 +100</button>
  <button class="pbtn alt" data-pa="taoe">광역 스킬북 받기 (불꽃 고리·연쇄 번개, 빈 액티브 칸에 장착)</button>
+ <button class="pbtn alt" data-pa="theal">회복 스킬북 받기 (별빛 치유·생명의 고동, 빈 칸에 장착)</button>
  <button class="pbtn alt" data-pa="trune">룬·소켓 받기 (룬 Ⅰ×18·Ⅱ×6·Ⅲ×2, 2소켓 성불·갑옷·신발, 3소켓 성불)</button>
  <button class="pbtn alt" data-pa="tdun">일일 던전 입장권 초기화</button>
  <div class="two"><button class="pbtn alt" data-pa="tday">하루 넘기기 (출석·입장·월정액)</button><button class="pbtn alt" data-pa="tjade">다이아 +1,000</button></div>
@@ -2357,6 +2364,7 @@ $('popc').onclick=e=>{
  else if(pa==='next'){hidePop();startStage(nextN());return}
  else if(pa==='autonext'){S.autoNext=!S.autoNext;b.textContent='자동 다음 스테이지: '+(S.autoNext?'켬':'끔');return}
  else if(pa.startsWith('tb_')){S.preNext=pa.slice(3);toast(`시험 빌드 ${PRE[S.preNext].nm}: 다음 전투부터`);hidePop()}
+ else if(pa==='theal'){for(const k of ['chiyu','saeng']){if(!S.books[k])addBook(k,0,true);const sl=BK[k].t==='a'?S.act:S.pas;if(!sl.includes(k)){const i=sl.indexOf(null);if(i>=0){sl[i]=k;if(sl===S.act)S.cds[i]=0}}}renderSkills();toast('회복 스킬북 별빛 치유·생명의 고동 지급');hidePop();return}
  else if(pa==='taoe'){for(const k of ['hwa','noe']){if(!S.books[k])addBook(k,0,true);if(!S.act.includes(k)){const i=S.act.indexOf(null);if(i>=0){S.act[i]=k;S.cds[i]=0}}}renderSkills();toast('광역 스킬북 불꽃 고리·연쇄 번개 지급');hidePop();return}
  else if(pa==='t9'){clearTo9();hidePop();startStage(9);toast('1장 1-9까지 클리어 처리')}
  else if(pa==='tch'){const N=+k*SPC-1;clearTo(N);hidePop();startStage(N);toast(`${SL(N)}까지 클리어 처리 · 장비는 테스트 도구 › 골드로 강화해 보세요`)}
@@ -2609,6 +2617,7 @@ function saveGame(){if(saveOff)return;try{const o={};for(const k in S){if(SAVE_S
 function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVE_K)||'null')}catch(e){d=null}if(!d||!d.S)return null;
  const o=d.S;for(const k in o){if((k==='eq'||k==='enh')&&o[k])Object.assign(S[k],o[k]);else S[k]=o[k]}UID=Math.max(UID,d.uid||1);
  if(!d.st150){const m=k=>k?ON(Math.max(1,Math.min(50,k))):0;S.cleared=m(S.cleared);S.stage=m(S.stage)||1;d.basis=m(d.basis);if(S.idlePending&&S.idlePending.N)S.idlePending.N=m(S.idlePending.N);S.bossN=null;S.mapCh=null}// D-63: 50스테이지 시절 저장은 150스테이지 번호로 옮김
+ for(let n=1;n<=Math.min(S.cleared|0,MAXN);n++){const k=ST[n].first.book;if((k==='chiyu'||k==='saeng')&&!S.books[k])S.books[k]={lv:1,dup:[]}}// 2026-12-07 회복 스킬북 추가 전에 그 스테이지를 지난 저장
  return d}
 // 부재 구간 하나 정산: 떠날 때 최고 클리어 스테이지 기준, 0~12시간, 1분 미만 무시. 랜덤 결과는 여기서 한 번만 정해 저장
 function idleSeg(ms,basis){const N=Math.max(0,Math.min(MAXN,basis|0));if(!N||!(ms>=60000))return 0;const h=Math.min(12,ms/3600000),st=ST[N],runs=Math.round(100*h*.1);if(runs<1)return 0;
