@@ -911,13 +911,13 @@ const ANC=[null,
  {nm:'피난민의 우회로',hp:395,at:46,df:29,K:145,c:317,x:125,fc:1903,fx:1372,f:['san','san','soe'],pool:['bu','mi','no','yeong'],pre:'피난로',first:{item:['yeong','피난로 정령']}},
  {nm:'메아리 갱도',hp:405,at:47,df:30,K:148,c:343,x:131,fc:2056,fx:1441,f:['mu','jang'],pool:['bu','mi','no','yeong'],pre:'갱도',first:{book:'saeng'}},
  {nm:'침식된 보급 적치장',hp:415,at:48,df:30,K:152,c:370,x:138,fc:2220,fx:1513,f:['soe','mu','san'],pool:['gat','se','bang','ga'],pre:'보급로',first:{book:'bang2'}},
- {nm:'감시자의 전망대',hp:426,at:49,df:31,K:156,c:400,x:144,fc:2398,fx:1588,f:['chang','soe'],pool:['gat','se','bang','ga'],pre:'전망대',first:{}},
+ {nm:'감시자의 전망대',hp:426,at:49,df:31,K:156,c:400,x:144,fc:2398,fx:1588,f:['chang','soe'],pool:['gat','se','bang','ga'],pre:'전망대',first:{book:'pihyeol'}},
  {nm:'감시자의 벼랑',K:160,c:432,x:152,fc:2589,fx:1668,boss:1,pool:['bu','do','yeom','ga','yeong'],pre:'벼랑',first:{item:['ga','보급로 인장'],book:'gogae'}},
  // D-58: 챕터 3~5 (스테이지_마스터_50.csv S3_01~S5_10, 챕터3~5 콘텐츠시트)
  {nm:'숲 가장자리 야영지',hp:511,at:59,df:33,K:164,c:466,x:159,fc:2797,fx:1751,f:['deul','jol'],pool:['do','mi','se','ga'],pre:'야영지',first:{item:['do','잿빛 가죽 갑옷']}},
  {nm:'재 묻은 오솔길',hp:524,at:60,df:34,K:168,c:503,x:167,fc:3020,fx:1839,f:['deul','deul','san'],pool:['do','mi','se','ga'],pre:'오솔길',first:{}},
  {nm:'포자 낙하지',hp:537,at:62,df:34,K:172,c:544,x:176,fc:3262,fx:1931,f:['beo','jol'],pool:['bu','to','no','yeong'],pre:'포자',first:{book:'hyang'}},
- {nm:'잿비 골짜기',hp:551,at:64,df:35,K:176,c:587,x:184,fc:3523,fx:2027,f:['yak','deul'],pool:['bu','to','no','yeong'],pre:'잿비',first:{}},
+ {nm:'잿비 골짜기',hp:551,at:64,df:35,K:176,c:587,x:184,fc:3523,fx:2027,f:['yak','deul'],pool:['bu','to','no','yeong'],pre:'잿비',first:{book:'heup'}},
  {nm:'쓰러진 고목의 뿌리',hp:564,at:65,df:36,K:181,c:634,x:194,fc:3805,fx:2129,f:['mokE'],pool:['gat','do','bang','ga'],pre:'고목',first:{book:'geu'}},
  {nm:'검게 탄 수원',hp:578,at:67,df:37,K:185,c:685,x:203,fc:4109,fx:2235,f:['beo','yak','deul'],pool:['bu','mi','yeom','yeong'],pre:'수원',first:{}},
  {nm:'봉인 수목로',hp:593,at:68,df:38,K:190,c:740,x:213,fc:4438,fx:2347,f:['po','mok'],pool:['bu','mi','yeom','yeong'],pre:'수목로',first:{}},
@@ -1116,13 +1116,16 @@ const BK={
  noe:{nm:'연쇄 번개',g:'번',t:'a',co:1.1,cd:12,aoe:'bolt',r:.7,n:10,d:'멀리 있는 적까지 최대 10마리에게 번개, 공격 계수 1.1'},
  hoh:{nm:'주둔군의 호흡',g:'호',t:'p',hp:3,d:'최대 HP +3%'},
  // 2026-12-07 회복 스킬북: 즉시 회복 액티브(보호막 15%/24초와 비슷한 생존량, 쿨타임이 짧은 대신 넘치는 회복은 버려짐)·지속 회복 패시브
- chiyu:{nm:'별빛 치유',g:'치',t:'a',heal:.12,cd:20,d:'최대 HP 12% 즉시 회복'},
+ // 2026-12-08 회복·흡혈 스킬북 등급 효과(gv[등급]): 일반 기본 · 고급 수치 · 희귀 보조 효과 · 영웅 조건부 · 전설 변형 (장비_스킬북_등급_옵션_구조 §5). 높은 등급은 아래 등급 효과를 모두 포함
+ chiyu:{nm:'별빛 치유',g:'치',t:'a',heal:.12,heal2:.13,cd:20,cd2:18,d:'최대 HP 12% 즉시 회복',gv:['최대 HP 12% 즉시 회복 · 쿨타임 20초','회복 13% · 쿨타임 18초','회복 뒤 4초 동안 받는 피해 -5%','HP 30% 이하에서 쓰면 회복량 +50%','넘친 회복량은 4초 보호막으로 (최대 HP 10%까지)']},
+ pihyeol:{nm:'흡혈 일격',g:'혈',t:'a',co:1.5,cd:12,ls:.25,ls2:.3,lc:.1,lc2:.12,d:'단일 공격 계수 1.5, 준 피해의 25%만큼 HP 회복 (최대 HP 10%까지)',gv:['준 피해의 25% 회복 (최대 HP 10%까지)','준 피해의 30% 회복 (최대 HP 12%까지)','치명타면 회복량 2배','HP 50% 이하에서 쓰면 공격 계수 +30%','이 공격으로 처치하면 쿨타임 절반 돌려받음']},
  // D-57 챕터 2 스킬북 (챕터1_2_장비_스킬북_드랍표)
  cheon:{nm:'절벽 관통',g:'관',t:'a',co:1.8,cd:11,pen:20,d:'단일 공격 계수 1.8, 이 공격은 방어 관통 +20%'},
  bang2:{nm:'메아리 파동',g:'파',t:'a',co:1.2,cd:15,aoe:'all',d:'적 전체에 공격 계수 1.2, 0.8초 뒤 잔향이 한 번 더(계수 0.4)'},
  maek:{nm:'수호 맥박',g:'맥',t:'p',d:'받는 피해 감소 +2%'},
  gogae:{nm:'절벽의 결의',g:'결',t:'p',d:'보스전에서 공격력 +3%, 치명타 저항 +2%'},
- saeng:{nm:'생명의 고동',g:'생',t:'p',reg:.0025,d:'전투 중 초당 최대 HP 0.25% 회복'},
+ saeng:{nm:'생명의 고동',g:'생',t:'p',reg:.0025,d:'전투 중 초당 최대 HP 0.25% 회복',gv:['초당 최대 HP 0.25% 회복','초당 0.30% 회복','물약 회복량 +10%','HP 50% 이하에서 초당 회복 2배','적 처치 시 최대 HP 0.5% 회복']},
+ heup:{nm:'피의 갈증',g:'갈',t:'p',d:'주는 피해의 2%만큼 HP 회복 (초당 최대 HP 1%까지)',gv:['주는 피해의 2% 회복 (초당 최대 HP 1%까지)','주는 피해의 2.5% 회복','치명타 피해는 흡혈 2배','HP 30% 이하에서 흡혈 2배','넘친 흡혈은 4초 보호막으로 (최대 HP 8%까지)']},
  // D-58 챕터 3~5 스킬북 (각 챕터 콘텐츠시트 §7)
  hyang:{nm:'정화의 숨결',g:'숨',t:'a',sh:.12,cd:18,clean:1,d:'4초 동안 최대 HP 12% 보호막, 발밑 오염 지형을 바로 지움'},
  geu:{nm:'그을음 내성',g:'그',t:'p',d:'오염 지형 피해 -15%'},
@@ -1299,7 +1302,7 @@ const wD=()=>S.wallR<1?Math.pow(S.wallR,3):1,wT=()=>S.wallR<1?Math.pow(S.wallR,-
 function mit(def,K){return 1-Math.min(.75,def/(def+K))}
 function dmgTo(e,co,cr0){const s=stats();let d=s.atk*co*mit(e.df*(1-s.pen/100),e.K);d*=wD();const cr=cr0??(rnd()<Math.min(80,Math.max(0,s.cr))/100);if(cr)d*=1+s.cd/100;
  if(e.boss&&S.vulT>0)d*=1+BOSS.vulX+tv('A9')*.08;if(e.boss)d*=1+tv('A6')*.02;else if(e.hp<e.max*.3)d*=1+tv('A7')*.04;return [Math.round(d),cr]}
-function hitE(e,d,cr,showN){e.hp-=d;SND.play(cr?'crit':'hit',{v:.6});S.meter.dmg+=d;knock(e,.02);if(HK==='fire')sf('exf',e.x,e.y,{sc:1.6,sp:1.4,del:Math.random()*.12});else if(HK==='arc')sf('hsa',e.x,e.y,{sc:2.4,del:.05});else if(HK==='holy')sf('mholy',e.x,e.y,{sc:1.5,del:Math.random()*.15});else if(HK==='ice')sf('mice',e.x,e.y,{sc:1.2,del:Math.random()*.1});else if(showN||cr)sf(cr?'hsc':'hs',e.x,e.y,{sc:cr?2.6:2});const el=document.querySelector(`[data-id="${e.id}"] .bd`);hitFlash(el);foeHurt(e,cr);if(showN)fx(e.id,fmt(d),cr?'cr':'');if(e.hp<=0)kill(e)}
+function hitE(e,d,cr,showN){e.hp-=d;SND.play(cr?'crit':'hit',{v:.6});S.meter.dmg+=d;lsHit(d,cr);knock(e,.02);if(HK==='fire')sf('exf',e.x,e.y,{sc:1.6,sp:1.4,del:Math.random()*.12});else if(HK==='arc')sf('hsa',e.x,e.y,{sc:2.4,del:.05});else if(HK==='holy')sf('mholy',e.x,e.y,{sc:1.5,del:Math.random()*.15});else if(HK==='ice')sf('mice',e.x,e.y,{sc:1.2,del:Math.random()*.1});else if(showN||cr)sf(cr?'hsc':'hs',e.x,e.y,{sc:cr?2.6:2});const el=document.querySelector(`[data-id="${e.id}"] .bd`);hitFlash(el);foeHurt(e,cr);if(showN)fx(e.id,fmt(d),cr?'cr':'');if(e.hp<=0)kill(e)}
 function aoe(cx,cy,r,co,max,cls){const s=stats();if(rnd()>s.hit*1.05){}let hs=S.enemies.filter(e=>e.hp>0&&dist(cx,cy,e.x,e.y)<=r).sort((a,b)=>dist(cx,cy,a.x,a.y)-dist(cx,cy,b.x,b.y));if(max)hs=hs.slice(0,max);
  let tot=0,sh=0;for(const e of hs){if(S.over)break;const [d,cr]=dmgTo(e,co);tot+=d;knock(e,.045);hitE(e,d,cr,sh++<3)}S.meter.hit+=hs.length?1:0;return hs}
 function playerAttack(co,label){
@@ -1313,14 +1316,15 @@ function playerAttack(co,label){
  if(tgt.boss&&S.vulT>0)d*=1+BOSS.vulX+tv('A9')*.08;
  if(tgt.boss)d*=1+tv('A6')*.02;else if(tgt.hp<tgt.max*.3)d*=1+tv('A7')*.04;
  if(S.counter){d*=1.5;S.counter=false}
- d=Math.round(d);tgt.hp-=d;m.dmg+=d;hitFlash(document.querySelector(`[data-id="${tgt.id}"] .bd`));foeHurt(tgt,cr);knock(tgt,label?.04:.025);vt('hit',tgt.x,tgt.y,{sz:label?110:84,a:'slashA',r:(Math.random()*80-40)+(tgt.x<S.px?180:0),d:.24,must:1});sf(cr?'hsc':'hs',tgt.x,tgt.y,{sc:cr?3:2.2,must:1,dx:Math.random()*16-8});if(cr){stopHit(.06);shake(1)}else if(tgt.boss)stopHit(.03);SND.play(cr?'crit':'hit');if(cr)PXL.burst(tgt.x,tgt.y,10,{v:170,g:260,d:.35,c:['#ffffff','#fff0a0','#ffc040','#ff7a20']});
+ d=Math.round(d);tgt.hp-=d;m.dmg+=d;lsHit(d,cr);hitFlash(document.querySelector(`[data-id="${tgt.id}"] .bd`));foeHurt(tgt,cr);knock(tgt,label?.04:.025);vt('hit',tgt.x,tgt.y,{sz:label?110:84,a:'slashA',r:(Math.random()*80-40)+(tgt.x<S.px?180:0),d:.24,must:1});sf(cr?'hsc':'hs',tgt.x,tgt.y,{sc:cr?3:2.2,must:1,dx:Math.random()*16-8});if(cr){stopHit(.06);shake(1)}else if(tgt.boss)stopHit(.03);SND.play(cr?'crit':'hit');if(cr)PXL.burst(tgt.x,tgt.y,10,{v:170,g:260,d:.35,c:['#ffffff','#fff0a0','#ffc040','#ff7a20']});
  if(!label){vfx('sweep',tgt.x,tgt.y);for(const o of S.enemies){if(o!==tgt&&o.hp>0&&!o.boss&&dist(tgt.x,tgt.y,o.x,o.y)<SPLASH){const [d2]=dmgTo(o,co*.7,false);hitE(o,d2,false,false)}}}fx(tgt.id,(label?label+' ':'')+fmt(d),cr?'cr':'');
  if(tgt.hp<=0)kill(tgt);
+ return [d,cr,tgt];
 }
 function kill(e){
  e.hp=0;e.dead=S.gt;killFx(e);const el=document.querySelector(`[data-id="${e.id}"]`);if(el)setTimeout(()=>el.classList.add('dead'),450);
  if(e.boss)return endBoss(true);
- S.kills++;msAdd('kill');S.tg=S.tg.filter(t=>t.src!==e.id);if(tv('A10'))S.killAtkT=4;
+ S.kills++;msAdd('kill');S.tg=S.tg.filter(t=>t.src!==e.id);if(S.pas.includes('saeng')&&bkG('saeng')>=4&&S.hp>0)healMe(stats().maxhp*.005);if(tv('A10'))S.killAtkT=4;
  {const al=S.enemies.filter(x=>x.hp>0).length;if(S.mode==='n'&&S.wv<WAVES&&!S.preSp&&al>0&&al<=Math.ceil(S.enemies.length*.3))S.preSp=.4}// D-51: 남은 적 30% 이하면 다음 웨이브가 겹쳐 들어옴
  if(S.enemies.every(x=>x.hp<=0)){
   if(S.wv>=WAVES){if(S.clrW===S.wave)return;S.clrW=S.wave}// D-56: 같은 틱에 두 마리가 동시에 죽으면 클리어 보상이 두 번 들어가던 문제
@@ -1355,7 +1359,7 @@ function firstReward(n){
 function gain(c,x){S.coin+=c;S.xp+=x;while(S.xp>=XPN(S.lv)){S.xp-=XPN(S.lv);S.lv++;SND.play('lvup');toast(`레벨 업! Lv${S.lv} · 특성 포인트 +1`)}}
 // ===== 드랍 (챕터1~2 드랍표: 장비 10%, 책 0.8% — 2026-12-06 하향) =====
 function bookPool(n){n=ST[n]?Math.min(50,ST[n].L):n;
- const a=n<=4?[['pasa',40],['gyeol',30],['hwa',30]]:n<=9?[['pasa',25],['gyeol',25],['hwa',20],['noe',15],['ban',15],['chiyu',15]]:n<=15?[['pasa',15],['gyeol',20],['hwa',15],['noe',15],['ban',15],['cheon',20],['chiyu',15]]:n<=20?[['pasa',10],['gyeol',15],['hwa',15],['noe',15],['ban',15],['cheon',15],['bang2',15],['chiyu',15]]:Object.keys(BK).filter(k=>BK[k].t==='a').map(k=>[k,10]);
+ const a=n<=4?[['pasa',40],['gyeol',30],['hwa',30]]:n<=9?[['pasa',25],['gyeol',25],['hwa',20],['noe',15],['ban',15],['chiyu',15]]:n<=15?[['pasa',15],['gyeol',20],['hwa',15],['noe',15],['ban',15],['cheon',20],['chiyu',15],['pihyeol',15]]:n<=20?[['pasa',10],['gyeol',15],['hwa',15],['noe',15],['ban',15],['cheon',15],['bang2',15],['chiyu',15],['pihyeol',15]]:Object.keys(BK).filter(k=>BK[k].t==='a').map(k=>[k,10]);
  // D-57: 확정 보상 스킬북는 해당 스테이지 첫 클리어 뒤에만 드랍 풀에 들어감
  const got=k=>{for(let i=1;i<=MAXN;i++)if(ST[i].first.book===k)return S.cleared>=i;return true};
  const act=a.filter(([k])=>got(k)),pas=(n<=20?[['hoh',S.cleared>=ON(7)?50:0],['maek',S.cleared>=ON(15)?30:0],['gogae',S.cleared>=ON(20)?20:0],['saeng',S.cleared>=ON(17)?20:0]]:Object.keys(BK).filter(k=>BK[k].t==='p').map(k=>[k,10])).filter(x=>x[1]&&got(x[0]));
@@ -1580,6 +1584,7 @@ function enemyHit(e,co,kind){
  if(e.boss&&S.t>BOSS.limit)d*=1+Math.min(.6,.15*(Math.floor((S.t-BOSS.limit)/10)+1));
  if(kind==='sm'||kind==='ec')d*=1-tv('G5')*.02-tv('G9')*.08;
  if(S.mvRedT>0)d*=1-tv('G7')*.03;
+ if(S.healRedT>0)d*=.95;// 별빛 치유(희귀↑)
  d=Math.round(d);hitFlash($('me'));if(kind==='sm'){stopHit(.12);sf('exg',S.px,S.py,{sc:3.4,dy:-20,must:1})}else if(e.boss)shake(1);
  if(S.shield>0){const a=Math.min(S.shield,d);S.shield-=a;d-=a;if(a){fx('me','막음 '+fmt(a),'dg');SND.play('block')}}
  S.hp-=d;m.taken+=d;m.lastSrc=kind;if(kind==='sm'){m.smTaken+=d;m.smHit++}
@@ -1626,22 +1631,29 @@ function foeMove(e,dt){const d=dist(e.x,e.y,S.px,S.py);if(d>e.rg){if(e.ang==null
  if(WALK.length&&!inWalk(e.x,e.y)){const p=toWalk(e.x,e.y);e.x=p.x;e.y=p.y}
  return d<=e.rg+.02}
 // ===== 스킬 =====
-function healAmt(k,lv){const b=BK[k];return b.heal*(1+.05*(lv-1))*(1+tv('S2')*.0175)}// 회복의 손길(S2)은 물약·회복 스킬 모두에
-function regOf(lv){return .0025*(1+.04*(lv-1))*(1+tv('S2')*.0175)}
+function healAmt(k,lv){const b=BK[k];return (bkG(k)>=1?b.heal2:b.heal)*(1+.05*(lv-1))*(1+tv('S2')*.0175)}// 회복의 손길(S2)은 물약·회복 스킬 모두에
+function regOf(lv){return (bkG('saeng')>=1?.003:.0025)*(1+.04*(lv-1))*(1+tv('S2')*.0175)}
+function lsRate(lv){return (bkG('heup')>=1?.025:.02)*(1+.04*(lv-1))*(1+tv('S2')*.0175)}
+function bCd(k){const b=BK[k];return bkG(k)>=1&&b.cd2?b.cd2:b.cd}
+// 회복 공용: HP 상한까지 채우고, shCap이 있으면 넘친 만큼 4초 보호막(최대 HP shCap까지)
+function healMe(h,shCap){const s=stats(),add=Math.max(0,Math.min(h,s.maxhp-S.hp));S.hp+=add;S.meter.heal=(S.meter.heal||0)+add;const ov=h-add;if(shCap&&ov>0){S.shield=Math.min(s.maxhp*shCap,S.shield+ov);S.shT=Math.max(S.shT,4)}return add}
+// 피의 갈증: 준 피해의 일부 회복, 초당 최대 HP 1% 예산(S.lsB)을 넘지 않음
+function lsHit(d,cr){if(!S.pas.includes('heup')||!S.books.heup||d<=0||S.hp<=0)return;const g=bkG('heup'),s=stats();let h=d*lsRate(bLv('heup'));if(g>=2&&cr)h*=2;if(g>=3&&S.hp<s.maxhp*.3)h*=2;h=Math.min(h,S.lsB||0);if(h<=0)return;S.lsB-=h;S.lsAcc=(S.lsAcc||0)+healMe(h,g>=4?.08:0)}
 function bLv(k){return S.books[k]?Math.min(20,S.books[k].lv+bkBonus(k)):1}
-function skCd(k){return BK[k].cd*(1-stats().cdr/100)}
+function skCd(k){return bCd(k)*(1-stats().cdr/100)}
 function cast(i){
- const k=S.act[i];if(!k||S.cds[i]>0||S.waveT>0||!S.enemies.some(e=>e.hp>0))return;if(BK[k].heal&&S.hp>=stats().maxhp){toast('HP가 가득 차 있어요',1);return}if(S.silT>0){toast(`침묵 중 · ${S.silT.toFixed(1)}초 뒤 스킬 사용 가능`,1);return}if(BK[k].co&&!BK[k].aoe&&!inRange()){toast('대상에게 다가가는 중이에요',1);return}
- const b=BK[k],m=1+.05*(bLv(k)-1);S.cds[i]=skCd(k);SND.play(b.aoe==='ring'||b.noEcho?'fire':b.aoe==='bolt'?'zap':b.aoe==='all'?'bell':k==='ban'?'slash':k==='cheon'?'ice':b.co?'holy':b.sh?'shield':b.heal?'heal':'holy');
+ const k=S.act[i];if(!k||S.cds[i]>0||S.waveT>0||!S.enemies.some(e=>e.hp>0))return;if(BK[k].heal&&bkG(k)<4&&S.hp>=stats().maxhp){toast('HP가 가득 차 있어요',1);return}if(S.silT>0){toast(`침묵 중 · ${S.silT.toFixed(1)}초 뒤 스킬 사용 가능`,1);return}if(BK[k].co&&!BK[k].aoe&&!inRange()){toast('대상에게 다가가는 중이에요',1);return}
+ const b=BK[k],m=1+.05*(bLv(k)-1);S.cds[i]=skCd(k);SND.play(b.aoe==='ring'||b.noEcho?'fire':b.aoe==='bolt'?'zap':b.aoe==='all'?'bell':k==='ban'||k==='pihyeol'?'slash':k==='cheon'?'ice':b.co?'holy':b.sh?'shield':b.heal?'heal':'holy');
  if(b.aoe){stopHit(.09);shake(2)}else if(b.co)shake(1);
  if(b.aoe==='ring'){vfx('ring',S.px,S.py,b.r);S.me.anA={k:'cast',t:S.gt,d:.55};HK='fire';aoe(S.px,S.py,b.r,b.co*m);HK=null}
  else if(b.aoe==='bolt'){S.me.anA={k:'cast',t:S.gt,d:.55};const hs=S.enemies.filter(e=>e.hp>0).sort((a,c)=>dist(S.px,S.py,a.x,a.y)-dist(S.px,S.py,c.x,c.y)).slice(0,b.n);hs.forEach((e,j)=>setTimeout(()=>vfx('bolt',e.x,e.y),j*40));let sh=0;HK='arc';for(const e of hs){const [d,cr]=dmgTo(e,b.co*m);hitE(e,d,cr,sh++<3)}HK=null}
  else if(b.aoe==='all'&&b.noEcho){S.me.anA={k:'cast',t:S.gt,d:.55};vfx('ring',S.px,S.py,.45);HK='fire';aoe(S.px,S.py,9,b.co*m);HK=null}
  else if(b.aoe==='all'){S.me.anA={k:'cast',t:S.gt,d:.55};vfx('bell',S.px,S.py);HK='holy';aoe(S.px,S.py,9,b.co*m);HK=null;
   setTimeout(()=>{if(S.over||S.mode==='b'&&S.hold)return;SND.play('bell',{v:.5,r:1.25,gap:0});vfx('bell',S.px,S.py);HK='ice';aoe(S.px,S.py,9,b.co*m/3);HK=null;ui()},800)}
- else if(b.co){const t=curTgt();if(t){vfx(k==='ban'?'slash':'talis',t.x,t.y);if(k==='cheon')sf('mice',t.x,t.y,{sc:2.2,must:1})}S.penX=b.pen||0;const bx=b.bossX&&curTgt()&&curTgt().boss?1+b.bossX:1;playerAttack(b.co*m*bx,b.g);S.penX=0}
+ else if(b.co){const t=curTgt();if(t){vfx(k==='ban'||k==='pihyeol'?'slash':'talis',t.x,t.y);if(k==='cheon')sf('mice',t.x,t.y,{sc:2.2,must:1})}S.penX=b.pen||0;const bx=b.bossX&&curTgt()&&curTgt().boss?1+b.bossX:1,s0=stats(),g=bkG(k),lx=b.ls&&g>=3&&S.hp<s0.maxhp*.5?1.3:1;const rr=playerAttack(b.co*m*bx*lx,b.g);S.penX=0;
+  if(b.ls&&rr){const [dd,cr,tt]=rr;let h=dd*(g>=1?b.ls2:b.ls);if(g>=2&&cr)h*=2;h=Math.min(h,s0.maxhp*(g>=1?b.lc2:b.lc));const a=healMe(h);if(a>=1){fx('me','흡혈 +'+fmt(a),'hl');sf('heal',S.px,S.py,{sc:.7,dy:-34,must:1})}if(g>=4&&tt.hp<=0)S.cds[i]*=.5}}
  if(b.clean&&S.hz)S.hz=S.hz.filter(h=>dist(S.px,S.py,h.x,h.y)>=h.r);if(b.sh){vfx('dome',S.px,S.py);const s=stats();S.shield=s.maxhp*b.sh*m*(1+tv('G6')*.04+tv('S8')*.04);S.shT=4;fx('me','방벽','dg')}
- if(b.heal){const s=stats(),h=Math.round(Math.min(s.maxhp-S.hp,s.maxhp*healAmt(k,bLv(k))));S.hp+=h;S.meter.heal=(S.meter.heal||0)+h;S.me.anA={k:'cast',t:S.gt,d:.55};fx('me','+'+fmt(h),'hl');sf('heal',S.px,S.py,{sc:1,dy:-34,must:1});PXL.burst(S.px,S.py,12,{a:-Math.PI/2,sp:1.6,v:60,g:-30,d:.8,c:['#ffffff','#fff1b8','#7fe0b4'],dy:-20,jx:24})}
+ if(b.heal){const s=stats(),g=bkG(k),h=Math.round(healMe(s.maxhp*healAmt(k,bLv(k))*(g>=3&&S.hp<s.maxhp*.3?1.5:1),g>=4?.1:0));if(g>=2)S.healRedT=4;S.me.anA={k:'cast',t:S.gt,d:.55};fx('me','+'+fmt(h),'hl');sf('heal',S.px,S.py,{sc:1,dy:-34,must:1});PXL.burst(S.px,S.py,12,{a:-Math.PI/2,sp:1.6,v:60,g:-30,d:.8,c:['#ffffff','#fff1b8','#7fe0b4'],dy:-20,jx:24})}
  if(tv('S5'))S.act.forEach((x,j)=>{if(x&&j!==i)S.cds[j]=Math.max(0,S.cds[j]-BK[x].cd*.02)});
 }
 // ===== 메인 루프 =====
@@ -1651,12 +1663,12 @@ function step(dt){
  if(S.mode==='b'&&S.hold)return;
  if(S.mode==='b'&&!S.offer&&S.cardN<CARD_AT.length&&S.enemies[0]&&S.enemies[0].hp<=S.enemies[0].max*CARD_AT[S.cardN]){S.cardN++;offerCards(false)}
  const s=stats(),m=S.meter;S.t+=dt;m.t+=dt;if(S.mode!=='b')S.wallR=wallOf(S.stage,s.cp);
- S.mvRedT=Math.max(0,S.mvRedT-dt);S.potDefT=Math.max(0,S.potDefT-dt);S.killAtkT=Math.max(0,S.killAtkT-dt);S.potCd=Math.max(0,S.potCd-dt);S.vulT=Math.max(0,S.vulT-dt);
+ S.mvRedT=Math.max(0,S.mvRedT-dt);S.healRedT=Math.max(0,(S.healRedT||0)-dt);S.lsB=Math.min(s.maxhp*.01,(S.lsB||0)+s.maxhp*.01*dt);S.lsFxT=(S.lsFxT||0)-dt;if(S.lsAcc>=1&&S.lsFxT<=0){fx('me','흡혈 +'+fmt(S.lsAcc),'hl');S.lsAcc=0;S.lsFxT=1.2}S.potDefT=Math.max(0,S.potDefT-dt);S.killAtkT=Math.max(0,S.killAtkT-dt);S.potCd=Math.max(0,S.potCd-dt);S.vulT=Math.max(0,S.vulT-dt);
  if(S.shT>0){S.shT-=dt;if(S.shT<=0)S.shield=0}
  for(let i=0;i<4;i++)S.cds[i]=Math.max(0,S.cds[i]-dt);
  if(S.preSp>0){S.preSp-=dt;if(S.preSp<=0)spawnWave(true)}
  if(S.waveT>0){S.waveT-=dt;if(S.waveT<=0)spawnWave();return}
- if(s.reg&&S.hp>0){const h0=S.hp;S.hp=Math.min(s.maxhp,S.hp+s.maxhp*s.reg*dt);m.heal=(m.heal||0)+S.hp-h0}
+ if(s.reg&&S.hp>0){const h0=S.hp,rg=s.reg+(S.pas.includes('saeng')&&bkG('saeng')>=3&&S.hp<s.maxhp*.5?regOf(bLv('saeng')):0);S.hp=Math.min(s.maxhp,S.hp+s.maxhp*rg*dt);m.heal=(m.heal||0)+S.hp-h0}
  S.hp=Math.min(S.hp,s.maxhp);
  autoMove(dt);const rIn=inRange();
  S.atkT-=dt;if(S.atkT<=0){if(rIn){S.atkT+=s.iv;playerAttack(1)}else S.atkT=0}
@@ -1681,7 +1693,7 @@ function step(dt){
  if(S.tg.some(t=>t.done))S.tg=S.tg.filter(t=>!t.done);
  if(S.mode==='b'&&!S.over){const b=S.enemies[0];if(S.t>=BOSS.limit&&b.hp>b.max*.1)endBoss(false,'time')}
 }
-function usePot(){if(S.pots<=0||S.potCd>0)return;const s=stats(),h=Math.round(s.maxhp*.3*(1+tv('G4')*.025+tv('S2')*.0175+(S.hp<s.maxhp*.3?tv('S11')*.08:0)));S.potDefT=4;S.hp=Math.min(s.maxhp,S.hp+h);S.pots--;S.potCd=30;S.meter.potUsed++;fx('me','+'+fmt(h),'hl');SND.play('heal');sf('heal',S.px,S.py,{sc:.8,dy:-34,must:1});PXL.burst(S.px,S.py,8,{a:-Math.PI/2,sp:1.4,v:50,g:-30,d:.7,c:['#ffffff','#b8ffcf','#5ad08a'],dy:-20,jx:20})}
+function usePot(){if(S.pots<=0||S.potCd>0)return;const s=stats(),h=Math.round(s.maxhp*.3*(1+tv('G4')*.025+tv('S2')*.0175+(S.hp<s.maxhp*.3?tv('S11')*.08:0)+(S.pas.includes('saeng')&&bkG('saeng')>=2?.1:0)));S.potDefT=4;S.hp=Math.min(s.maxhp,S.hp+h);S.pots--;S.potCd=30;S.meter.potUsed++;fx('me','+'+fmt(h),'hl');SND.play('heal');sf('heal',S.px,S.py,{sc:.8,dy:-34,must:1});PXL.burst(S.px,S.py,8,{a:-Math.PI/2,sp:1.4,v:50,g:-30,d:.7,c:['#ffffff','#b8ffcf','#5ad08a'],dy:-20,jx:20})}
 // ===== 보스 종료·실패 원인 =====
 function endBoss(win,why){
  if(S.over)return;S.over=true;SND.bgm(null);SND.play(win?'win':'lose');$('tbar').classList.remove('hurry');S.tg=[];S.offer=null;S.hold=false;renderCards();if(S.raidLv)return raidEnd(win,why);
@@ -1714,7 +1726,7 @@ function cause(r,why,m){
  if(why!=='time'&&S.pots>0&&m.potUsed===0)return{t:'물약이 사용되지 않았어요',d:'자동 사용 기준과 보유량을 확인해 보세요.',ev:[['남은 물약',S.pots+'개']]};
  if(1-r.acc>.15)return{t:'공격이 자주 빗나갔어요',d:'투구(명중)을 장착·강화하거나 중열 좌측(명중 +5%) 칸을 시험해 보세요.',ev:[['명중률',pct(r.acc)],['공격 횟수',m.atk+'회']]};
  if(why==='time')return{t:'공격력이 부족해요',d:'성불 강화, 공격 옵션 장비, 잔광 베기 레벨업을 시험해 보세요. 강타 뒤 취약 4초에 스킬을 맞추면 좋아요.',ev:[['보스 남은 HP',pct(r.bossLeft)],['DPS',fmt(r.dps)]]};
- return{t:'생존력이 부족해요',d:'기본 공격 누적 피해가 컸어요. 갑옷·신발 강화나 수호 특성(단단한 숨·단련된 갑주), 회복 스킬북(별빛 치유·생명의 고동)을 시험해 보세요.',ev:[['받은 피해',fmt(m.taken)],['물약 사용',m.potUsed+'개'],['스킬 회복',fmt(m.heal||0)]]};
+ return{t:'생존력이 부족해요',d:'기본 공격 누적 피해가 컸어요. 갑옷·신발 강화나 수호 특성(단단한 숨·단련된 갑주), 회복·흡혈 스킬북(별빛 치유·흡혈 일격 등)을 시험해 보세요.',ev:[['받은 피해',fmt(m.taken)],['물약 사용',m.potUsed+'개'],['스킬 회복',fmt(m.heal||0)]]};
 }
 function stageFail(){SND.play('lose');
  S.enemies.forEach(x=>x.hp=0);S.tg=[];
@@ -2101,16 +2113,18 @@ function itemPop(id,tab){// D-75 인벤토리 장비: 비교·강화·세공·�
 }
 // 인벤토리 장비의 강화 탭: 강화는 칸 단위라 지금 그 칸에 낀 장비 기준임을 먼저 알려 줌
 function slotLk(sl){const c=S.eq[sl];return `<div class="sum" style="margin:0 0 6px"><span>${SLOT[sl].nm} 칸 <b>+${S.enh[sl].n}</b></span><span>지금 착용 <b>${c?c.nm:'없음'}</b></span></div>`}
-function bkDesc(k){const b=BK[k],m=1+.05*(bLv(k)-1);if(k==='saeng')return `전투 중 초당 최대 HP ${(regOf(bLv(k))*100).toFixed(2)}% 회복`;if(b.heal)return `최대 HP ${(healAmt(k,bLv(k))*100).toFixed(1)}% 즉시 회복 · 쿨타임 ${b.cd}초`;if(b.t==='p'&&k!=='hoh')return b.d;return b.co?b.d.replace(/계수 [\d.]+/,'계수 '+(b.co*m).toFixed(2))+` · 쿨타임 ${b.cd}초`:b.sh?`4초 동안 최대 HP ${Math.round(b.sh*m*100)}% 보호막 · 쿨타임 ${b.cd}초`:`최대 HP +${(3+.2*(bLv(k)-1)).toFixed(1)}%`}
+function bkDesc(k){const b=BK[k],m=1+.05*(bLv(k)-1),g=bkG(k);if(k==='heup')return `주는 피해의 ${(lsRate(bLv(k))*100).toFixed(2)}%만큼 HP 회복 (초당 최대 HP 1%까지)`;if(b.ls)return `단일 공격 계수 ${(b.co*m).toFixed(2)}, 준 피해의 ${Math.round((g>=1?b.ls2:b.ls)*100)}%만큼 HP 회복 (최대 HP ${Math.round((g>=1?b.lc2:b.lc)*100)}%까지) · 쿨타임 ${bCd(k)}초`;if(k==='saeng')return `전투 중 초당 최대 HP ${(regOf(bLv(k))*100).toFixed(2)}% 회복`;if(b.heal)return `최대 HP ${(healAmt(k,bLv(k))*100).toFixed(1)}% 즉시 회복 · 쿨타임 ${bCd(k)}초`;if(b.t==='p'&&k!=='hoh')return b.d;return b.co?b.d.replace(/계수 [\d.]+/,'계수 '+(b.co*m).toFixed(2))+` · 쿨타임 ${bCd(k)}초`:b.sh?`4초 동안 최대 HP ${Math.round(b.sh*m*100)}% 보호막 · 쿨타임 ${b.cd}초`:`최대 HP +${(3+.2*(bLv(k)-1)).toFixed(1)}%`}
 function potPrice(){return Math.ceil(3*ST[N0()].c)}
 function lvCost(k){const L=S.books[k].lv;return{p:Math.ceil(5*Math.pow(1.15,L-1)),c:Math.ceil(2*ST[N0()].c*Math.pow(1.2,L-1))}}
 function canLv(k){if(!S.books[k])return false;const c=lvCost(k);return S.page>=c.p&&S.coin>=c.c&&S.books[k].lv<20}
-function skEff(k,lv){const b=BK[k],m=1+.05*(lv-1);if(k==='saeng')return ['초당 회복',(regOf(lv)*100).toFixed(2)+'%'];if(b.heal)return ['회복',(healAmt(k,lv)*100).toFixed(1)+'%'];if(b.t==='p'&&k!=='hoh')return ['효과',b.d];return b.co?['공격 계수',(b.co*m).toFixed(2)]:b.sh?['보호막',Math.round(b.sh*m*1000)/10+'%']:['최대 HP',(3+.2*(lv-1)).toFixed(1)+'%']}
+function skEff(k,lv){const b=BK[k],m=1+.05*(lv-1);if(k==='heup')return ['흡혈',(lsRate(lv)*100).toFixed(2)+'%'];if(k==='saeng')return ['초당 회복',(regOf(lv)*100).toFixed(2)+'%'];if(b.heal)return ['회복',(healAmt(k,lv)*100).toFixed(1)+'%'];if(b.t==='p'&&k!=='hoh')return ['효과',b.d];return b.co?['공격 계수',(b.co*m).toFixed(2)]:b.sh?['보호막',Math.round(b.sh*m*1000)/10+'%']:['최대 HP',(3+.2*(lv-1)).toFixed(1)+'%']}
+// 등급 효과 목록: 지금 등급까지 켜짐, 위 등급은 흐리게(얻으면 켜질 효과)
+function gvBox(k,g){const b=BK[k];if(!b.gv)return '';return `<div class="gvl"><b>등급 효과 <small>높은 등급은 아래 효과를 모두 포함</small></b>${b.gv.map((t,i)=>`<span class="${i<=g?'on':''}${i===g?' gnow':''}" style="--gc:${GR[i].c}"><i>${GR[i].nm}</i>${t}</span>`).join('')}</div>`}
 function bookPop(k){
  const o=S.books[k],b=BK[k];
- if(!o){showPop(`<div class="rib">${b.nm}</div><p>${b.d}</p><p class="note">${bookSrc(k)}</p><button class="pbtn alt" data-pa="close">닫기</button>`);return}
+ if(!o){showPop(`<div class="rib">${b.nm}</div><p>${b.d}</p>${gvBox(k,-1)}<p class="note">${bookSrc(k)}</p><button class="pbtn alt" data-pa="close">닫기</button>`);return}
  const slots=b.t==='a'?S.act:S.pas,at=slots.indexOf(k),c=lvCost(k),lock=S.mode==='b'&&!S.over;
- showPop(`<div class="rib">${b.nm} · Lv${o.lv}</div><p style="font-size:13px">${bkDesc(k)}</p><p class="note">${b.t==='a'?'액티브':'패시브'} · 등급 효과 변형은 다음 단계예요. 레벨당 효과 +5%는 임시값이에요.</p>
+ showPop(`<div class="rib">${b.nm} · Lv${o.lv}</div><p style="font-size:13px">${bkDesc(k)}</p>${gvBox(k,bkG(k))}<p class="note">${b.t==='a'?'액티브':'패시브'} · ${b.gv?'더 높은 등급 책을 얻으면 등급 효과가 켜져요. ':'등급 효과 변형은 다음 단계예요. '}레벨당 효과 +5%는 임시값이에요.</p>
  <div class="slots" style="grid-template-columns:repeat(${slots.length},1fr);margin:8px 0">${slots.map((x,i)=>`<button class="slot ${x?'eq':''}" data-pa="put" data-k="${k}" data-i="${i}" ${lock?'disabled':''} style="${x?'border-color:'+GR[bkG(x)].c+'!important':''}">${x?bIco(x,null,'in')+'<br>'+BK[x].nm:(b.t==='a'?'액티브 ':'패시브 ')+(i+1)}</button>`).join('')}</div>
  ${(()=>{const [l,a]=skEff(k,o.lv),[,n]=skEff(k,o.lv+1);return dBox(`Lv${o.lv+1} 레벨업하면`,[['레벨','Lv'+o.lv,'Lv'+(o.lv+1),'','big'],[l,a,n,'']])})()}<div class="cost"><span>스킬 조각</span><span class="${S.page<c.p?'lack':''}">${c.p} <small style="font-weight:400;color:#a59f8b">/ 보유 ${S.page}</small></span><span>골드</span><span class="${S.coin<c.c?'lack':''}">${fmt(c.c)} <small style="font-weight:400;color:#a59f8b">/ 보유 ${fmt(S.coin)}</small></span></div>
  <div class="acts2"><span>${at>=0?`<button class="pbtn s alt" data-pa="unput" data-k="${k}" ${lock?'disabled':''}>해제</button>`:`<button class="pbtn s alt" data-pa="bput" data-k="${k}" ${lock?'disabled':''}>장착</button>`}</span><span><button class="pbtn s" data-pa="lvup" data-k="${k}" ${canLv(k)?'':'disabled'}>${canLv(k)?'레벨업':S.page<c.p?`조각 ${c.p-S.page} 부족`:`골드 ${fmt(c.c-S.coin)} 부족`}</button></span></div>${lock?'<p class="note">보스전 중에는 편성을 바꿀 수 없어요. 강화는 가능해요.</p>':''}`);
@@ -2175,7 +2189,7 @@ function testPop(){
  <button class="pbtn alt" data-pa="tfirst">첫 세션 기준 세팅 (첫 클리어 장비 6부위 · 성불·갑옷·신발 +5)</button>
  <button class="pbtn alt" data-pa="tres">골드 +50,000 · 강화 조각 +300 · 스킬 조각 +100</button>
  <button class="pbtn alt" data-pa="taoe">광역 스킬북 받기 (불꽃 고리·연쇄 번개, 빈 액티브 칸에 장착)</button>
- <button class="pbtn alt" data-pa="theal">회복 스킬북 받기 (별빛 치유·생명의 고동, 빈 칸에 장착)</button>
+ <div class="two"><button class="pbtn alt" data-pa="theal">회복·흡혈 스킬북 받기</button><button class="pbtn alt" data-pa="thealg">회복·흡혈 등급 +1</button></div>
  <button class="pbtn alt" data-pa="trune">룬·소켓 받기 (룬 Ⅰ×18·Ⅱ×6·Ⅲ×2, 2소켓 성불·갑옷·신발, 3소켓 성불)</button>
  <button class="pbtn alt" data-pa="tdun">일일 던전 입장권 초기화</button>
  <div class="two"><button class="pbtn alt" data-pa="tday">하루 넘기기 (출석·입장·월정액)</button><button class="pbtn alt" data-pa="tjade">다이아 +1,000</button></div>
@@ -2364,7 +2378,8 @@ $('popc').onclick=e=>{
  else if(pa==='next'){hidePop();startStage(nextN());return}
  else if(pa==='autonext'){S.autoNext=!S.autoNext;b.textContent='자동 다음 스테이지: '+(S.autoNext?'켬':'끔');return}
  else if(pa.startsWith('tb_')){S.preNext=pa.slice(3);toast(`시험 빌드 ${PRE[S.preNext].nm}: 다음 전투부터`);hidePop()}
- else if(pa==='theal'){for(const k of ['chiyu','saeng']){if(!S.books[k])addBook(k,0,true);const sl=BK[k].t==='a'?S.act:S.pas;if(!sl.includes(k)){const i=sl.indexOf(null);if(i>=0){sl[i]=k;if(sl===S.act)S.cds[i]=0}}}renderSkills();toast('회복 스킬북 별빛 치유·생명의 고동 지급');hidePop();return}
+ else if(pa==='thealg'){const ks=['chiyu','saeng','pihyeol','heup'].filter(k=>S.books[k]);ks.forEach(k=>S.books[k].g=((S.books[k].g|0)+1)%5);renderSkills();toast(ks.length?`회복·흡혈 스킬북 ${GR[bkG(ks[0])].nm} 등급`:'먼저 회복·흡혈 스킬북을 받아 주세요');hidePop();return}
+ else if(pa==='theal'){for(const k of ['chiyu','saeng','pihyeol']){if(!S.books[k])addBook(k,0,true);const sl=BK[k].t==='a'?S.act:S.pas;if(!sl.includes(k)){const i=sl.indexOf(null);if(i>=0){sl[i]=k;if(sl===S.act)S.cds[i]=0}}}renderSkills();if(!S.books.heup)addBook('heup',0,true);toast('회복·흡혈 스킬북 지급 · 피의 갈증은 패시브 칸에서 바꿔 끼워요');hidePop();return}
  else if(pa==='taoe'){for(const k of ['hwa','noe']){if(!S.books[k])addBook(k,0,true);if(!S.act.includes(k)){const i=S.act.indexOf(null);if(i>=0){S.act[i]=k;S.cds[i]=0}}}renderSkills();toast('광역 스킬북 불꽃 고리·연쇄 번개 지급');hidePop();return}
  else if(pa==='t9'){clearTo9();hidePop();startStage(9);toast('1장 1-9까지 클리어 처리')}
  else if(pa==='tch'){const N=+k*SPC-1;clearTo(N);hidePop();startStage(N);toast(`${SL(N)}까지 클리어 처리 · 장비는 테스트 도구 › 골드로 강화해 보세요`)}
@@ -2617,7 +2632,7 @@ function saveGame(){if(saveOff)return;try{const o={};for(const k in S){if(SAVE_S
 function loadGame(){let d=null;try{d=JSON.parse(localStorage.getItem(SAVE_K)||'null')}catch(e){d=null}if(!d||!d.S)return null;
  const o=d.S;for(const k in o){if((k==='eq'||k==='enh')&&o[k])Object.assign(S[k],o[k]);else S[k]=o[k]}UID=Math.max(UID,d.uid||1);
  if(!d.st150){const m=k=>k?ON(Math.max(1,Math.min(50,k))):0;S.cleared=m(S.cleared);S.stage=m(S.stage)||1;d.basis=m(d.basis);if(S.idlePending&&S.idlePending.N)S.idlePending.N=m(S.idlePending.N);S.bossN=null;S.mapCh=null}// D-63: 50스테이지 시절 저장은 150스테이지 번호로 옮김
- for(let n=1;n<=Math.min(S.cleared|0,MAXN);n++){const k=ST[n].first.book;if((k==='chiyu'||k==='saeng')&&!S.books[k])S.books[k]={lv:1,dup:[]}}// 2026-12-07 회복 스킬북 추가 전에 그 스테이지를 지난 저장
+ for(let n=1;n<=Math.min(S.cleared|0,MAXN);n++){const k=ST[n].first.book;if(['chiyu','saeng','pihyeol','heup'].includes(k)&&!S.books[k])S.books[k]={lv:1,dup:[]}}// 2026-12-07·08 회복·흡혈 스킬북 추가 전에 그 스테이지를 지난 저장
  return d}
 // 부재 구간 하나 정산: 떠날 때 최고 클리어 스테이지 기준, 0~12시간, 1분 미만 무시. 랜덤 결과는 여기서 한 번만 정해 저장
 function idleSeg(ms,basis){const N=Math.max(0,Math.min(MAXN,basis|0));if(!N||!(ms>=60000))return 0;const h=Math.min(12,ms/3600000),st=ST[N],runs=Math.round(100*h*.1);if(runs<1)return 0;
@@ -2761,7 +2776,7 @@ window.__iw=(x,y)=>inWalk(x,y);window.__dbg={makeItem,addItem,rollDrops,equipIte
 </script>
 <script>/* UI 아이콘: Lucide (ISC). PUA 글자 하나뿐인 글자 노드를 SVG로 바꾼다 */
 (function(){const I={"": "<circle cx=\"8\" cy=\"8\" r=\"6\" /> <path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\" /> <path d=\"M7 6h1v4\" /> <path d=\"m16.71 13.88.7.71-2.82 2.82\" />", "": "<path d=\"M6 3h12l4 6-10 13L2 9Z\" /> <path d=\"M11 3 8 9l4 13 4-13-3-6\" /> <path d=\"M2 9h20\" />", "": "<path d=\"m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9\" /> <path d=\"m18 15 4-4\" /> <path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\" />", "": "<path d=\"M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z\" />", "": "<path d=\"M15 12h-5\" /> <path d=\"M15 8h-5\" /> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />", "": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "": "<path d=\"M10 2v7.31\" /> <path d=\"M14 9.3V1.99\" /> <path d=\"M8.5 2h7\" /> <path d=\"M14 9.3a6.5 6.5 0 1 1-4 0\" /> <path d=\"M5.52 16h12.96\" />", "": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "": "<path d=\"M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5\" /> <path d=\"M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12\" /> <path d=\"m14 16-3 3 3 3\" /> <path d=\"M8.293 13.596 7.196 9.5 3.1 10.598\" /> <path d=\"m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843\" /> <path d=\"m13.378 9.633 4.096 1.098 1.097-4.096\" />", "": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />", "": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" /> <path d=\"M8 10h8\" /> <path d=\"M8 18h8\" /> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\" /> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\" />", "": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /> <path d=\"M15 5.764v15\" /> <path d=\"M9 3.236v15\" />", "": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /> <path d=\"M2 6h4\" /> <path d=\"M2 10h4\" /> <path d=\"M2 14h4\" /> <path d=\"M2 18h4\" /> <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />", "": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "": "<path d=\"M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2\" /> <path d=\"M8.5 2h7\" /> <path d=\"M7 16h10\" />", "": "<path d=\"M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4\" /> <path d=\"M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7 7H8a1 1 0 0 1-1-1z\" /> <path d=\"M9 12v5\" /> <path d=\"M15 12v5\" /> <path d=\"M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1\" />", "": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /> <path d=\"M2 7h20\" /> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m9 12 2 2 4-4\" />", "": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "": "<path d=\"M9 18v-6H5l7-7 7 7h-4v6H9z\" />", "": "<path d=\"M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5\" /> <path d=\"M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12\" /> <path d=\"m14 16-3 3 3 3\" /> <path d=\"M8.293 13.596 7.196 9.5 3.1 10.598\" /> <path d=\"m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843\" /> <path d=\"m13.378 9.633 4.096 1.098 1.097-4.096\" />", "": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "": "<path d=\"m6 17 5-5-5-5\" /> <path d=\"m13 17 5-5-5-5\" />", "": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "": "<path d=\"M22 20v-9H2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2Z\" /> <path d=\"M18 11V4H6v7\" /> <path d=\"M15 22v-4a3 3 0 0 0-3-3a3 3 0 0 0-3 3v4\" /> <path d=\"M22 11V9\" /> <path d=\"M2 11V9\" /> <path d=\"M6 4V2\" /> <path d=\"M18 4V2\" /> <path d=\"M10 4V2\" /> <path d=\"M14 4V2\" />", "": "<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />", "": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "\ue024": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /> <path d=\"M12 8v13\" /> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" />", "\ue025": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />", "\ue026": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />", "\ue027": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />"};const NS="http://www.w3.org/2000/svg";function mk(k){const v=document.createElementNS(NS,"svg");v.setAttribute("viewBox","0 0 24 24");v.setAttribute("class","lic");v.setAttribute("aria-hidden","true");v.innerHTML=I[k];return v}function fixT(t){const d=t.data;if(d.length===1&&I[d])t.parentNode.replaceChild(mk(d),t)}function scan(n){if(n.nodeType===3){fixT(n);return}if(n.nodeType!==1||n.namespaceURI===NS)return;const w=document.createTreeWalker(n,4),a=[];while(w.nextNode()){const t=w.currentNode;if(t.data.length===1&&I[t.data])a.push(t)}a.forEach(fixT)}scan(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){fixT(m.target);continue}for(const n of m.addedNodes)scan(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true})})();</script>
-<style>.lic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}:where(i,b,em,span):has(>svg.lic){flex:none}/* 장비·스킬북 아이콘은 등급 테두리가 그림에 포함 → 칸 테두리·바탕을 빼고 아이콘이 칸을 채움 */.gi:has(.gic,.bic),.sq:has(.gic,.bic){border-color:transparent!important;background:none!important}.gi:has(.gic,.bic):not(.on){box-shadow:none}.gi:has(.gic,.bic) .gb,.sq:has(.gic,.bic) .gb{width:100%!important;height:100%!important;margin:0!important}.gic,.bic{border-radius:6px}.sk .bic{inset:6%}</style>
+<style>.lic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}:where(i,b,em,span):has(>svg.lic){flex:none}/* 장비·스킬북 아이콘은 등급 테두리가 그림에 포함 → 칸 테두리·바탕을 빼고 아이콘이 칸을 채움 */.gi:has(.gic,.bic),.sq:has(.gic,.bic){border-color:transparent!important;background:none!important}.gi:has(.gic,.bic):not(.on){box-shadow:none}.gi:has(.gic,.bic) .gb,.sq:has(.gic,.bic) .gb{width:100%!important;height:100%!important;margin:0!important}.gic,.bic{border-radius:6px}.sk .bic{inset:6%}.gvl{display:grid;gap:3px;margin:6px 0 2px;padding:8px 10px;border-radius:10px;background:#0000000d;font-size:12px;line-height:1.35}.gvl>b{font-size:12px;margin-bottom:2px}.gvl>b small{font-weight:400;color:#8f8a78;margin-left:4px}.gvl>span{display:grid;grid-template-columns:34px 1fr;gap:6px;opacity:.42}.gvl>span.on{opacity:1}.gvl>span.gnow{font-weight:700}.gvl i{font-style:normal;font-weight:700;color:var(--gc)}</style>
 <div id="updBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);z-index:9999;width:min(92vw,440px);align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#efe6d2;color:#2a2418;border:2px solid #e2b54a;box-shadow:0 6px 20px #000a;font:14px/1.3 'Noto Sans KR',sans-serif"><b style="flex:1">업데이트됐어요</b><button id="updBtn" style="flex:none;border:0;border-radius:9px;padding:8px 14px;background:#d23a2a;color:#fff;font:700 14px 'Noto Sans KR',sans-serif;cursor:pointer">새로고침</button></div>
 <script>
 if('serviceWorker' in navigator&&location.protocol!=='file:'){(function(){
