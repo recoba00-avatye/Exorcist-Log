@@ -880,8 +880,7 @@ span.imk s.e{background:#15161a!important;border:1px solid #aab6dd!important;box
   <div id="toast"></div>
   <div id="pop"><div class="pc" id="popc"></div></div>
   <nav id="nav">
-    <button data-t="grow"><i></i>성장</button>
-    <button data-t="eq"><i></i>장비</button>
+    <button data-t="eq"><i></i>캐릭터</button>
     <button data-t="sk"><i></i>스킬</button>
     <button data-t="cr"><i></i>제작</button>
     <button data-t="dun"><i></i>던전</button>
@@ -1205,7 +1204,7 @@ let UID=1;
 const S={stage:1,cleared:0,lv:1,xp:0,tr:{},trD:null,trTab:'G',presets:[null,null],pi:0,potTh:40,autoNext:true,mvRedT:0,potDefT:0,killAtkT:0,coin:1000,shard:0,page:0,jusa:0,jade:0,mode:'n',kills:0,wv:0,clears:0,gt:0,open:false,scrK:null,auto:true,dodge:true,spd:1,pre:'bal',preNext:null,
  px:.25,py:.55,me:{dir:3},mvT:null,manT:0,dodgeT:0,atkT:.5,cds:[0,0,0,0],potCd:0,pots:3,hp:600,shield:0,shT:0,counter:false,enemies:[],tg:[],t:0,wave:0,waveT:0,vulT:0,over:false,meter:null,lastBoss:null,
  eq:{},enh:{},bag:[],cap:100,capBuy:0,books:{},act:[null,null,null,null],pas:[null],dun:{gold:1,xp:1,jusa:1},mark:0,
- tab:'eq',sub:{grow:'stat',eq:'gear',sk:'a',dun:'day',bag:'all',cr:'craft',shop:'rec'},sel:{t:'eq',k:null},cards:[],offer:null,mail:null,eqTab:'info'};
+ tab:'eq',sub:{eq:'gear',sk:'a',dun:'day',bag:'all',cr:'craft',shop:'rec'},sel:{t:'eq',k:null},cards:[],offer:null,mail:null,eqTab:'info'};
 SK.forEach(k=>{S.eq[k]=null;S.enh[k]={n:0,fb:0,cnt:0}});
 const N0=()=>Math.max(1,S.cleared);
 // ===== 장비 생성·스탯 =====
@@ -1858,21 +1857,21 @@ function ui(full){
  if(full)renderSheet();
 }
 // ===== 시트 =====
-const SUBS={grow:[['stat','능력치'],['trait','특성'],['pre','프리셋']],eq:[['gear','장비'],['acc','장신구']],sk:[['a','액티브'],['p','패시브']],dun:[['day','일일 던전'],['raid','월드 보스']],bag:[['all','전체'],['bk','스킬북'],['mat','재료'],['eq','장비']],cr:[['craft','제작식'],['rn','룬 주머니']],shop:[['rec','추천'],['att','출석'],['dia','다이아'],['gold','골드']]};
-const TABN={grow:'성장',eq:'장비',sk:'스킬',dun:'던전',bag:'인벤토리',cr:'제작',shop:'상점'};
-function setTab(t,sub){S.pick=null;const same=S.tab===t&&(!sub||S.sub[t]===sub);S.tab=t;if(sub)S.sub[t]=sub;S.open=true;$('sheet').classList.add('open');$('app').classList.add('so');requestAnimationFrame(fit);
+const SUBS={eq:[['gear','장비'],['stat','스텟'],['trait','특성'],['pre','프리셋']],sk:[['a','액티브'],['p','패시브']],dun:[['day','일일 던전'],['raid','월드 보스']],bag:[['all','전체'],['bk','스킬북'],['mat','재료'],['eq','장비']],cr:[['craft','제작식'],['rn','룬 주머니']],shop:[['rec','추천'],['att','출석'],['dia','다이아'],['gold','골드']]};
+const TABN={eq:'캐릭터',sk:'스킬',dun:'던전',bag:'인벤토리',cr:'제작',shop:'상점'};
+function setTab(t,sub){S.pick=null;if(t==='grow'){t='eq';sub=sub||'stat'}if(!SUBS[t].some(x=>x[0]===S.sub[t]))S.sub[t]=SUBS[t][0][0];const same=S.tab===t&&(!sub||S.sub[t]===sub);S.tab=t;if(sub)S.sub[t]=sub;S.open=true;$('sheet').classList.add('open');$('app').classList.add('so');requestAnimationFrame(fit);
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('shT').textContent=TABN[t];
  $('subt').innerHTML=SUBS[t].map(([k,n])=>`<button data-s="${k}" class="${S.sub[t]===k?'on':''}">${n}</button>`).join('');S.scrK=same?S.scrK:null;renderSheet()}
 function closeSheet(){S.open=false;requestAnimationFrame(fit);$('sheet').classList.remove('open');$('app').classList.remove('so');document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('on'));hidePop()}
-function refreshSheet(){if(S.open&&S.tab!=='eq'&&S.tab!=='sk')renderSheet()}
+function refreshSheet(){if(S.open&&!(S.tab==='eq'&&S.sub.eq==='gear')&&S.tab!=='sk')renderSheet()}
 function todo(){
  const lb=S.lastBoss;let t,d;
  if(S.mode==='b'){const ph=BOSS.ph&&S.enemies[0]?BOSS.ph[S.enemies[0].phI|0]:null;t=ph?`${BOSS.nm} ${ph.nm}: ${ph.rot.map(x=>x.nm).filter((x,j,a)=>a.indexOf(x)===j).join('·')} 피하기`:`${BOSS.nm}의 ${BOSS.sm} 예고를 피하세요`;d=BOSS.echo?'붉은 원을 피한 뒤 바로 이어지는 잔향 원까지 벗어나고, 취약 4초에 스킬을 맞춰요':'붉은 원에서 벗어나고, 강타 뒤 취약 4초에 스킬을 맞춰요'}
- else if(lb&&!lb.win){t='장비 강화 후 다시 보스 도전';d='캐릭터 › 정보에서 부위를 눌러 칸을 강화하고 [보스 도전]을 눌러요'}
+ else if(lb&&!lb.win){t='장비 강화 후 다시 보스 도전';d='캐릭터 › 장비에서 부위를 눌러 칸을 강화하고 [보스 도전]을 눌러요'}
  else if(S.cleared>=MAXN){t=`${ACTN}장 ${ACT[ACTN].nm} 완료`;d=`${SL(MAXN-1)} 파밍으로 더 좋은 등급 장비를 모아 보세요`}
  else if(bossReady()){const n=S.cleared+1,rq=wallReq(n),cp=stats().cp;if(rq&&cp<rq){t=`성장 벽: 전투력 ${fmt(rq-cp)} 더 키우기`;d=`${BOSSES[n].nm} 권장 전투력 ${fmt(rq)}. 방치 보상·일일 던전으로 칸 강화를 올려요`}else{t=`보스 도전으로 ${BOSSES[n].nm} 처치`;d='전투 화면의 노란 [보스 도전]을 눌러요'}}
  else if(S.stage>S.cleared&&S.wallR<1){const rq=normReq(S.stage);t=`성장 벽: 전투력 ${fmt(rq-stats().cp)} 더 키우기`;d=`${SL(S.stage)} 권장 전투력 ${fmt(rq)}. 못 미치면 주는 피해가 줄고 받는 피해가 늘어요. 장비 교체·칸 강화로 올려요`}
- else if(S.bag.some(it=>dCP(it)>0)){t='더 좋은 장비 장착';d='캐릭터 › 정보에서 빨간 점이 있는 부위를 눌러 장착해요'}
+ else if(S.bag.some(it=>dCP(it)>0)){t='더 좋은 장비 장착';d='캐릭터 › 장비에서 빨간 점이 있는 부위를 눌러 장착해요'}
  else{t=`${SL(S.stage)} 몬스터 ${QN()}마리 처치 (${WAVES}웨이브)`;d=S.stage===FIRSTF.dog?'균열 사냥개가 붉게 표시한 칸을 눌러 피해 보세요':S.stage===FIRSTF.soe?'쇠뇌병이 붉게 표시한 자리에서 벗어나요':S.stage===FIRSTF.jangE?'절벽 수문장의 큰 공격은 예고를 보고 피해요':'처치하면 다음 스테이지로 넘어가요'}
  return `<div class="todo"><i></i><div><b>지금 할 일: ${t}</b><small>${d}</small></div></div>`;
 }
@@ -1892,25 +1891,23 @@ function tryEnh(sl){
  const [,inc]=EP[t];e.fb+=inc;e.cnt++;S.fxS={sl,c:'fail',t:performance.now()};toast(`${SLOT[sl].nm} 칸 +${t} 실패 · 다음 확률 소폭 상승`);return false;
 }
 function slotBtn(sl){if(!sl)return '<span class="sq ext" aria-hidden="true"></span>';const it=S.eq[sl],e=S.enh[sl],lk=slLk(sl),on=S.sel.t==='eq'&&S.sel.k===sl,fx=S.fxS&&S.fxS.sl===sl&&performance.now()-S.fxS.t<500?' '+S.fxS.c:'';
- return `<button class="sq${on?' sel':''}${lk?' lk':''}${it?'':' emp'}${fx}" data-sl="${sl}" title="${SLOT[sl].nm}" style="${it?'border-color:'+GR[it.g].c+';background:'+GR[it.g].c+'22':''}">${it?`<b class="gb">${gIco(sl,it.g)}</b>${itMk(it)}`:`<span class="pn">${SLOT[sl].nm}${lk?'<br><small>2장</small>':''}</span>`}${e.n?`<em>+${e.n}</em>`:''}${!lk&&(bestUp(sl)||rnFill(it))?'<i class="dot"></i>':''}</button>`}
+ return `<button class="sq${on?' sel':''}${lk?' lk':''}${it?' has':' emp'}${fx}" data-sl="${sl}" title="${SLOT[sl].nm}" style="${it?'--gc:'+GR[it.g].c:''}">${it?`<b class="gb">${gIco(sl,it.g)}</b>${itMk(it)}`:`<span class="pn">${SLOT[sl].nm}${lk?'<br><small>2장</small>':''}</span>`}${e.n?`<em>+${e.n}</em>`:''}${!lk&&(bestUp(sl)||rnFill(it))?'<i class="dot"></i>':''}</button>`}
 function skBtn(i){const pas=i===4,k=pas?S.pas[0]:S.act[i],on=S.sel.t==='sk'&&S.sel.k===i;
- return `<button class="sq skq${pas?' pas':''}${on?' sel':''}${k?'':' emp'}" data-ski="${i}" title="${k?BK[k].nm:(pas?'패시브':'액티브 '+(i+1))}" style="${k?'border-color:'+GR[bkG(k)].c+';background:'+GR[bkG(k)].c+'22':''}">${k?`<b class="gb">${bIco(k)}</b><em>${S.books[k].lv}</em>`:`<span class="pn">${pas?'패시브':'액티브<br>'+(i+1)}</span>`}${k&&canLv(k)?'<i class="dot"></i>':''}</button>`}
+ return `<button class="sq skq${pas?' pas':''}${on?' sel':''}${k?' has':' emp'}" data-ski="${i}" title="${k?BK[k].nm:(pas?'패시브':'액티브 '+(i+1))}" style="${k?'--gc:'+GR[bkG(k)].c:''}">${k?`<b class="gb">${bIco(k)}</b><em>${S.books[k].lv}</em>`:`<span class="pn">${pas?'패시브':'액티브'}</span>`}${k&&canLv(k)?'<i class="dot"></i>':''}</button>`}
 // D-73 아이템 아이콘 표식: 세공 = 품질색 점(윗줄), 소켓 = 마름모(아랫줄, 빈 소켓은 테두리만, 룬은 룬 등급색)
 function itMk(it){if(!it)return'';const sk=it.sock?rnSlots(it):[],en=it.eng||[];if(!sk.length&&!en.length)return'';return `<span class="imk">${en.length?`<span class="ie">${en.map(o=>`<u style="--c:${EQL[o.q].c}"></u>`).join('')}</span>`:''}${sk.length?`<span class="is">${sk.map(r=>r?`<s style="--c:${GR[rnT(r)].c}"></s>`:'<s class="e"></s>').join('')}</span>`:''}</span>`}
 function itTile(it,d,eq){const pk=S.pick&&S.pick.has(it.id);return `<button class="gi${pk?' pk':''}${it.lock?' lkd':''}" ${eq?`data-eqr="${it.sl}"`:`data-it="${it.id}"`} style="--gc:${GR[it.g].c}" title="${GR[it.g].nm} ${it.nm}"><b class="gb">${gIco(it.sl,it.g)}</b><em>Lv${it.L}</em>${eq?'<i class="tg">착용</i>':d>0.5?'<i class="up"></i>':''}${it.lock?'<i class="lk"></i>':''}${it.rw?'<i class="rwt">✦</i>':''}${itMk(it)}${it.isNew&&!eq?'<i class="nw"></i>':''}</button>`}
 function bkTile(k){const o=S.books[k],on=S.act.includes(k)||S.pas.includes(k);return `<button class="gi${o?'':' no'}" data-bk="${k}" title="${BK[k].nm}" style="${o?'--gc:'+GR[bkG(k)].c:''}"><b class="gb">${bIco(k)}</b>${o?`<em>Lv${o.lv}</em>`:''}${on?'<i class="tg">장착</i>':''}${o&&canLv(k)?'<i class="up"></i>':''}</button>`}
 function grid(tiles,empty){return tiles.length?`<div class="gr">${tiles.join('')}</div>`:`<div class="card empty">${empty}</div>`}
 const LS=['gat','do','se','to','mi','bu'],RS=['yeom','ga','no','bang','yeong',null];
-function dollHTML(){const s=stats();// D-56: 캐릭터 중심 좌우 6칸씩(왼쪽 장비, 오른쪽 장신구) + 아래 스킬 4칸·패시브 1칸
- return `<div class="pd3"><div class="pd3t"><div class="pc6">${LS.map(slotBtn).join('')}</div><div class="fig3"><div class="pfig" id="pfig"></div><div class="who3"><b>셀레네 Lv${S.lv}</b><span>전투력 <b>${fmt(s.cp)}</b></span><button class="stl" data-act="stats">능력치 상세 ›</button></div></div><div class="pc6">${RS.map(slotBtn).join('')}</div></div>
- <div class="pd3s">${[0,1,2,3].map(skBtn).join('')}<span class="skd"></span>${skBtn(4)}</div></div>`}
+function dollHTML(){const s=stats();// D-80 피그마 '캐틱터': 좌 2×3 장비 · 가운데 캐릭터 카드 · 우 2×3 장신구 / 아래 액티브 4 · 패시브 1
+ return `<div class="cdl"><div class="cdt"><div class="cg6">${LS.map(slotBtn).join('')}</div><div class="ccard"><div class="cpor"><div class="pfig" id="pfig"></div></div><i class="clv">LV.${S.lv}</i><button class="cst" data-act="stats">스텟상세</button><div class="cnm"><b>셀레네</b><span><small>전투력</small><small>${cpK(s.cp)}</small></span></div></div><div class="cg6">${RS.map(slotBtn).join('')}</div></div>
+ <div class="csk"><span>${[0,1,2,3].map(skBtn).join('')}</span>${skBtn(4)}</div></div>`}
+const cpK=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?(n/1e3).toFixed(n>=1e5?0:1)+'K':fmt(n);
 function eqSheet(){
- const sub=S.sub.eq,parts=sub==='acc'?RS.filter(Boolean):LS,sl=S.sel.t==='eq'&&S.sel.k&&parts.includes(S.sel.k)?S.sel.k:null,lock=S.mode==='b'&&!S.over;
- const list=S.bag.filter(it=>sl?it.sl===sl:parts.includes(it.sl)).map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d),ups=SK.filter(x=>bestUp(x)).length,low=lowItems();
- const h=`<div class="fl lh"><span class="chips"><button data-fl="" class="${sl?'':'on'}">${sub==='acc'?'장신구':'장비'} 전체</button>${sl?`<button class="on">${SLOT[sl].nm} ${list.length}</button>`:''}</span>${sl&&!slLk(sl)?`<span class="acts"><button class="pbtn s" data-eqp="enh">강화 +${S.enh[sl].n}</button></span>`:''}</div>`
-  +grid([...(sl&&S.eq[sl]?[itTile(S.eq[sl],0,true)]:[]),...list.map(({it,d})=>itTile(it,d))],sl?SLOT[sl].nm+' 후보가 없어요.':'아직 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.');
- const act=`<button class="pbtn m alt" data-act="bulklow" ${low.length?'':'disabled'}>${low.length?`일괄 분해 ${low.length}`:'분해할 장비 없음'}</button><button class="pbtn m" data-act="autoeq" ${ups&&!lock?'':'disabled'}>${ups?`추천 장착 ${ups}`:'추천 장착'}</button>`;
- return ['',dollHTML()+h,act];// D-56: 캐릭터 영역도 스크롤에 포함 → 인벤토리가 위로 올라와 보임
+ const lock=S.mode==='b'&&!S.over,ups=SK.filter(x=>bestUp(x)).length,low=lowItems();
+ const act=`<button class="pbtn m" data-act="autoeq" ${ups&&!lock?'':'disabled'}>${ups?`추천장비 장착 ${ups}`:'추천장비 장착'}</button><button class="pbtn m warn" data-act="bulklow" ${low.length?'':'disabled'}>${low.length?`낮은 장비 분해 ${low.length}`:'낮은 장비 분해'}</button>`;
+ return ['',dollHTML(),act];
 }
 function skSheet(){
  const p=S.sub.sk==='p',lock=S.mode==='b'&&!S.over;
@@ -1938,21 +1935,21 @@ function invSheet(sub){
   return [`<div class="sum"><span>보유 스킬북 <b>${own.length}</b>/${Object.keys(BK).length}</span><span>스킬 조각 <b>${fmt(S.page)}</b></span><span>골드 <b>${fmt(S.coin)}</b></span></div>`,
    sec('a','액티브')+sec('p','패시브')+`<p class="note">누르면 효과·레벨업·장착을 해요. 흐린 칸은 아직 없는 스킬북이에요. 이미 가진 스킬북을 또 얻으면 스킬 조각으로 바뀌어요.</p>`,bkAct]}
  const [fix,act]=invEqFA(),list=S.bag.map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d),own=bkOwn();
- const h=`<h3>장비 <small>${S.bag.length}/${S.cap} · 착용 장비는 [장비] 메뉴</small></h3>`+grid(list.map(({it,d})=>itTile(it,d)),'아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')
+ const h=`<h3>장비 <small>${S.bag.length}/${S.cap} · 착용 장비는 [캐릭터] 메뉴</small></h3>`+grid(list.map(({it,d})=>itTile(it,d)),'아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')
   +`<h3>스킬북 <small>보유 ${own.length}</small></h3>`+grid(own.map(bkTile),'아직 스킬북이 없어요.')
   +`<h3>재료</h3>`+grid([...matTiles(),...rnTiles()],'')+`<p class="note">${S.pick?'잠금한 장비는 고를 수 없어요.':INV_NOTE}</p>`;
  return [fix,h,act]}
 function renderSheet(){
  if(!S.open)return;
  const t=S.tab,sub=S.sub[t];let h='',fix='',act='';
- if(t==='eq'){[fix,h,act]=eqSheet()}
+ if(t==='eq'&&sub==='gear'){[fix,h,act]=eqSheet()}
  else if(t==='sk'){[fix,h,act]=skSheet()}
  else if(t==='cr'&&sub==='rn'){[fix,h,act]=rnSheet()}
  else if(t==='cr'){[fix,h,act]=craftSheet()}
  else if(t==='bag'&&(sub==='all'||sub==='bk')){[fix,h,act]=invSheet(sub)}
- else if(t==='grow'&&sub==='stat'){const xp=S.xp/XPN(S.lv)*100;fix=`<div class="gwh"><div class="por"></div><div><b>셀레네 Lv${S.lv}</b><div class="xpr"><div class="xpb"><i style="width:${xp}%"></i></div><span>${xp.toFixed(1)}%</span></div></div></div>`;h=statHTML()}
- else if(t==='grow'&&sub==='trait'){h=traitSheet();act=TRACT}
- else if(t==='grow'&&sub==='pre'){h=presetSheet()}
+ else if(t==='eq'&&sub==='stat'){h=statHTML()}
+ else if(t==='eq'&&sub==='trait'){h=traitSheet();act=TRACT}
+ else if(t==='eq'&&sub==='pre'){h=presetSheet();act=PREACT}
  else if(t==='bag'&&sub==='eq'){[fix,act]=invEqFA();const list=S.bag.map(it=>({it,d:dCP(it)})).sort((a,b)=>b.d-a.d);
   h=grid(list.map(({it,d})=>itTile(it,d)),'아직 장비가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')+`<p class="note">${S.pick?'잠금한 장비는 고를 수 없어요.':INV_NOTE}</p>`;
  }else if(false){
@@ -1975,32 +1972,35 @@ function renderSheet(){
  $('sbody').querySelector('.scr').scrollTop=top;if(S.scrK!==key&&S.scrK!==null||!old)$('sbody').firstElementChild.classList.add('fadein');S.scrK=key;
  dots();
 }
-function statHTML(){const s=stats(),cs=cardSum(),m=S.meter||newMeter(),up=k=>cs[k]?'up':'';
- return `<div class="kv"><span>전투력</span><span>${fmt(s.cp)}</span><span>최대 HP</span><span>${fmt(s.maxhp)}</span><span>공격력</span><span class="${up('atk')}">${fmt(s.atk)}</span><span>방어력</span><span class="${up('def')}">${fmt(s.def)}</span><span>명중률</span><span class="${up('acc')}">${Math.round(s.hit*100)}%</span><span>치명타 확률 / 피해</span><span class="${up('cr')||up('cd')}">${s.cr.toFixed(1)}% / +${s.cd.toFixed(0)}%</span><span>공격 간격</span><span class="${up('as')}">${s.iv.toFixed(2)}초</span><span>받는 피해 감소</span><span class="${up('red')}">${s.red.toFixed(1)}%</span><span>쿨타임 감소 / 방어 관통</span><span class="${up('cdr')}">${s.cdr.toFixed(1)}% / ${s.pen.toFixed(1)}%</span></div>
- <p class="note">${(S.cards||[]).length&&S.mode==='b'?`보스 능력 카드 <b>${S.cards.map(c=>c.nm+' '+c.sg+c.v+c.u).join(', ')}</b>는 초록 수치에 반영. `:''}전투력은 능력 카드를 뺀 값이에요. 미사용 특성 ${S.lv-trSpent(S.tr)}P · 프리셋 ${S.pi+1}${S.pre!=='bal'?' · 시험 빌드 '+PRE[S.pre].nm:''}</p>
- <div class="kv" style="margin-top:8px"><span>전투 미터 경과</span><span>${m.t.toFixed(0)}초</span><span>DPS</span><span>${fmt(m.dmg/Math.max(1,m.t))}</span><span>받은 피해</span><span>${fmt(m.taken)}</span><span>예고 회피 / 강타 피격</span><span>${m.dodge} / ${m.smHit}</span>${S.lastBoss?`<span>최근 보스전</span><span>${S.lastBoss.win?'승리':'실패'} · ${S.lastBoss.t.toFixed(1)}초</span>`:''}</div>
- `}
-function statPop(){showPop(`<div class="rib">셀레네 능력치</div>${statHTML()}`)}
+function statHTML(){const s=stats(),cs=cardSum(),m=S.meter||newMeter(),up=k=>cs[k]?' up':'',row=(k,v,c='')=>`<div><span>${k}</span><b class="${c}">${v}</b></div>`;
+ return `<div class="srow">${row('전투력',fmt(s.cp))}${row('최대 HP',fmt(s.maxhp))}${row('공격력',fmt(s.atk),up('atk'))}${row('방어력',fmt(s.def),up('def'))}${row('명중률',Math.round(s.hit*100)+'%',up('acc'))}${row('치명타 확률 / 피해',`${s.cr.toFixed(1)}% / +${s.cd.toFixed(0)}%`,up('cr')||up('cd'))}${row('공격 간격',s.iv.toFixed(2)+'초',up('as'))}${row('받는 피해 감소',s.red.toFixed(1)+'%',up('red'))}${row('쿨타임 감소 / 방어 관통',`${s.cdr.toFixed(1)}% / ${s.pen.toFixed(1)}%`,up('cdr'))}</div>
+ <p class="snote">${(S.cards||[]).length&&S.mode==='b'?`보스 능력 카드 ${S.cards.map(c=>c.nm+' '+c.sg+c.v+c.u).join(', ')}는 초록 수치에 반영. `:''}전투력은 능력 카드를 뺀 값이에요.</p>
+ <div class="srow">${row('레벨 · 경험치',`Lv${S.lv} · ${(S.xp/XPN(S.lv)*100).toFixed(1)}%`)}${row('전투 미터 경과',m.t.toFixed(0)+'초')}${row('DPS',fmt(m.dmg/Math.max(1,m.t)))}${row('받은 피해',fmt(m.taken))}${row('예고 회피 / 강타 피격',`${m.dodge} / ${m.smHit}`)}${S.lastBoss?row('최근 보스전',`${S.lastBoss.win?'승리':'실패'} · ${S.lastBoss.t.toFixed(1)}초`):''}</div>`}
+function statPop(){setTab('eq','stat')}
+const TRI={A:'<svg class="lic" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>',G:'<svg class="lic" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 3v18M4 12h16"/></svg>',S:'<svg class="lic" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>'};
+const TRO=['A','G','S'],TRN={A:'공격',G:'수호',S:'지원'};
+const trShort=n=>{const m=[...n.d.matchAll(/(\S+)\s*([+-][\d.]+%?p?)/g)].pop();return m?m[1].replace(/[()]/g,'')+' '+m[2]:''};
+function prePills(){let h='';for(let i=0;i<(S.preN||2);i++)h+=`<button class="fpill${i===S.pi?' on':''}" data-pz="${i}" ${S.mode==='b'&&!S.over&&i!==S.pi?'disabled':''}>프리셋${i+1}</button>`;return h}
 let TRACT='';function traitSheet(){
- if(!S.trD)S.trD={...S.tr};const D=S.trD,used=trSpent(D),lock=S.mode==='b'&&!S.over,changed=JSON.stringify(D)!==JSON.stringify(S.tr);
- let h=`<div class="trh"><span>Lv${S.lv} · 총 ${S.lv}P</span><span>미사용 <b>${S.lv-used}P</b></span><span>프리셋 ${S.pi+1}</span></div>
- <div class="ttab">${Object.entries(TR).map(([k,t])=>`<button data-tt="${k}" class="${S.trTab===k?'on':''}">${t.nm} <small>${trSpent(D,k)}P</small></button>`).join('')}</div>`;
- const tr=TR[S.trTab];[1,2,3,4].forEach(tier=>{h+=`<div class="tier">${['','I 기초 · 1P/랭크','II 전문화 · 2P (I계층 3P 이후)','III 대응 기술 · 3P (트리 10P 이후)','IV 핵심 선택 · 5P (Lv20·트리 15P)'][tier]}</div>`;
-  tr.n.filter(n=>n.t===tier).forEach(n=>{const r=D[n.id]||0,why=trCan(D,n.id,S.lv);
-   h+=`<div class="node${r?' has':''}${why&&!r?' dim':''}"><div><b>${n.nm}</b> <small>${n.max>1?r+'/'+n.max:(r?'습득':'')}</small><div class="ln">${n.d}${n.max>1?' /랭크':''}${why&&!r&&why!=='포인트 부족'?' · '+why:''}</div></div>
-   <span class="nb"><button data-tn="${n.id}" data-d="-1" ${r&&!lock?'':'disabled'}>−</button><button data-tn="${n.id}" data-d="1" ${!why&&!lock?'':'disabled'}>+</button></span></div>`})});
- TRACT=`<button class="pbtn m alt" data-act="trreset" ${lock?'disabled':''}>전체 되돌리기</button><button class="pbtn m" data-act="trapply" ${changed&&!lock?'':'disabled'}>적용</button>`;
- h+=`<p class="note">${lock?'보스전 중에는 특성을 바꿀 수 없어요.':'재분배는 무료예요. [적용]을 누르기 전에는 저장되지 않아요.'}</p>`;
+ if(!S.trD)S.trD={...S.tr};const D=S.trD,used=trSpent(D),lock=S.mode==='b'&&!S.over,changed=JSON.stringify(D)!==JSON.stringify(S.tr),tk=S.trTab;
+ if(!S.trSel||TN[S.trSel].tree!==tk)S.trSel=TR[tk].n[0].id;
+ let h=`<div class="sth"><span class="fpill"><b>LV.${S.lv}</b>&nbsp;·&nbsp;<b class="g">${S.lv-used}</b>/${S.lv}P</span><span class="pps">${prePills()}</span></div>
+ <div class="sth"><span class="itab">${TRO.map(k=>`<button data-tt="${k}" class="${tk===k?'on':''}" aria-label="${TR[k].nm}">${TRI[k]}</button>`).join('')}</span><span class="fpill big">${TRN[tk]}특성 총 ${trSpent(D,tk)}P</span></div><div class="tpan">`;
+ [1,2,3,4].forEach((tier,ti)=>{const ns=TR[tk].n.filter(n=>n.t===tier);if(ti)h+=`<div class="tarr">${ns.map(()=>'<i>↓</i>').join('')}</div>`;
+  h+=`<div class="trow">${ns.map(n=>{const r=D[n.id]||0,why=trCan(D,n.id,S.lv),on=S.trSel===n.id;return `<button class="tnd${r?' has':''}${on?' sel':''}" data-tsel="${n.id}">${n.max>1||r?`<i class="tbg">${n.max>1?r+'/'+n.max:'습득'}</i>`:''}<span class="tic">${TRI[tk]}</span><span class="tnm">${n.nm}</span><span class="tef">${trShort(n)}</span></button>`}).join('')}</div>`});
+ const n=TN[S.trSel],r=D[n.id]||0,why=trCan(D,n.id,S.lv);
+ h+=`<div class="tdet"><div><b>${n.nm}</b> <small>${n.max>1?r+'/'+n.max:(r?'습득':'')} · ${['','I 기초 1P','II 전문화 2P','III 대응 3P','IV 핵심 5P'][n.t]}</small><p>${n.d}${n.max>1?' /랭크':''}${why&&!r&&why!=='포인트 부족'?' · '+why:''}</p></div><span class="nb"><button data-tn="${n.id}" data-d="-1" ${r&&!lock?'':'disabled'}>−</button><button data-tn="${n.id}" data-d="1" ${!why&&!lock?'':'disabled'}>+</button></span></div></div>`;
+ TRACT=`<button class="pbtn m" data-act="trreset" ${lock?'disabled':''}>전체 되돌리기</button><button class="pbtn m ok" data-act="trapply" ${changed&&!lock?'':'disabled'}>적용</button>`;
  return h;
 }
-function presetSheet(){
- const lock=S.mode==='b'&&!S.over;
- let h=`<h3>전투 프리셋 <small>특성·스킬·자동 설정·물약 기준 저장</small></h3><div class="pre">`;
- for(let i=0;i<6;i++){const p=i===S.pi?snap():S.presets[i];
-  if(i>=(S.preN||2)){const nx=i===(S.preN||2);h+=nx?`<button class="lkp" data-shp="preup" style="opacity:1"><b>프리셋 ${i+1}</b><span class="tag" style="background:${S.coin<PRE_C[i]?'#80838c':'var(--gold-d)'}">골드 ${fmt(PRE_C[i])}로 해금</span></button>`:`<button class="lkp" disabled><b>프리셋 ${i+1}</b><span class="tag" style="background:#80838c">프리셋 ${i}번 다음 · 골드 ${fmt(PRE_C[i])}</span></button>`;continue}
-  h+=`<button data-pz="${i}" class="${i===S.pi?'on':''}" ${lock&&i!==S.pi?'disabled':''}><b>프리셋 ${i+1}</b>${i===S.pi?'<span class="tag">사용 중</span>':''}<div style="font-size:12px;margin-top:2px">${p?`수호 ${trSpent(p.tr,'G')}P · 맹공 ${trSpent(p.tr,'A')}P · 지원 ${trSpent(p.tr,'S')}P<br>액티브 ${p.act.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'} · 패시브 ${p.pas.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'}<br>물약 ${p.potTh}% · 자동 회피 ${p.dodge?'켬':'끔'}`:'비어 있음 · 누르면 현재 빌드를 복사해 시작해요'}</div></button>`}
- h+=`</div><div class="card" style="margin-top:10px"><b>물약 자동 사용 기준</b> <small>(이 프리셋)</small><div class="hrs" style="margin-top:6px">${[30,40,50].map(x=>`<button data-th="${x}" class="${S.potTh===x?'on':''}">HP ${x}% 이하</button>`).join('')}</div>
- <p class="note">장비는 프리셋에 넣지 않아요(공용). 프리셋 전환은 무료이고 보스전 중에는 바꿀 수 없어요.</p></div>`;
+let PREACT='';function presetSheet(){
+ const lock=S.mode==='b'&&!S.over,N=S.preN||2;if(S.preSel==null||S.preSel>=N)S.preSel=S.pi;
+ let h=`<div class="sth"><b class="stt">전투 프리셋</b><span class="fpill">특성·스킬·자동설정·물약기준 저장</span></div><div class="tpan ppan">`;
+ for(let i=0;i<N;i++){const p=i===S.pi?snap():S.presets[i];
+  h+=`<button class="pcard${i===S.preSel?' sel':''}" data-psel="${i}"><span class="pch"><b>프리셋${i+1}</b>${i===S.pi?'<i class="ptag">사용</i>':''}</span><span class="pcd">${p?`액티브 ${p.act.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'} · 패시브 ${p.pas.filter(Boolean).map(k=>BK[k].nm).join(', ')||'없음'} · 물약 ${p.potTh}% · 자동 회피 ${p.dodge?'켬':'끔'}`:'비어 있음 · 사용하면 현재 빌드를 복사해 시작해요'}</span>${p?`<span class="pcp">${TRO.map(k=>`<i class="fpill">${TRI[k]}+${trSpent(p.tr,k)}P</i>`).join('')}</span>`:''}</button>`}
+ h+=`</div><div class="sth" style="margin-top:12px"><b class="stt">물약 자동 사용 (HP 이하)</b><span class="pps">${[30,40,50].map(x=>`<button class="fpill${S.potTh===x?' on':''}" data-th="${x}">${x}%</button>`).join('')}</span></div>`;
+ const nx=N<6?N:-1,cost=nx>=0?PRE_C[nx]:0;
+ PREACT=`<button class="pbtn m" data-act="preuse" ${S.preSel!==S.pi&&!lock?'':'disabled'}>${S.preSel===S.pi?`프리셋${S.pi+1} 사용 중`:`프리셋${S.preSel+1} 사용`}</button>${nx>=0?`<button class="pbtn m ok" data-shp="preup" ${S.coin>=cost?'':'disabled'}>해금 ${cpK(cost)}</button>`:''}`;
  return h;
 }
 function snap(){return{tr:{...S.tr},act:[...S.act],pas:[...S.pas],auto:S.auto,dodge:S.dodge,potTh:S.potTh,home:S.home}}
@@ -2077,7 +2077,8 @@ function runeFoot(it,tg){return it&&it.sock?`<div class="foot"><button class="pb
 function eqPop(sl,tab){tab=tab||S.eqTab;if(tab!=='carve'||S.popTg!=='eq:'+sl){S.engNew=null;S.engLk=null}S.eqTab=tab;S.popSl=sl;S.popTg='eq:'+sl;const it=S.eq[sl],e=S.enh[sl],st=SLOT[sl].st;
  if(slLk(sl)){showPop(`<div class="rib">${SLOT[sl].nm}</div><p>${SLOT[sl].nm} 부위는 1-10 균열집행관를 처치하면 열려요.</p><button class="pbtn alt" data-pa="close">닫기</button>`);return}
  let body='';
- if(tab==='info'){body=it?`<div class="kv"><span>기본</span><span>${SN[st]} ${sv(st,baseVal(sl,it.L))}</span>${it.opts.map((o,i)=>`<span>옵션 ${i+1}</span><span>${optTxR(o,it)}</span>`).join('')}${(it.eng||[]).map(o=>`<span>세공 · ${EQL[o.q].nm}</span><span style="color:${EQL[o.q].c}">${engTxR(o,it.L)}</span>`).join('')}${it.rw?it.rw.s.map(o=>{const r=RWK[it.rw.k].st.find(x=>x[0]===o.k);return `<span>제작식 · ${RWK[it.rw.k].nm}</span><span style="color:${RW_C}">${SN[o.k]} +${sv(o.k,rwV(o.k,o.c,it.L))}${rgTx(o.k,rwV(o.k,r[1],it.L),rwV(o.k,r[2],it.L))}</span>`}).join(''):''}${rnSlots(it).map((r,i)=>`<span>소켓 ${i+1}</span><span style="color:${r?GR[rnT(r)].c:'#7fd8ff'}">${r?rnNm(r)+' · '+rnTx(r,it.L):'비어 있음'}</span>`).join('')}<span>칸 강화 +${e.n}</span><span>${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</span><span>장비 레벨</span><span>Lv${it.L}</span></div><p class="note">강화 단계는 장비가 아니라 칸에 남아요. 장비를 바꿔도 +${e.n}은 그대로예요.</p>`:`<p class="empty">비어 있어요. 아래 목록에서 ${SLOT[sl].nm}을 골라 장착해요. 빈 칸도 강화할 수 있어요.</p>`}
+ if(tab==='info'){body=it?`<div class="kv"><span>기본</span><span>${SN[st]} ${sv(st,baseVal(sl,it.L))}</span>${it.opts.map((o,i)=>`<span>옵션 ${i+1}</span><span>${optTxR(o,it)}</span>`).join('')}${(it.eng||[]).map(o=>`<span>세공 · ${EQL[o.q].nm}</span><span style="color:${EQL[o.q].c}">${engTxR(o,it.L)}</span>`).join('')}${it.rw?it.rw.s.map(o=>{const r=RWK[it.rw.k].st.find(x=>x[0]===o.k);return `<span>제작식 · ${RWK[it.rw.k].nm}</span><span style="color:${RW_C}">${SN[o.k]} +${sv(o.k,rwV(o.k,o.c,it.L))}${rgTx(o.k,rwV(o.k,r[1],it.L),rwV(o.k,r[2],it.L))}</span>`}).join(''):''}${rnSlots(it).map((r,i)=>`<span>소켓 ${i+1}</span><span style="color:${r?GR[rnT(r)].c:'#7fd8ff'}">${r?rnNm(r)+' · '+rnTx(r,it.L):'비어 있음'}</span>`).join('')}<span>칸 강화 +${e.n}</span><span>${SN[st]} +${sv(st,enhVal(sl,e.n,it.L))}</span><span>장비 레벨</span><span>Lv${it.L}</span></div><p class="note">강화 단계는 장비가 아니라 칸에 남아요. 장비를 바꿔도 +${e.n}은 그대로예요.</p>`:`<p class="empty">비어 있어요. 아래 후보를 눌러 장착해요. 빈 칸도 강화할 수 있어요.</p>`;
+  {const cand=S.bag.filter(x=>x.sl===sl).map(x=>({it:x,d:dCP(x)})).sort((a,b)=>b.d-a.d);body+=`<div class="cand"><div class="sth"><b>교체 후보</b><span class="fpill">${cand.length}개</span></div>${grid(cand.map(({it,d})=>itTile(it,d)),SLOT[sl].nm+' 후보가 없어요. 사냥 중 클리어마다 10% 확률로 떨어져요.')}</div>`}}
  else if(tab==='enh'){body=slotCard(sl)}
  else if(tab==='rune'){body=rnBody(it,'eq:'+sl)}
  else body=engBody(it);
@@ -2198,7 +2199,7 @@ function firstSession(){
 function dots(){
  savePreset();
  const ch=SK.some(sl=>!slLk(sl)&&bestUp(sl))||[...S.act,...S.pas].some(k=>k&&canLv(k)),inv=S.bag.length>S.cap,dun=S.cleared&&Object.values(S.dun).some(v=>v>0);
- const eqD=SK.some(sl=>!slLk(sl)&&(bestUp(sl)||rnFill(S.eq[sl]))),skD=[...S.act,...S.pas].some(k=>k&&canLv(k));document.querySelector('#nav [data-t=eq]').classList.toggle('dt',eqD);document.querySelector('#nav [data-t=sk]').classList.toggle('dt',skD);document.querySelector('#nav [data-t=grow]').classList.toggle('dt',S.lv-trSpent(S.tr)>0);document.querySelector('#nav [data-t=bag]').classList.toggle('dt',inv);document.querySelector('#nav [data-t=cr]').classList.toggle('dt',RWN.some(rwRdy));document.querySelector('#nav [data-t=dun]').classList.toggle('dt',!!dun);
+ const eqD=SK.some(sl=>!slLk(sl)&&(bestUp(sl)||rnFill(S.eq[sl]))),skD=[...S.act,...S.pas].some(k=>k&&canLv(k));document.querySelector('#nav [data-t=eq]').classList.toggle('dt',eqD||S.lv-trSpent(S.tr)>0);document.querySelector('#nav [data-t=sk]').classList.toggle('dt',skD);document.querySelector('#nav [data-t=bag]').classList.toggle('dt',inv);document.querySelector('#nav [data-t=cr]').classList.toggle('dt',RWN.some(rwRdy));document.querySelector('#nav [data-t=dun]').classList.toggle('dt',!!dun);
  {const sd=shDots();document.querySelector('#nav [data-t=shop]').classList.toggle('dt',Object.values(sd).some(Boolean));if(S.open&&S.tab==='shop')document.querySelectorAll('#subt button').forEach(b=>b.classList.toggle('dt',!!sd[b.dataset.s]))}
 }
 let popT=0;function showPop(h){clearTimeout(popT);const pc0=$('popc'),keep=pc0.querySelector('.ptab')&&$('pop').classList.contains('on')?pc0.scrollTop:0;$('popc').innerHTML=h+'<button class="px" data-pa="close" aria-label="닫기"><svg class="lic xic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';{const r=pc0.querySelector('.rib');pc0.style.setProperty('--ribH',(r?r.offsetHeight:0)+'px');pc0.scrollTop=pc0.querySelector('.ptab')?Math.min(keep,pc0.scrollHeight):0}const p=$('pop');if(!p.classList.contains('on')){p.style.display='flex';requestAnimationFrame(()=>p.classList.add('on'))}}
@@ -2242,12 +2243,15 @@ $('sbody').onclick=e=>{
  const tt=e.target.closest('[data-tt]');if(tt){S.trTab=tt.dataset.tt;renderSheet();return}
  const tn=e.target.closest('[data-tn]');if(tn&&!tn.disabled){const id=tn.dataset.tn,d=+tn.dataset.d,D=S.trD;D[id]=(D[id]||0)+d;if(!D[id])delete D[id];
   if(d<0&&!trValid(D)){D[id]=(D[id]||0)+1;toast('상위 계층 조건 때문에 뺄 수 없어요')}renderSheet();return}
+ const tse=e.target.closest('[data-tsel]');if(tse){S.trSel=tse.dataset.tsel;renderSheet();return}
+ const psl=e.target.closest('[data-psel]');if(psl){S.preSel=+psl.dataset.psel;renderSheet();return}
+ const pu=e.target.closest('[data-act=preuse]');if(pu){if(!pu.disabled&&S.preSel!==S.pi){loadPreset(S.preSel);renderSheet()}return}
  const pz=e.target.closest('[data-pz]');if(pz&&!pz.disabled){const i=+pz.dataset.pz;if(i!==S.pi)loadPreset(i);renderSheet();return}
  const th=e.target.closest('[data-th]');if(th){S.potTh=+th.dataset.th;savePreset();renderSheet();return}
  const pb=e.target.closest('[data-act=buypot]');if(pb){const c=potPrice();if(S.coin<c){toast('골드가 부족해요');return}S.coin-=c;S.pots++;toast(`물약 +1 (보유 ${S.pots})`);renderSheet();return}
  const qq=e.target.closest('[data-eqq]');if(qq){if(!qq.disabled){equipItem(+qq.dataset.eqq);ui(true)}return}
  const fl=e.target.closest('[data-fl]');if(fl){S.sel={t:'eq',k:null};renderSheet();return}
- const sl=e.target.closest('.sq[data-sl]');if(sl){const k=sl.dataset.sl;S.sel={t:'eq',k};renderSheet();if(S.eq[k]&&!slLk(k))eqPop(k,'info');return}
+ const sl=e.target.closest('.sq[data-sl]');if(sl){const k=sl.dataset.sl;S.sel={t:'eq',k};renderSheet();eqPop(k,'info');return}
  const eqr=e.target.closest('[data-eqr]');if(eqr){eqPop(eqr.dataset.eqr,'info');return}
  const ep=e.target.closest('[data-eqp]');if(ep){eqPop(S.sel.k,ep.dataset.eqp);return}
  const sk2=e.target.closest('[data-skp]');if(sk2){bookPop(sk2.dataset.skp);return}
@@ -2384,7 +2388,7 @@ $('popc').onclick=e=>{
 $('autoA').onclick=()=>{S.auto=!S.auto;$('autoA').classList.toggle('on',S.auto);toast(S.auto?'자동 전투: 스킬 자동 사용':'수동 전투: 기본 공격만 자동, 스킬은 직접')};
 $('autoD').onclick=()=>{S.dodge=!S.dodge;$('autoD').classList.toggle('on',S.dodge);toast(S.dodge?'자동 회피: 큰 피해 예고만 피해요':'수동 회피: 칸을 직접 눌러 피하세요')};
 $('spd').onclick=()=>{const L=S.x4?[1,2,4]:[1,2];S.spd=L[(L.indexOf(S.spd)+1)%L.length];$('spd').innerHTML=`<b>${S.spd}×</b>`;$('spd').classList.toggle('on',S.spd>1)};
-$('skp').onclick=e=>{const b=e.target.closest('.sk');if(!b)return;const i=+b.dataset.i,k=S.act[i];if(!k){toast(i===0?'1-3 첫 클리어로 잔광 베기을 얻어요':'캐릭터 › 정보에서 장착해요');return}if(S.cds[i]>0){toast(`${BK[k].nm} ${S.cds[i].toFixed(1)}초 남음`,1);b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}else cast(i)};
+$('skp').onclick=e=>{const b=e.target.closest('.sk');if(!b)return;const i=+b.dataset.i,k=S.act[i];if(!k){toast(i===0?'1-3 첫 클리어로 잔광 베기을 얻어요':'캐릭터 › 장비에서 장착해요');return}if(S.cds[i]>0){toast(`${BK[k].nm} ${S.cds[i].toFixed(1)}초 남음`,1);b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}else cast(i)};
 $('potBtn').onclick=()=>{if(S.mode!=='b')toast('일반 사냥은 클리어마다 HP가 회복돼요');else if(S.potCd>0)toast(`물약 ${S.potCd.toFixed(0)}초 후 사용 가능`);else usePot()};
 $('mapBtn').onclick=stageMap;
 $('moreBtn').onclick=()=>{const m=$('more');m.style.display=m.style.display==='none'?'flex':'none';renderMore()};
@@ -2405,7 +2409,7 @@ function bossPrep(n){
  <div class="acts2"><span></span><span><button class="pbtn m alt" data-pa="close">취소</button><button class="pbtn m" data-pa="bossgo">도전</button></span></div>`);
 }
 // 크기: ①은 가로 4 : 세로 3, 최대 화면 높이 50%. 3×3 타일은 바닥(아래 절반) 위에 원근으로 눕힌다
-function fit(){const a=$('app'),w=a.clientWidth,h=a.clientHeight,bh=Math.max(200,Math.min(Math.round(w*.75),Math.round(h*.42)));$('sheet').style.top=Math.round(h*.2)+'px';{SZC.clear();const f=fBox();if(f.bot-f.top>50)FA=(f.bot-f.top)/(f.W*.92);walkInit();camUpd(-1)}
+function fit(){const a=$('app'),w=a.clientWidth,h=a.clientHeight,bh=Math.max(200,Math.min(Math.round(w*.75),Math.round(h*.42)));$('sheet').style.maxHeight=Math.max(240,$('nav').offsetTop-Math.round(h*.2))+'px';{SZC.clear();const f=fBox();if(f.bot-f.top>50)FA=(f.bot-f.top)/(f.W*.92);walkInit();camUpd(-1)}
  const gh=Math.max(30,Math.floor((bh*.44/.81-6)/3));document.documentElement.style.setProperty('--gh',gh+'px');document.documentElement.style.setProperty('--gw',Math.round(Math.min(w*.52,gh*4.2))+'px');
  requestAnimationFrame(()=>{posFoes();placeMe();const ar=a.getBoundingClientRect(),hr=$('hud').getBoundingClientRect();$('sheet').style.bottom=(a.clientHeight-$('nav').offsetTop)+'px';a.style.setProperty('--sheetTop',$('sheet').offsetTop+'px');a.style.setProperty('--toastB',(a.clientHeight-(S.open?$('nav').offsetTop:$('ctl').offsetTop)+8)+'px')})}
 addEventListener('resize',fit);
@@ -2765,7 +2769,7 @@ window.__iw=(x,y)=>inWalk(x,y);window.__dbg={makeItem,addItem,rollDrops,equipIte
 <style>.lic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}:where(i,b,em,span):has(>svg.lic){flex:none}/* 장비·스킬북 아이콘은 등급 테두리가 그림에 포함 → 칸 테두리·바탕을 빼고 아이콘이 칸을 채움 */.gi:has(.gic,.bic),.sq:has(.gic,.bic){border-color:transparent!important;background:none!important}.gi:has(.gic,.bic):not(.on){box-shadow:none}.gi:has(.gic,.bic) .gb,.sq:has(.gic,.bic) .gb{width:100%!important;height:100%!important;margin:0!important}.gic,.bic{border-radius:6px}.sk .bic{inset:6%}</style>
 <style id="figmaTone">/* ===== D-80 피그마 시안 톤 (성좌 결투 화면 스토리보드) =====
  패널 #2d2f36 · 안쪽 칸 #212227(안쪽 그림자) · 버튼 = 2px 먹선 + 위아래 반반 두 톤 + 위쪽 4px 하이라이트 · 글꼴 Pretendard Black
- 선택 = 초록 · 주 버튼 = 노랑 · 닫기·위험 = 빨강 · 보조 = 남색 · 비활성/미선택 = 짙은 남색 */
+ 선택·확정 = 초록 · 주 버튼 = 노랑 · 닫기·위험 = 빨강 · 보조 = 짙은 남색(흰 글자) · 비활성/미선택 = 짙은 남색(흐린 글자) */
 :root{--f-pn:#2d2f36;--f-in:#212227;--f-ln:#000000cc;--f-hair:#ffffff0f;--f-pill:#00000052;--f-mut:#ffffff80;
  --f-grn:#00bc7d;--f-grn2:#009d69;--f-red:#ff5355;--f-red2:#ef4444;--f-yel:#ffc300;--f-yel2:#ffb339;--f-nv:#394999;--f-nv2:#2b3b88;--f-dn:#313542;--f-dn2:#232937;
  --gold:#ffc300;--gold-d:#000000cc;--cin:#ef4444;--jade:#00bc7d;--txt:#fff;--sub:#9da0a8;--line:#3a3c44;--paper:#2d2f36;--paper2:#212227;--ink:#1b1c21;--ink2:#212227}
@@ -2783,8 +2787,10 @@ html #app :is(.pbtn,.qe,.tg2,#bossBtn,#subt button,.ptab button,.ttab button,.hr
 :where(.tg2.on,#subt button.on,.ptab button.on,.ttab button.on,.hrs button.on,.seg3 button.on,.seg2 button.on,.chs button.on,.mg button.on){--t:var(--f-grn);--b:var(--f-grn2);--fg:#fff}
 /* 주 버튼 = 노랑 */
 :where(.pbtn,.qe,.dpi .won,#bossBtn.on){--t:var(--f-yel);--b:var(--f-yel2);--fg:#2e2424;--hl:#ffffff7a}
-/* 보조 = 남색 */
-:where(.pbtn.alt,.qe.alt){--t:var(--f-nv);--b:var(--f-nv2);--fg:#fff;--hl:#ffffff3d}
+/* 보조 = 짙은 남색 + 흰 글자 (피그마 dark navy) */
+:where(.pbtn.alt,.qe.alt){--t:var(--f-dn);--b:var(--f-dn2);--fg:#fff;--hl:#ffffff29}
+/* 확정(적용·해금) = 초록 */
+:where(.pbtn.ok){--t:var(--f-grn);--b:var(--f-grn2);--fg:#fff;--hl:#ffffff29}
 /* 위험·닫기 = 빨강 */
 :where(.pbtn.warn,#bossBtn.quit,#shX2,#pop .px){--t:var(--f-red);--b:var(--f-red2);--fg:#fff;--hl:#ffffff29}
 /* 흰 버튼(특성 +/-) */
@@ -2906,6 +2912,90 @@ html #app :is(.pbtn,.qe,.seg3 button,.seg2 button,.chs button,.nb button,.mg but
 #app .atd.on{border-color:var(--f-grn)!important;box-shadow:0 0 0 1px var(--f-grn)!important}
 /* 슬라이더 */
 #app .vrow input::-webkit-slider-thumb{background:linear-gradient(var(--f-yel) 50%,var(--f-yel2) 50%)!important;border:2px solid var(--f-ln)!important}
+
+/* ===== D-80b 피그마 레이아웃: 캐릭터(장비·스텟·특성·프리셋) 하프 시트 ===== */
+#app #sheet{top:auto!important;bottom:auto}
+#app #sbody{flex:0 1 auto;min-height:0}
+#app #sbody .scr{padding:12px 16px 0!important;flex:0 1 auto;min-height:0}
+#app #sbody .fix{padding:12px 16px 0!important}
+#app #stb #subt button{min-width:0!important;flex:1 1 0!important;padding:0 4px!important}
+#app #sfoot{border-top:0!important}
+#app #sact{padding:24px 16px 16px!important}
+#app #sact .pbtn{flex:1 1 0!important;min-width:0;padding:0 8px!important}
+#app #sact .pbtn:not(.alt):not(.warn):not(.ok){order:-1;flex:1.6 1 0!important}
+#app #sact .pbtn[data-act=trapply]{flex:0 0 64px!important}#app #sact .pbtn[data-shp=preup]{flex:0 0 104px!important}
+#app #sact .pbtn.warn:disabled{flex:0 1 126px!important}
+#app #popc .foot .pbtn:not(.alt):not(.warn){order:-1;flex:1.6 1 0}
+/* 공통 알약·머리줄 */
+.sth{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-bottom:12px}
+.stt{font:700 14px Pretendard,sans-serif;color:#fff;white-space:nowrap}
+.fpill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 12px;border-radius:999px;background:#00000052;color:#ffffff80;font:500 12px Pretendard,sans-serif;white-space:nowrap;font-style:normal}
+.fpill b{color:#fff;font-weight:900}.fpill b.g{color:#00bc7d}
+.fpill.big{height:40px;padding:0 16px;color:#fff;font:900 14px Pretendard,sans-serif}
+button.fpill.on{background:#fff;color:#000}button.fpill:disabled{opacity:.4}
+.fpill .lic{width:14px;height:14px}
+.pps{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
+/* 장비 = 캐틱터 프레임 */
+.cdl{display:flex;flex-direction:column;gap:16px}
+.cdt{display:flex;gap:8px;align-items:stretch}
+.cg6{display:grid;grid-template-columns:repeat(2,48px);grid-auto-rows:48px;gap:4px;flex:none}
+#app .cdl .sq{width:48px!important;height:48px!important;margin:0;border-radius:4px!important}
+#app .cdl .sq.emp,#app .cdl .sq.lk{background:#212227!important;box-shadow:inset 0 0 8px #00000080!important;border:0!important}
+#app .cdl .sq .pn{font:900 12px/1.1 Pretendard,sans-serif!important;color:#ffffff29!important}
+#app .cdl .sq.has{background:linear-gradient(0deg,#6b6b6b,#909090)!important;border:2px solid color-mix(in srgb,var(--gc,#fff) 70%,#ffffffa3)!important;box-shadow:none!important}
+#app .cdl .sq.has .gb{width:100%!important;height:100%!important;margin:0!important}
+#app .cdl .sq em{right:2px!important;bottom:2px!important;left:auto;top:auto}
+#app .cdl .sq .dot{top:3px;right:3px;left:auto}
+.ccard{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px;border-radius:4px;background:#212227}
+.cpor{width:96px;height:96px;display:grid;place-items:center;overflow:hidden}
+.cpor .pfig{transform:scale(1.5)!important;transform-origin:50% 50%!important;margin:0!important}
+.clv{position:absolute;left:4px;top:4px;height:16px;padding:0 4px;border-radius:4px;background:#000000a3;color:#fff;font:600 10px/16px Pretendard,sans-serif;font-style:normal}
+.cst{position:absolute;right:4px;top:4px;height:16px;padding:0 4px;border-radius:4px;background:#00bc7d;color:#fff;font:600 10px/16px Pretendard,sans-serif}
+.cst::after{content:'';position:absolute;inset:-10px -4px}
+.cnm{align-self:stretch;display:flex;flex-direction:column;gap:4px}.cnm b{font:700 12px Pretendard,sans-serif;color:#fff}
+.cnm span{display:flex;justify-content:space-between;font:600 10px Pretendard,sans-serif;color:#ffffffcc}
+.csk{display:flex;justify-content:space-between}.csk>span{display:flex;gap:4px}
+/* 후보 목록(부위 팝업) */
+.cand{margin-top:12px}.cand .sth{margin-bottom:8px}
+/* 스텟 */
+.srow{border-radius:8px;overflow:hidden}
+.srow>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font:700 14px Pretendard,sans-serif;color:#fff;background:#ffffff05}
+.srow>div:nth-child(even){background:#ffffff0a}
+.srow b{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.srow b.up{color:#00bc7d}
+.snote{margin:8px 0;min-height:24px;display:flex;align-items:center;padding:4px 12px;border-radius:999px;background:#00000052;color:#ffffff80;font:500 12px Pretendard,sans-serif}
+/* 특성 */
+.itab{display:flex}
+.itab button{width:40px;height:40px;margin-right:-2px;display:grid;place-items:center;border:2px solid #000000cc;background:linear-gradient(#232937 50%,#161b26 50%);box-shadow:inset 0 4px 0 #ffffff29;color:#fff}
+.itab button:first-child{border-radius:8px 0 0 8px}.itab button:last-child{border-radius:0 8px 8px 0;margin-right:0}
+.itab button.on{background:linear-gradient(#39499a 50%,#21338d 50%);position:relative;z-index:1}
+.itab .lic{width:24px;height:24px;opacity:.32}.itab .on .lic{opacity:1}
+.itab .lic,.tic .lic,.fpill .lic{fill:currentColor;stroke:currentColor;stroke-width:1.5}
+.tpan{border-radius:8px;background:#00000029;padding:12px}
+.trow{display:flex;justify-content:center;gap:16px}
+.tarr{display:flex;justify-content:center;gap:16px;height:16px}.tarr i{width:48px;text-align:center;font:700 11px/16px Pretendard,sans-serif;color:#ffffff29;font-style:normal}
+.tnd{position:relative;width:48px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;color:#ffffff52;font:900 11px/1.15 Pretendard,sans-serif;text-align:center}
+.tic{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:#00000052}
+.tic .lic{width:24px;height:24px;opacity:.32}
+.tnm,.tef{width:60px;margin:0 -6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tef{font-size:10px}
+.tnd.has{color:#fff}.tnd.has .tic .lic{opacity:1}
+.tnd.sel .tic{box-shadow:0 0 0 2px #ffc300}
+.tbg{position:absolute;left:50%;top:-7px;transform:translateX(-50%);min-width:24px;padding:0 4px 1px;border-radius:999px;background:#ef4444;color:#fff;font:700 10px Pretendard,sans-serif;font-style:normal;z-index:1}
+.tnd:not(.has) .tbg{background:#45474f}
+.tdet{display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff0f}
+.tdet>div{flex:1;min-width:0}.tdet b{font:900 14px Pretendard,sans-serif;color:#fff}.tdet small{font:500 11px Pretendard,sans-serif;color:#ffffff80}
+.tdet p{margin:2px 0 0;font:500 12px/1.4 Pretendard,sans-serif;color:#ffffffcc}
+#app .tdet .nb button{width:40px!important;height:40px!important;font-size:20px!important}
+/* 프리셋 */
+.ppan{display:flex;flex-direction:column;gap:8px;padding:8px}
+.pcard{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:8px;text-align:left;color:#fff;border:2px solid transparent}
+.pcard.sel{border-color:#00bc7d;background:#00bc7d14}
+.pch{display:flex;justify-content:space-between;align-items:center}.pch b{font:900 16px Pretendard,sans-serif}
+.ptag{height:20px;padding:0 8px;border-radius:999px;background:#ef4444;font:700 12px/20px Pretendard,sans-serif;font-style:normal}
+.pcd{font:500 13px/1.5 Pretendard,sans-serif;color:#ffffffcc}
+.pcp{display:flex;gap:4px}.pcp .fpill{height:20px;padding:0 8px;color:#fff;font-weight:700}
+/* 재화 알약: 오른쪽 초록 + (피그마 System/plus_green) */
+#app .cur.tap{position:relative;padding-right:30px!important}
+#app .cur.tap::after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:linear-gradient(#22c55e 50%,#16a34a 50%);border:1.5px solid #000000cc;color:#fff;font:900 15px/16px Pretendard,sans-serif;text-align:center}
 </style>
 <div id="updBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);z-index:9999;width:min(92vw,440px);align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#2d2f36;color:#fff;border:2px solid #000000cc;box-shadow:0 6px 20px #000a;font:14px/1.3 Pretendard,sans-serif,sans-serif"><b style="flex:1">업데이트됐어요</b><button id="updBtn" style="flex:none;border:0;border-radius:9px;padding:8px 14px;background:#ef4444;color:#fff;font:700 14px Pretendard,sans-serif,sans-serif;cursor:pointer">새로고침</button></div>
 <script>
